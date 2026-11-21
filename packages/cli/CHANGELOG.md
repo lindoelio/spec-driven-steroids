@@ -5,6 +5,7 @@
 ### Patch Changes
 
 - Publish the platform packages under the `@lindoelio` scope, so the preview no longer depends on an npm organisation.
+- Install the preview from npm with `npm install -g spec-driven-steroids@next`; `latest` stays on the TypeScript `0.23.0` release.
 - Remove the unused Vitest configuration left by the TypeScript tree.
 
 ## 1.0.0-next.1

@@ -40,12 +40,12 @@ neither line can strand the other: the stable CLI keeps resolving the
 14-skill `templates-latest`, the preview resolves the 13-skill
 `templates-next`.
 
-The npm jobs are gated by the `PUBLISH_NPM` repository variable. When it is
-unset or `false`, a release publishes the GitHub binaries and the template
-bundle and skips npm; the assets are the preview channel. Set it to `true`
-and re-run the release workflow once the npm account owns the
-`spec-driven-steroids` scope and the `NODE_AUTH_TOKEN` secret is in place, and
-the same tag publishes the npm packages.
+The npm jobs are gated by the `PUBLISH_NPM` repository variable and the
+`NODE_AUTH_TOKEN` secret. While the preview is published, both are set, and
+one tag publishes the npm packages, the GitHub binaries and the template
+bundle. The token has to carry publish rights for `spec-driven-steroids` and
+the `@lindoelio` scope; a token without them authenticates and then fails the
+publish with a 404 on the registry.
 
 Rollback is additive: removing the `next` dist-tag unpublishes the preview
 from the tag without touching `latest`, and the `templates-next` release can
@@ -221,6 +221,12 @@ package digest against the checksum published with the GitHub Release.
 The publication order is asserted in the workflow itself: the platform packages
 are published first, and the main package job depends on them and refuses to
 publish while any of them is missing from the registry.
+
+The first preview release, `1.0.0-next.2`, published the six platform
+packages and the main package under the `next` dist-tag; `latest` stayed on
+`0.23.0`. A new package stays in npm's processing queue for a few minutes
+after a successful publish, so the release workflow's ordering guard and any
+immediate `npm install` can lag behind the publish.
 
 A release needs a version that the registry has never seen. The version
 `0.23.0` is the TypeScript implementation, so the first release of the native
