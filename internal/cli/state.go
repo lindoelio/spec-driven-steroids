@@ -227,7 +227,11 @@ func runGuard(command *cmdr.Command) error {
 		fmt.Fprintln(os.Stdout, yellow("Guard: not in planning; no pre-approval check needed."))
 		return nil
 	}
-	changed, err := implementationChanges(root)
+	planned, err := plannedFiles(root, slug, value)
+	if err != nil {
+		return err
+	}
+	changed, err := guardChanges(root, planned)
 	if err != nil {
 		return err
 	}
