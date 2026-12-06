@@ -14,6 +14,7 @@ import (
 	"github.com/lindoelio/spec-driven-steroids/internal/descriptor"
 	"github.com/lindoelio/spec-driven-steroids/internal/emit"
 	"github.com/lindoelio/spec-driven-steroids/internal/manifest"
+	"github.com/lindoelio/spec-driven-steroids/internal/prompts"
 	"github.com/lindoelio/spec-driven-steroids/internal/version"
 )
 
@@ -46,6 +47,8 @@ type doctorPayload struct {
 	LegacyRuleGraph string          `json:"legacyRuleGraph,omitempty"`
 	Root            string          `json:"root"`
 	Layer           string          `json:"layer"`
+	PromptVersion   string          `json:"promptVersion"`
+	PromptChecksum  string          `json:"promptChecksum"`
 }
 
 func runDoctor(command *cmdr.Command) error {
@@ -96,6 +99,7 @@ func runDoctor(command *cmdr.Command) error {
 		superseded = []string{}
 	}
 	legacyRuleGraph := legacyRuleGraphDir(resolver)
+	promptChecksum, _ := prompts.Checksum()
 	payload := doctorPayload{
 		Healthy:         healthy,
 		Installs:        report,
@@ -103,8 +107,10 @@ func runDoctor(command *cmdr.Command) error {
 		LegacyRuleGraph: legacyRuleGraph,
 		// The layer describes the root the payload names. Every install
 		// carries the scope it belongs to.
-		Root:  resolver.ProjectRoot(),
-		Layer: string(resolver.LayerFor(config.ScopeProject)),
+		Root:           resolver.ProjectRoot(),
+		Layer:          string(resolver.LayerFor(config.ScopeProject)),
+		PromptVersion:  prompts.Version,
+		PromptChecksum: promptChecksum,
 	}
 
 	if command.OptString("format") == "json" {
@@ -114,8 +120,10 @@ func runDoctor(command *cmdr.Command) error {
 		}
 		fmt.Fprintln(os.Stdout, string(raw))
 	} else if len(report) == 0 {
+		fmt.Fprintf(os.Stdout, "Prompts: %s (%s)\n", prompts.Version, promptChecksum)
 		fmt.Fprintln(os.Stdout, yellow("No SDS install manifests found."))
 	} else {
+		fmt.Fprintf(os.Stdout, "Prompts: %s (%s)\n", prompts.Version, promptChecksum)
 		for _, entry := range report {
 			status := green("OK")
 			if len(entry.Missing) > 0 || len(entry.Modified) > 0 {

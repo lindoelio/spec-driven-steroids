@@ -347,8 +347,8 @@
     {
       "root": "skills",
       "path": "spec-driven-brief-planner/SKILL.md",
-      "sha256": "acf314fde2f9b77b5a5a6753f671d5681bd3f6f2e3e8273b5679a13cc203c78b",
-      "bytes": 8751
+      "sha256": "96f07340fb2e9733ae08b580e0f525eea944718ccde53873fcbdc913193c7006",
+      "bytes": 8849
     },
     {
       "root": "skills",
@@ -383,14 +383,14 @@
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/document-templates.md",
-      "sha256": "fc244ec849e3a48ce16a4e81cebee3cb9f2341e1e5295800246446ebd5705ec2",
-      "bytes": 8304
+      "sha256": "6f15b068007bd6f3ee60d66541dee58d42034c908d996150a873688e090b8c48",
+      "bytes": 8401
     },
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "16c17feae54525d0ddf50ba7e5af629591fb77db7f3878655b12896d21ed7652",
-      "bytes": 5502
+      "sha256": "fdcfbf4407df676d9882b7e0a805cc9bee7f0d8dcaf00bfc315d0c30fe3538e7",
+      "bytes": 5589
     },
     {
       "root": "skills",
@@ -413,8 +413,8 @@
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/SKILL.md",
-      "sha256": "aa410b85136d8fe4d9e7851f8a33d7c46598630ae1c90aab2fd6bfdabe5a1c87",
-      "bytes": 11136
+      "sha256": "79d306d21686309e4981baf4ef77695c899062546aa9c826c67b4f20a9eaf185",
+      "bytes": 11232
     },
     {
       "root": "skills",
@@ -443,8 +443,8 @@
     {
       "root": "skills",
       "path": "spec-driven-technical-designer/SKILL.md",
-      "sha256": "5d211552f48318a2abf7a8df6e36d15588777b98ec4998d374e5ae803eb9cf70",
-      "bytes": 9779
+      "sha256": "0e748e8ac0bb5513242cf85db2d920b4f159d9ab3b6e0b3adb9cdabac4b67f02",
+      "bytes": 9890
     },
     {
       "root": "skills",

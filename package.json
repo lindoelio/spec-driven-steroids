@@ -24,6 +24,7 @@
         "release:push-tags": "git push --follow-tags",
         "dev:landing": "pnpm --filter @lindoelio/sds-landing-page dev",
         "prompt:budget": "node scripts/prompt-budget.mjs",
+        "dist:check": "node scripts/check-distribution.mjs",
         "eval:list": "node evals/harness/run.mjs --list",
         "eval:run": "node evals/harness/run.mjs --mock",
         "eval:report": "node -e \"console.log('Eval reports are written to evals/runs/')\""

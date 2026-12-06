@@ -42,7 +42,7 @@ func TestParseSemanticTasks(t *testing.T) {
 func TestApplyBriefFileSemanticRejectsPlaceholderAndMissingFields(t *testing.T) {
 	content := "# Change Brief\n\n**Lane:** brief\n\n- [ ] 1.1 TODO\n  - _Implements: REQ-1_\n"
 	result := Result{Valid: true}
-	applyBriefFileSemantic(&result, content)
+	applyBriefFileSemantic(&result, content, t.TempDir())
 	if result.Valid {
 		t.Fatal("expected the brief to be invalid")
 	}

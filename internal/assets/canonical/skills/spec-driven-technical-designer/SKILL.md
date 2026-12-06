@@ -82,7 +82,7 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
 - Treat `## Impact Map` as an **impact map**, not a fake inventory: touched areas, contracts, discovery targets, and out-of-scope areas. It is not a closed completion checklist.
 - `## Impact Map` must include `### Coverage Declaration`, `### Required Touchpoints`, `### Known Impact Surface`, `### Discovery Targets`, and `### Out of Scope`.
 - `### Coverage Declaration` must use exactly one value: `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`.
-- Use `### Required Touchpoints` for files/directories that must change. Existing paths must be verified by `Glob` or `Read`; proposed paths must be labeled `New`.
+- Use `### Required Touchpoints` for files/directories that must change. Existing paths must be verified by `Glob` or `Read`; proposed paths must be labeled `New`. Include every path named by a task `Files` field, including test files, so strict validation can resolve them.
 - Use `### Known Impact Surface` for files/directories that must be considered but may not change.
 - Use `### Discovery Targets` for searches, patterns, commands, or areas that must be investigated during task decomposition.
 - Use `### Out of Scope` for areas explicitly excluded from the change.

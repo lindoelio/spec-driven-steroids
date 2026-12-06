@@ -72,7 +72,7 @@ The CLI provides two command names:
 - `sds` (short alias - recommended)
 - `spec-driven-steroids` (full name)
 
-The command surface is `inject`, `clean`, `doctor`, `repair`, `uninstall`, `templates`, `validate`, and `package`, together with `--version` and `--help`. The command names, argument names, and exit codes match the previous release, except the removed `stewardship` command.
+The command surface is `inject`, `clean`, `doctor`, `repair`, `uninstall`, `templates`, `validate`, `package`, `status`, `next`, `approve`, `guard`, `abandon`, `verify`, and `context`, together with `--version` and `--help`. The command names, argument names, and exit codes match the previous release, except the removed `stewardship` command.
 
 ### Artifact Root
 
@@ -145,7 +145,7 @@ sds validate all --format json
 
 Mermaid validation is structural and best-effort; it checks diagram type and sequence participant references but is not a full Mermaid parser.
 
-`--strict` keeps every structural check and adds semantic checks: unresolved placeholders, REQ-to-design and REQ-to-test coverage, `Files` and `Verify` on tasks, `Evidence` on completed tasks, known verification commands, and fresh plan approvals. Existing artifacts can use `--legacy` until they are migrated.
+`--strict` keeps every structural check and adds semantic checks: unresolved placeholders, REQ-to-design and REQ-to-test coverage, `Files` and `Verify` on tasks, every `Files` path existing or declared New, every `Verify` resolving against `.sds/config.json`, package scripts, a Makefile target, CI, or an explicit `Check:`, `Evidence` on completed tasks, and fresh plan approvals. Existing artifacts can use `--legacy` until they are migrated.
 
 Brief validation warns when task file paths lack matching Repository Evidence entries or a Verify field lacks a backticked command or `Check: <action> => <observable outcome>`. These warnings do not invalidate existing briefs or change successful aggregate exit codes. New plans must resolve them before approval; syntactic checks alone do not prove correctness.
 
@@ -200,6 +200,9 @@ sds templates info --json
 sds package --out ./dist/sds-distribution
 sds package --dry-run --json
 
+# Verify the distribution carries the same prompt identity
+node scripts/check-distribution.mjs
+
 # Show version
 sds --version
 
@@ -210,6 +213,10 @@ sds --help
 Remote templates are preferred by default. If a remote bundle or its intact cache lacks a required skill or planner reference, SDS falls back to the bundled templates. `sds templates info --json` reports the selected source and fallback reason.
 
 After upgrading, re-run `sds inject` for the intended platform and scope, or `sds repair --project` for a manifest-tracked project install. This installs the new planner skill together with its updated entry point. Review local customizations first: injection and repair can overwrite installed files. Existing installations do not change until refreshed.
+
+### Prompt Identity
+
+`sds doctor --format json` reports `promptVersion` and `promptChecksum`. `sds package` writes `prompts.sha256` into the distribution tree, and `node scripts/check-distribution.mjs` fails when the rendered tree does not match the package identity.
 
 ### Validation
 

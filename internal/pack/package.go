@@ -30,6 +30,7 @@ import (
 	"strings"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/assets"
+	"github.com/lindoelio/spec-driven-steroids/internal/prompts"
 )
 
 // SchemaIdentifier is the Agent Plugins schema the portable manifest declares.
@@ -92,6 +93,10 @@ type Result struct {
 	Catalogs []string
 	// Publication reports the publication mode of every marketplace.
 	Publication []Publication
+	// PromptVersion is the canonical prompt generation in the package.
+	PromptVersion string `json:"promptVersion"`
+	// PromptChecksum is the SHA-256 of the canonical prompt tree.
+	PromptChecksum string `json:"promptChecksum"`
 }
 
 // Render renders the portable package, the vendor manifests, the catalogs and
@@ -116,11 +121,17 @@ func Render(options Options) (Result, error) {
 		return Result{}, err
 	}
 
+	checksum, err := prompts.Checksum()
+	if err != nil {
+		return Result{}, err
+	}
 	result := Result{
-		OutDir:      options.OutDir,
-		Files:       tree.paths(),
-		Catalogs:    catalogPaths(),
-		Publication: PublicationReport(),
+		OutDir:         options.OutDir,
+		Files:          tree.paths(),
+		Catalogs:       catalogPaths(),
+		Publication:    PublicationReport(),
+		PromptVersion:  prompts.Version,
+		PromptChecksum: checksum,
 	}
 
 	if options.DryRun {

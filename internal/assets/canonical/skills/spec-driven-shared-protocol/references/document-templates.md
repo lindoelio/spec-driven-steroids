@@ -140,6 +140,7 @@ The Impact Map is not exhaustive unless explicitly marked `Coverage: Exhaustive`
 |-----------|--------|----------|---------|------------|
 | src/example/service.ts | Existing | Verified by Glob/Read | Core orchestration for the feature | DES-1 |
 | src/example/handler.ts | New | Proposed by DES-2 | Entry point for the request flow | DES-2 |
+| tests/example.test.ts | New | Proposed by DES-2 | Behavior test for the request flow | DES-2 |
 
 ### Known Impact Surface
 

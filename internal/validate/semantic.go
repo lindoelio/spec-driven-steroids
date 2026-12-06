@@ -31,7 +31,9 @@ type semanticTask struct {
 	status     byte
 	line       int
 	files      string
+	filePaths  []string
 	verify     string
+	verifyCmd  string
 	evidence   string
 	testType   string
 	isTest     bool
@@ -88,7 +90,7 @@ func ApplySemantic(result *Result, projectRoot, slug, lane string) {
 	result.Valid = len(result.Errors) == 0
 }
 
-func applyBriefFileSemantic(result *Result, content string) {
+func applyBriefFileSemantic(result *Result, content string, root string) {
 	if semanticOpenQuestions.MatchString(content) {
 		result.Errors = append(result.Errors, *shared.NewIssue("error").
 			Set("errorType", "Semantic Error").
@@ -101,19 +103,19 @@ func applyBriefFileSemantic(result *Result, content string) {
 			Set("context", "brief.md still contains an unresolved placeholder").
 			Set("suggestedFix", "Resolve the placeholder before presenting the brief."))
 	}
-	checkTasks(result, parseSemanticTasks(content))
+	checkTasks(result, parseSemanticTasks(content), root, declaredPathsFromBrief(content))
 	result.Valid = len(result.Errors) == 0
 }
 
 func applyBriefSemantic(result *Result, projectRoot, slug, brief string) {
 	tasks := parseSemanticTasks(brief)
-	checkTasks(result, tasks)
+	checkTasks(result, tasks, projectRoot, declaredPathsFromBrief(brief))
 	checkRequirementCoverage(result, shared.ExtractAcceptanceCriteriaRefs(brief), nil, tasks, true)
 }
 
 func applyFullSemantic(result *Result, projectRoot, slug, requirements, design, tasksContent string, contents map[string]string) {
 	tasks := parseSemanticTasks(tasksContent)
-	checkTasks(result, tasks)
+	checkTasks(result, tasks, projectRoot, declaredPathsFromDesign(design))
 
 	criteria := shared.ExtractAcceptanceCriteriaRefs(requirements)
 	designRefs := shared.ExtractRequirementRefs(design)
@@ -160,7 +162,7 @@ func applyFullSemantic(result *Result, projectRoot, slug, requirements, design, 
 	result.set("coverage", coverage)
 }
 
-func checkTasks(result *Result, tasks []semanticTask) {
+func checkTasks(result *Result, tasks []semanticTask, root string, declared map[string]string) {
 	for _, task := range tasks {
 		if task.checkpoint {
 			continue
@@ -197,10 +199,36 @@ func checkTasks(result *Result, tasks []semanticTask) {
 				Set("line", task.line).
 				Set("skillDocLink", SKILL_DOC_TASKS))
 		}
-		if task.verify != "" && !verifyCommandKnown(task.verify) {
-			result.Warnings = append(result.Warnings, *shared.NewIssue("warning").
-				Set("message", "Task "+task.id+" uses a verification command the repository config does not declare").
-				Set("line", task.line))
+		for _, filePath := range task.filePaths {
+			if message := validateTaskPath(root, filePath, declared); message != "" {
+				result.Errors = append(result.Errors, *shared.NewIssue("error").
+					Set("errorType", "Semantic Error").
+					Set("context", "Task "+task.id+": "+message).
+					Set("suggestedFix", "Correct the path or declare it as New in Repository Evidence/Required Touchpoints.").
+					Set("line", task.line).
+					Set("skillDocLink", SKILL_DOC_TASKS))
+			}
+		}
+		if task.verify != "" {
+			resolution := resolveVerify(root, task.verify)
+			if !resolution.known {
+				issue := shared.NewIssue("warning").
+					Set("message", "Task "+task.id+" verification is not resolved: "+resolution.reason).
+					Set("line", task.line)
+				if resolution.blocking {
+					issue = shared.NewIssue("error").
+						Set("errorType", "Semantic Error").
+						Set("context", "Task "+task.id+" verification does not resolve: "+resolution.reason).
+						Set("suggestedFix", "Use a declared script, Makefile target, CI command, or an explicit Check.").
+						Set("line", task.line).
+						Set("skillDocLink", SKILL_DOC_TASKS)
+				}
+				if resolution.blocking {
+					result.Errors = append(result.Errors, *issue)
+				} else {
+					result.Warnings = append(result.Warnings, *issue)
+				}
+			}
 		}
 	}
 }
@@ -259,6 +287,8 @@ func parseSemanticTasks(content string) []semanticTask {
 			evidence: firstSemanticCapture(semanticEvidencePattern, block),
 			testType: firstSemanticCapture(semanticTestTypePattern, block),
 		}
+		task.filePaths = semanticPaths(task.files)
+		task.verifyCmd = firstSemanticBacktick(task.verify)
 		task.isTest = strings.HasPrefix(strings.ToLower(task.title), "test:") || strings.Contains(strings.ToLower(phase), "acceptance criteria testing")
 		task.checkpoint = strings.Contains(strings.ToLower(phase), "final checkpoint") || strings.Contains(strings.ToLower(phase), "final verification")
 		tasks = append(tasks, task)

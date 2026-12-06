@@ -37,6 +37,7 @@ See the `spec-driven-shared-protocol` skill's `references/document-templates.md`
 - Number phases sequentially as `## Phase 1: ...`, `## Phase 2: ...`, and so on.
 - Number tasks sequentially inside each phase using the phase number (`1.1`, `1.2`, `2.1`, etc.).
 - Every non-checkpoint task must include `Change:`, `Files:`, `Verify:`, and an `_Implements:` line.
+- Every `Files` path must be existing or declared `New` in the design's `Required Touchpoints`.
 - Every test task must include `Test type:`; a completed task must include an observed `Evidence:` line.
 - Use `_Depends:` only when the dependency is real and useful.
 - Resolve all placeholders before returning output.

@@ -72,7 +72,7 @@ func ValidateBriefWithOptions(path string, strict bool, legacy bool) (Result, er
 	if readErr != nil {
 		return result, nil
 	}
-	applyBriefFileSemantic(&result, content)
+	applyBriefFileSemantic(&result, content, projectRootFromBriefPath(resolvePath(path)))
 	return result, nil
 }
 

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/assets"
+	"github.com/lindoelio/spec-driven-steroids/internal/prompts"
 )
 
 // testOptions returns the options of a packaging run.
@@ -80,6 +81,7 @@ func TestRenderProducesTheDocumentedTree(t *testing.T) {
 		"gemini-extension.json",
 		"icon.png",
 		"plugin.json",
+		"prompts.sha256",
 		"plugins/lindoelio/spec-driven-steroids/plugin.json",
 	}
 	for _, file := range canonicalFiles(t) {
@@ -247,5 +249,20 @@ func TestRenderReportsEveryMarketplace(t *testing.T) {
 		if result.Publication[index] != publication {
 			t.Errorf("publication %d is %v, expected %v", index, result.Publication[index], publication)
 		}
+	}
+}
+
+func TestRenderRecordsThePromptChecksum(t *testing.T) {
+	outDir, result := renderTree(t, testOptions(""))
+	if result.PromptVersion != prompts.Version || result.PromptChecksum == "" {
+		t.Fatalf("result prompt identity = %q/%q", result.PromptVersion, result.PromptChecksum)
+	}
+	raw, err := os.ReadFile(filepath.Join(outDir, PromptsChecksumPath))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := result.PromptChecksum + "  " + result.PromptVersion + "\n"
+	if string(raw) != want {
+		t.Fatalf("checksum file = %q, want %q", raw, want)
 	}
 }

@@ -94,7 +94,7 @@ If CLI execution is unavailable, provide the exact validation commands and reque
 - Give every task `Change`, `Files`, `Verify`, and `_Implements` fields. Add `Evidence` with the observed result when the task completes.
 - For code changes, include at least one automated test task or a `Verify` that exercises the changed behavior; if neither is possible, state why in `Risks`.
 - Use a backticked verification command or `Check: <action> => <observable outcome>`. This syntactic signal is not proof of adequate verification; inspect what the check actually exercises.
-- Every task Files path must have a matching Existing or New entry in Repository Evidence. Normalize separators and leading `./` consistently; do not replace file evidence with broad directory guesses.
+- Every task Files path must have a matching Existing or New entry in Repository Evidence. An Existing path must exist in the repository; a path that does not exist yet must be marked New. Normalize separators and leading `./` consistently; do not replace file evidence with broad directory guesses.
 - Cover every requirement with at least one task.
 - Use exact existing or proposed paths; do not leave placeholders.
 - Do not use `DES-*` IDs in the brief lane.

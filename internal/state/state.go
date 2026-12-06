@@ -12,6 +12,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/lindoelio/spec-driven-steroids/internal/prompts"
 )
 
 // SchemaVersion is the state format version.
@@ -21,7 +23,7 @@ const SchemaVersion = 1
 const FileName = ".state.json"
 
 // PromptVersion is the canonical prompt generation this state follows.
-const PromptVersion = "2.0.0"
+const PromptVersion = prompts.Version
 
 // Lane identifies the planning lane.
 type Lane string

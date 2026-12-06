@@ -95,7 +95,7 @@ sds validate tasks .specs/changes/<slug>/tasks.md --design .specs/changes/<slug>
 sds validate spec <slug> --strict
 ```
 
-**New work uses `--strict`:** structural checks plus semantic coverage, placeholders, task fields, evidence, and approval freshness. Existing artifacts may use `--legacy` until they are migrated. `--strict` never replaces the structural checks.
+**New work uses `--strict`:** structural checks plus semantic coverage, placeholders, task fields, file existence/new declarations, Verify resolution against config/scripts/Makefile/CI, evidence, and approval freshness. Existing artifacts may use `--legacy` until they are migrated. `--strict` never replaces the structural checks.
 
 **Note:** Both `sds` and `spec-driven-steroids` work interchangeably as the CLI command name.
 

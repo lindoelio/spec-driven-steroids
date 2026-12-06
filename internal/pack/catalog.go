@@ -7,6 +7,7 @@ import (
 	"sort"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/assets"
+	"github.com/lindoelio/spec-driven-steroids/internal/prompts"
 )
 
 // The catalog paths, relative to the distribution tree root.
@@ -17,6 +18,8 @@ const (
 	CodexCatalogPath = ".agents/plugins/marketplace.json"
 	// CursorCatalogPath is where Cursor reads a marketplace catalog.
 	CursorCatalogPath = ".cursor-plugin/marketplace.json"
+	// PromptsChecksumPath records the canonical prompt identity in the package.
+	PromptsChecksumPath = "prompts.sha256"
 )
 
 // The layout of the distribution tree.
@@ -216,7 +219,13 @@ func buildTree(meta packageMeta) (*tree, error) {
 		return nil, err
 	}
 
+	checksum, err := prompts.Checksum()
+	if err != nil {
+		return nil, err
+	}
+
 	planned := &tree{}
+	planned.add(PromptsChecksumPath, []byte(checksum+"  "+prompts.Version+"\n"))
 	planned.add(miniMaxIconPath, icon)
 	planned.add(PortableManifestPath, portable)
 	planned.add(ClaudeManifestPath, claude)
