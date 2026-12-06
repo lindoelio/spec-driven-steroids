@@ -26,7 +26,7 @@ Before writing the brief, resolve material ambiguity with the user. Ask all ques
 
 1. Propose a short URL-friendly slug.
 2. Read only repository guidance relevant to this change.
-3. Inspect targeted existing code before naming files or verification commands.
+3. Inspect targeted existing code before naming files or verification commands. Use `sds context <slug>` for the compact artifact and verification pack instead of rereading the whole repository.
 4. Work inline by default. Delegate targeted investigation only when useful and supported, regardless of tool name; do not repeat delegated searches or require an agent feature.
 5. Write `.specs/changes/<slug>/brief.md` using the exact format below.
 6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md --strict`.

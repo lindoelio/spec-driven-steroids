@@ -63,7 +63,7 @@ The `spec-driven-shared-protocol` skill supplies context-preflight, validation c
 
 ## Workflow State
 
-Use `sds status` and `sds next` as the durable source of lane, phase, approval, and resumption state. The small `.specs/changes/<slug>/.state.json` file records decisions that cannot be derived from the artifacts; it is not a workflow engine and does not replace model judgment.
+Use `sds status`, `sds next`, and `sds context` as the durable source of lane, phase, approval, context, and resumption state. Load only the context the current phase needs. The small `.specs/changes/<slug>/.state.json` file records decisions that cannot be derived from the artifacts; it is not a workflow engine and does not replace model judgment.
 
 - Before selecting, resuming, or changing a lane, call `sds status`.
 - Record plan approval with `sds approve --phase plan` only after the user explicitly approves.

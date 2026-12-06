@@ -24,23 +24,6 @@ Read `references/parallel-execution-patterns.md` when executing a phase or full 
 
 Follow the Context Preflight and Phase Gate protocols in the `spec-driven-shared-protocol` skill's `references/shared-protocol.md`.
 
-## Per-Phase Todo List
-
-When this skill begins execution, create a todo list derived from the pending tasks in the approved `tasks.md` for the target slug. Each pending task becomes a todo item. This list is scoped to this phase only — do not carry over items from any previous phase.
-
-### Item Derivation
-
-- Read the approved `tasks.md` for the target slug.
-- For each task that is `- [ ]` (pending), create a corresponding todo item.
-- Skip completed tasks; recover any in-progress task under Interrupted Sessions before selecting new work.
-
-### Progress Rules
-
-- Mark an item `in_progress` when starting that task.
-- Mark an item `completed` only after the task has been verified and marked `- [x]` in `tasks.md`.
-- Do not mark an item `completed` until verification passes.
-- Create a fresh list when this phase begins; do not append to a prior phase's list.
-
 ## Source Of Truth
 
 Use these files in this order:

@@ -21,32 +21,6 @@ Read `references/task-patterns.md` when you need examples of atomic task sizing,
 
 Follow the Context Preflight and Phase Gate protocols in the `spec-driven-shared-protocol` skill's `references/shared-protocol.md`.
 
-## Per-Phase Todo List
-
-When this skill begins execution, create a todo list containing the following items in `pending` state. This list is scoped to this phase only — do not carry over items from any previous phase.
-
-1. Read requirements.md and design.md
-2. Read project guidelines
-3. Review repository evidence for workflow conventions and constraints
-4. Execute non-exhaustive Code Anatomy Discovery Targets and record evidence
-5. Define implementation phases
-6. Create atomic tasks
-7. Add per-phase test tasks
-8. Add acceptance criteria testing phase
-9. Add final checkpoint phase
-10. Save tasks.md
-11. Run CLI validation (`sds validate tasks` + `sds validate spec`)
-12. Complete quality bar self-check
-13. Fix validation failures (if any)
-14. Declare verdict
-
-### Progress Rules
-
-- Mark an item `in_progress` when starting that work step.
-- Mark an item `completed` only after the work step has been verified.
-- Do not mark an item `completed` until verification passes.
-- Create a fresh list when this phase begins; do not append to a prior phase's list.
-
 ## Output File
 
 `.specs/changes/<slug>/tasks.md`

@@ -21,29 +21,6 @@ Read `references/design-section-guide.md` when you need help selecting optional 
 
 Follow the Context Preflight and Phase Gate protocols in the `spec-driven-shared-protocol` skill's `references/shared-protocol.md`.
 
-## Per-Phase Todo List
-
-When this skill begins execution, create a todo list containing the following items in `pending` state. This list is scoped to this phase only — do not carry over items from any previous phase.
-
-1. Read approved requirements.md
-2. Read project guidelines
-3. Review repository evidence for architectural patterns and constraints
-4. Inspect existing codebase patterns
-5. Classify change type
-6. Design architecture with design elements
-7. Save design.md
-8. Run CLI validation (`sds validate design`)
-9. Complete quality bar self-check
-10. Fix validation failures (if any)
-11. Declare verdict
-
-### Progress Rules
-
-- Mark an item `in_progress` when starting that work step.
-- Mark an item `completed` only after the work step has been verified.
-- Do not mark an item `completed` until verification passes.
-- Create a fresh list when this phase begins; do not append to a prior phase's list.
-
 ## Output File
 
 `.specs/changes/<slug>/design.md`

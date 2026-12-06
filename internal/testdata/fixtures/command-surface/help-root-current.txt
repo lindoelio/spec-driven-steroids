@@ -37,6 +37,7 @@ Commands:
                                 artifacts
   verify [options] [slug]       Run the configured fast or full verification,
                                 or one task's Verify command
+  context [options] [slug]      Print a compact context pack for a phase
   inject [options]              Inject platform-specific Spec-Driven configs
   clean [options]               Remove globally injected Spec-Driven Steroids
   package [options]             Render the portable Agent Plugin package and

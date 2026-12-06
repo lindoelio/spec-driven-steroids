@@ -288,8 +288,8 @@
     },
     {
       "path": "skills/spec-driven-brief-planner/SKILL.md",
-      "sha256": "acd7d0c69a3f993d6b34f1e8868fae5fcb5c4cc138d539754c2ad3b6535aac8c",
-      "bytes": 8636
+      "sha256": "acf314fde2f9b77b5a5a6753f671d5681bd3f6f2e3e8273b5679a13cc203c78b",
+      "bytes": 8751
     },
     {
       "path": "skills/spec-driven-planner/references/full-lane-phases.md",
@@ -303,8 +303,8 @@
     },
     {
       "path": "skills/spec-driven-planner/SKILL.md",
-      "sha256": "e6ef4c39dea9ae090e5b6f0d2387eb8734635fd90a299099e53ce9ef91b70eb7",
-      "bytes": 6357
+      "sha256": "59189ea4ad8f9a7599a5c143a8852b4897d92946a05e573ac3125ba4b82235b9",
+      "bytes": 6429
     },
     {
       "path": "skills/spec-driven-requirements-writer/references/requirements-patterns.md",
@@ -313,8 +313,8 @@
     },
     {
       "path": "skills/spec-driven-requirements-writer/SKILL.md",
-      "sha256": "6dce800a034b48fda71ebb2e5a9aa22b14f23e6349b863cbc382c1a2775f511a",
-      "bytes": 8108
+      "sha256": "876abd8942f5307e2a578edead4a220c83ab463083cbc1b19af056443442f76d",
+      "bytes": 7219
     },
     {
       "path": "skills/spec-driven-shared-protocol/references/document-templates.md",
@@ -323,8 +323,13 @@
     },
     {
       "path": "skills/spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "7796ad2e8d861a95bb32d10fa99953383a5a628894c15f6b66b879e7a4e496bb",
-      "bytes": 8963
+      "sha256": "16c17feae54525d0ddf50ba7e5af629591fb77db7f3878655b12896d21ed7652",
+      "bytes": 5502
+    },
+    {
+      "path": "skills/spec-driven-shared-protocol/references/subagent-contracts.md",
+      "sha256": "87458e57e05b89f2617934971d2e8480bda1969a0e8c660b35b839017dc37989",
+      "bytes": 1197
     },
     {
       "path": "skills/spec-driven-shared-protocol/SKILL.md",
@@ -338,8 +343,8 @@
     },
     {
       "path": "skills/spec-driven-task-decomposer/SKILL.md",
-      "sha256": "2ef1bfd74b69e18ea97c06e87b07e1fe9d0e8c04d16efd1efc917739dfefa9c8",
-      "bytes": 12209
+      "sha256": "ed0d9197ae21dad4a47e2b4569d62d0c17de6c430546d2a778188ba4223788b6",
+      "bytes": 11144
     },
     {
       "path": "skills/spec-driven-task-implementer/references/parallel-execution-patterns.md",
@@ -353,8 +358,8 @@
     },
     {
       "path": "skills/spec-driven-task-implementer/SKILL.md",
-      "sha256": "2b3f84fa48ceb89709852b65fdcfa5bf689580712d46fe826a42665b825df6ff",
-      "bytes": 13326
+      "sha256": "e357739c283efc267fc7bf6591c0beb77e350dc16428a24b6a81bdac1b3a7193",
+      "bytes": 12460
     },
     {
       "path": "skills/spec-driven-technical-designer/references/design-section-guide.md",
@@ -363,8 +368,8 @@
     },
     {
       "path": "skills/spec-driven-technical-designer/SKILL.md",
-      "sha256": "0fd220cd4dc8728d3b6e5e6989d67961a9c9a45b444dcb7c529741496397e3bc",
-      "bytes": 10707
+      "sha256": "9f691eb92d49a6fffbbc64b5a1d1ac57961de971dc515b22b1b9f2476148c400",
+      "bytes": 9793
     },
     {
       "path": "skills/universal-live-check/references/backend-checks.md",

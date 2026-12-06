@@ -33,6 +33,7 @@ func NewProgram() *cmdr.Command {
 	program.AddCommand(NewGuardCommand())
 	program.AddCommand(NewAbandonCommand())
 	program.AddCommand(NewVerifyCommand())
+	program.AddCommand(NewContextCommand())
 
 	program.AddCommand(NewInjectCommand())
 	program.AddCommand(NewCleanCommand())
