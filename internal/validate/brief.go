@@ -61,6 +61,21 @@ type briefTask struct {
 	requirementRefs []string
 }
 
+// ValidateBriefWithOptions validates a brief and optionally applies the strict
+// semantic checks.
+func ValidateBriefWithOptions(path string, strict bool, legacy bool) (Result, error) {
+	result, err := ValidateBrief(path)
+	if err != nil || !strict || legacy {
+		return result, err
+	}
+	content, readErr := readFileContent(resolvePath(path))
+	if readErr != nil {
+		return result, nil
+	}
+	applyBriefFileSemantic(&result, content)
+	return result, nil
+}
+
 // ValidateBrief validates a brief.md file.
 func ValidateBrief(path string) (Result, error) {
 	fullPath := resolvePath(path)

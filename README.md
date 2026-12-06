@@ -124,8 +124,8 @@ or install manifests. Exit codes: `0` success, `1` validation/partial failure, `
 # Validate spec folder structure
 sds validate structure <slug>
 
-# Validate a lightweight brief
-sds validate brief <path>
+# Validate a lightweight brief (structural + semantic)
+sds validate brief <path> --strict
 
 # Validate EARS requirements
 sds validate requirements <path>
@@ -136,8 +136,8 @@ sds validate design <path>
 # Validate task structure and traceability
 sds validate tasks <path>
 
-# Auto-detect and validate a brief or full spec
-sds validate spec <slug>
+# Auto-detect and validate a brief or full spec (structural + semantic)
+sds validate spec <slug> --strict
 
 # Aggregate every spec in one result
 sds validate all --format json
@@ -145,11 +145,38 @@ sds validate all --format json
 
 Mermaid validation is structural and best-effort; it checks diagram type and sequence participant references but is not a full Mermaid parser.
 
+`--strict` keeps every structural check and adds semantic checks: unresolved placeholders, REQ-to-design and REQ-to-test coverage, `Files` and `Verify` on tasks, `Evidence` on completed tasks, known verification commands, and fresh plan approvals. Existing artifacts can use `--legacy` until they are migrated.
+
 Brief validation warns when task file paths lack matching Repository Evidence entries or a Verify field lacks a backticked command or `Check: <action> => <observable outcome>`. These warnings do not invalidate existing briefs or change successful aggregate exit codes. New plans must resolve them before approval; syntactic checks alone do not prove correctness.
+
+### Repository Configuration
+
+A repository can declare its verification commands and protected paths in `.sds/config.json`. The file is optional; the validator and `sds verify` infer common cases when it is absent.
+
+```json
+{
+  "verify": { "fast": "go test ./...", "full": "go test ./..." },
+  "protectedPaths": ["internal/auth/", "migrations/"]
+}
+```
 
 ### Other Commands
 
 ```bash
+# Show the lane, phase, approval and next action
+sds status <slug>
+
+# Record explicit human approval
+sds approve --phase plan <slug>
+sds approve --phase implementation <slug>
+
+# Check that planning did not modify implementation files
+sds guard --pre-approval <slug>
+
+# Run the fast, full or task-level verification
+sds verify <slug> --fast
+sds verify <slug> --task 2.1
+
 # Clean globally injected steroids
 sds clean --global
 

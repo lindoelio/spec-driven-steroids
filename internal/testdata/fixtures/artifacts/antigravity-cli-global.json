@@ -352,8 +352,8 @@
     {
       "root": "skills",
       "path": "spec-driven-brief-planner/SKILL.md",
-      "sha256": "1564b44083d0d65040739a1eb5ae884fda6507dd97d0f3f2c2b83f53f800c180",
-      "bytes": 7977
+      "sha256": "bce08ee4a25d9d4a26d997878e8b5f8b591e1adedde61627747058e0044ba576",
+      "bytes": 7986
     },
     {
       "root": "skills",
@@ -394,8 +394,8 @@
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "5c91ca1f7e8853ba73623176626eb48503f49fdcdd4177e7129e6f81d090988e",
-      "bytes": 8656
+      "sha256": "40930b58fe9d14775240c1cdcf28bc2f633d76b6c723c782c3a79c9739cd22c0",
+      "bytes": 8920
     },
     {
       "root": "skills",

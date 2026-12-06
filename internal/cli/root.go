@@ -32,6 +32,7 @@ func NewProgram() *cmdr.Command {
 	program.AddCommand(NewApproveCommand())
 	program.AddCommand(NewGuardCommand())
 	program.AddCommand(NewAbandonCommand())
+	program.AddCommand(NewVerifyCommand())
 
 	program.AddCommand(NewInjectCommand())
 	program.AddCommand(NewCleanCommand())

@@ -68,7 +68,7 @@ After writing a spec artifact, validate it using the CLI. Do not claim validatio
 ### Brief Validation
 
 ```bash
-sds validate brief .specs/changes/<slug>/brief.md
+sds validate brief .specs/changes/<slug>/brief.md --strict
 ```
 
 ### Requirements Validation
@@ -92,8 +92,10 @@ sds validate tasks .specs/changes/<slug>/tasks.md --design .specs/changes/<slug>
 ### Full Spec Validation
 
 ```bash
-sds validate spec <slug>
+sds validate spec <slug> --strict
 ```
+
+**New work uses `--strict`:** structural checks plus semantic coverage, placeholders, task fields, evidence, and approval freshness. Existing artifacts may use `--legacy` until they are migrated. `--strict` never replaces the structural checks.
 
 **Note:** Both `sds` and `spec-driven-steroids` work interchangeably as the CLI command name.
 

@@ -25,7 +25,7 @@ Read the lane-selection reference in the `spec-driven-planner` skill before plan
 3. Inspect targeted existing code before naming files or verification commands.
 4. Work inline by default. Delegate targeted investigation only when useful and supported, regardless of tool name; do not repeat delegated searches or require an agent feature.
 5. Write `.specs/changes/<slug>/brief.md` using the exact format below.
-6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md`.
+6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md --strict`.
 7. Fix validation failures and re-run both commands.
 8. Run `sds guard --pre-approval <slug>` before asking for approval.
 9. Stop and ask: `Verdict: PASS. Approve brief <slug> for implementation?`

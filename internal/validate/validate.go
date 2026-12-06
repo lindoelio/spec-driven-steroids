@@ -190,6 +190,10 @@ type Options struct {
 	Changed string
 	// Format is "text" or "json".
 	Format string
+	// Strict adds the semantic checks to the structural ones.
+	Strict bool
+	// Legacy relaxes only the new semantic checks for old artifacts.
+	Legacy bool
 }
 
 // Run dispatches to the sub-validator.
@@ -207,6 +211,8 @@ func Run(subcommand string, args []string, format string) (Result, error) {
 		Design:       flags["design"],
 		Changed:      flags["changed"],
 		Format:       format,
+		Strict:       hasArgument(args, "--strict"),
+		Legacy:       hasArgument(args, "--legacy"),
 	}
 
 	return runSubcommand(subcommand, positional, options)
@@ -247,7 +253,7 @@ func runSubcommand(subcommand string, positional []string, options Options) (Res
 		if len(positional) == 0 {
 			return Result{}, &CLIError{Message: "error: missing required argument 'path'", Code: 1}
 		}
-		return ValidateBrief(positional[0])
+		return ValidateBriefWithOptions(positional[0], options.Strict, options.Legacy)
 
 	case "requirements":
 		if len(positional) == 0 {
@@ -271,7 +277,7 @@ func runSubcommand(subcommand string, positional []string, options Options) (Res
 		if len(positional) == 0 {
 			return Result{}, &CLIError{Message: "error: missing required argument 'slug'", Code: 1}
 		}
-		return ValidateSpec(positional[0], targetDir)
+		return ValidateSpecWithOptions(positional[0], targetDir, options.Strict, options.Legacy)
 
 	case "all":
 		return ValidateAll(targetDir, options.Changed)
@@ -479,4 +485,15 @@ func asCLIError(err error, target **CLIError) bool {
 		*target = cliError
 	}
 	return ok
+}
+
+// hasArgument reports whether an argument carrying the exact option name is
+// present. The validator options are flags, so their parsed value is empty.
+func hasArgument(args []string, name string) bool {
+	for _, argument := range args {
+		if argument == name {
+			return true
+		}
+	}
+	return false
 }

@@ -70,10 +70,14 @@ func newValidateBriefCommand() *cmdr.Command {
 
 	cmd.Description("Validate a brief.md file for structure, bounded scope, and requirement-to-task traceability")
 	cmd.Argument("<path>", "Path to brief.md file")
+	cmd.Option("--strict", "Add the semantic checks to the structural ones")
+	cmd.Option("--legacy", "Relax only the new semantic checks for an old brief")
 	cmd.OptionWithDefault("--format <text|json>", "Output format (text or json)", "text")
 	cmd.Action(func(command *cmdr.Command, args []string) error {
 		options := validate.Options{
 			Format: command.OptString("format"),
+			Strict: command.OptBool("strict"),
+			Legacy: command.OptBool("legacy"),
 		}
 		return runValidate("brief", args, options)
 	})
@@ -145,11 +149,15 @@ func newValidateSpecCommand() *cmdr.Command {
 	cmd.Description("Validate a brief or full spec with cross-file traceability")
 	cmd.Argument("<slug>", "Spec slug (e.g., my-feature)")
 	cmd.OptionWithDefault("--target-dir <path>", "Project root directory", validate.WorkingDirectory())
+	cmd.Option("--strict", "Add the semantic checks to the structural ones")
+	cmd.Option("--legacy", "Relax only the new semantic checks for an old spec")
 	cmd.OptionWithDefault("--format <text|json>", "Output format (text or json)", "text")
 	cmd.Action(func(command *cmdr.Command, args []string) error {
 		options := validate.Options{
 			Format:    command.OptString("format"),
 			TargetDir: command.OptString("target-dir"),
+			Strict:    command.OptBool("strict"),
+			Legacy:    command.OptBool("legacy"),
 		}
 		return runValidate("spec", args, options)
 	})
