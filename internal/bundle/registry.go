@@ -14,13 +14,13 @@ var coreSkillDirs = []string{
 	"spec-driven-task-implementer",
 	"spec-driven-shared-protocol",
 	"agent-work-auditor",
+	"project-guidelines-writer",
 }
 
 // optionalSkillDirs are demoted skills kept for compatibility and explicit
 // opt-in. The core workflow does not depend on them.
 var optionalSkillDirs = []string{
 	"long-running-work-planning",
-	"project-guidelines-writer",
 	"code-review-hardening",
 	"quality-grading",
 	"universal-live-check",

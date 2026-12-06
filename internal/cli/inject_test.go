@@ -84,3 +84,41 @@ func TestTheInjectedArtifactsAreRegularFilesInsideTheDeclaredRoots(t *testing.T)
 		t.Fatal("the injection wrote no file")
 	}
 }
+
+// TestTheDefaultInstallShipsTheGuidelinesCommandWithItsSkill guards the
+// dependency between the command and the skill it loads.
+func TestTheDefaultInstallShipsTheGuidelinesCommandWithItsSkill(t *testing.T) {
+	project := t.TempDir()
+	state := t.TempDir()
+
+	previous, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("resolve the working directory: %v", err)
+	}
+	if err := os.Chdir(project); err != nil {
+		t.Fatalf("enter the project directory: %v", err)
+	}
+	defer func() {
+		if err := os.Chdir(previous); err != nil {
+			t.Fatalf("restore the working directory: %v", err)
+		}
+	}()
+	t.Setenv("SDS_CONFIG_DIR", state)
+
+	program := NewProgram()
+	var written strings.Builder
+	program.SetOut(&written)
+	program.SetErr(&written)
+	if err := program.Parse([]string{"inject", "--platform", "claudecode", "--scope", "project", "--yes", "--templates", "bundled"}); err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+
+	command := filepath.Join(project, ".claude", "commands", "inject-guidelines.md")
+	if _, err := os.Stat(command); err != nil {
+		t.Fatalf("the default install does not ship the guidelines command: %v", err)
+	}
+	skill := filepath.Join(project, ".claude", "skills", "project-guidelines-writer", "SKILL.md")
+	if _, err := os.Stat(skill); err != nil {
+		t.Fatalf("the default install does not ship the guidelines skill: %v", err)
+	}
+}

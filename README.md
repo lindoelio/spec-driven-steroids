@@ -248,10 +248,11 @@ The CLI installs the core skills by default. `sds inject --all` adds the optiona
 | `spec-driven-task-implementer` | Execute tasks from tasks.md | 4 |
 | `spec-driven-shared-protocol` | Supply context, validation, and quality-gate protocols | Both lanes |
 | `agent-work-auditor` | Read-only spec, code, quality, and migration review | Planning and Code Review |
+| `project-guidelines-writer` | Generate the repository guideline documents used by `/inject-guidelines` | Repository setup |
 
 ### Optional Skills
 
-These are demoted: the core workflow does not depend on them. `code-review-hardening` is a compatibility shim for `agent-work-auditor`; `quality-grading` is an optional rubric; `universal-live-check` is superseded by `sds verify`; `long-running-work-planning` is optional; `project-guidelines-writer` is the separate `/inject-guidelines` command.
+These are demoted: the core workflow does not depend on them. `code-review-hardening` is a compatibility shim for `agent-work-auditor`; `quality-grading` is an optional rubric; `universal-live-check` is superseded by `sds verify`; `long-running-work-planning` is optional.
 
 | Skill | Purpose |
 |-------|---------|
@@ -259,7 +260,6 @@ These are demoted: the core workflow does not depend on them. `code-review-harde
 | `code-review-hardening` | Compatibility shim for `agent-work-auditor` |
 | `universal-live-check` | Optional verification discovery |
 | `long-running-work-planning` | Optional durable checkpointing |
-| `project-guidelines-writer` | Generate repository guidelines |
 
 ### Agents Injected
 

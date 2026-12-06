@@ -61,11 +61,11 @@ func TestRequiredSkillFilesWithoutSkills(t *testing.T) {
 }
 
 func TestCoreAndOptionalSkills(t *testing.T) {
-	if got := len(CoreSkills()); got != 8 {
-		t.Fatalf("core skills = %d, want 8", got)
+	if got := len(CoreSkills()); got != 9 {
+		t.Fatalf("core skills = %d, want 9", got)
 	}
-	if got := len(OptionalSkills()); got != 5 {
-		t.Fatalf("optional skills = %d, want 5", got)
+	if got := len(OptionalSkills()); got != 4 {
+		t.Fatalf("optional skills = %d, want 4", got)
 	}
 	if got := len(AllSkills()); got != 13 {
 		t.Fatalf("all skills = %d, want 13", got)
