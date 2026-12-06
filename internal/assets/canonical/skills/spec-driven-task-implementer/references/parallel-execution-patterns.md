@@ -94,7 +94,7 @@ Return:
 After all sub-agents in a batch complete, reconcile results and save verified [x] transitions serially in `tasks.md`:
 
 1. Every task in the batch is `- [x]`
-2. No unexpected files were changed (compare each sub-agent's file list against the design's Code Anatomy)
+2. No unexpected files were changed (compare each sub-agent's file list against the design's Impact Map)
 3. If any task failed:
    - Diagnose: was it a spec conflict, a real bug, or a transient issue?
    - Fix sequentially before spawning the next batch

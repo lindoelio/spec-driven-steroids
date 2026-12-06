@@ -44,7 +44,7 @@ See the `spec-driven-shared-protocol` skill's `references/document-templates.md`
 - Include `## Repository Constraints` when guidelines, repository evidence, or design evidence affects task ordering, test placement, naming, package boundaries, or verification commands.
 - Include `## Test Matrix` when more than one acceptance criterion is tested.
 - Include `## Risks And Rollback` for risky or destructive work.
-- If `design.md` Code Anatomy uses `Coverage: Representative` or `Coverage: Initial Discovery Only`, execute every Discovery Target before writing tasks and include `## Discovery Evidence`.
+- If `design.md` Impact Map uses `Coverage: Representative` or `Coverage: Initial Discovery Only`, execute every Discovery Target before writing tasks and include `## Discovery Evidence`.
 
 ## Task Types
 
@@ -70,7 +70,7 @@ Rules:
 
 ### Phase 3 Discovery Evidence
 
-For non-exhaustive Code Anatomy, discovery is decomposition work, not an implementation task. Execute every design `Discovery Target` and record one evidence block per target before the first implementation phase:
+For non-exhaustive Impact Map, discovery is decomposition work, not an implementation task. Execute every design `Discovery Target` and record one evidence block per target before the first implementation phase:
 
 ```markdown
 ## Discovery Evidence
@@ -175,7 +175,7 @@ When `sds validate tasks` or `sds validate spec` returns errors:
 3. Add missing `_Implements:` lines to non-checkpoint tasks
 4. Add or fix `DES-*` references so they match `design.md`
 5. Add or fix test tasks so every acceptance criterion is covered
-6. Add or fix Phase 3 Discovery Evidence required by non-exhaustive Code Anatomy
+6. Add or fix Phase 3 Discovery Evidence required by non-exhaustive Impact Map
 
 After 3 failed validation attempts:
 1. Summarize remaining errors
@@ -200,7 +200,7 @@ Before returning the tasks, verify:
 - [ ] Every task uses checkbox format
 - [ ] Every non-checkpoint task includes `Change:`, `Files:`, `Verify:`, and `_Implements:`
 - [ ] Each implementation-bearing phase contains at least one `Test:` task or a Verify command exercising the behavior
-- [ ] Non-exhaustive Code Anatomy has complete Phase 3 Discovery Evidence and no discovery/inventory implementation task
+- [ ] Non-exhaustive Impact Map has complete Phase 3 Discovery Evidence and no discovery/inventory implementation task
 - [ ] Every `DES-*` from `design.md` is covered by implementation tasks
 - [ ] Every `REQ-*` acceptance criterion is covered by at least one test task
 - [ ] No HTML comments or drafting notes remain

@@ -34,7 +34,7 @@ Use these files in this order:
 
 If these inputs conflict, stop and resolve the conflict before continuing.
 
-`Code Anatomy` is not a closed completion checklist unless `design.md` says `Coverage: Exhaustive`. New non-exhaustive specs complete discovery during Phase 3 and enter implementation with a stable task plan. For a legacy approved spec that already contains a discovery/inventory task, execute that task first.
+`Impact Map` is not a closed completion checklist unless `design.md` says `Coverage: Exhaustive`. New non-exhaustive specs complete discovery during Phase 3 and enter implementation with a stable task plan. For a legacy approved spec that already contains a discovery/inventory task, execute that task first.
 
 ## Task Status Rules
 
@@ -241,5 +241,5 @@ If material ambiguity or a blocking spec conflict prevents safe implementation, 
 - silently diverging from the design
 - marking tasks complete without verification
 - batching multiple task status updates after the fact
-- treating non-exhaustive Code Anatomy as a closed file list
+- treating non-exhaustive Impact Map as a closed file list
 - creating additional files in `.specs/changes/<slug>/`. Only write to tasks.md for status updates and task amendments allowed by the Task Amendment Protocol

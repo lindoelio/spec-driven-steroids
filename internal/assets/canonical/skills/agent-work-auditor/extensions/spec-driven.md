@@ -25,7 +25,7 @@ Verify the complete REQ → DES → TASK → CODE chain:
 | TASK coverage | Every DES-* has at least one TASK implementing it |
 | CODE coverage | Every TASK has corresponding code changes |
 | REQ implementation coverage | Every REQ-* acceptance criterion has an implementation task or explicit allowed rationale |
-| Discovery coverage | Non-exhaustive Code Anatomy has completed Phase 3 evidence reflected in the approved tasks |
+| Discovery coverage | Non-exhaustive Impact Map has completed Phase 3 evidence reflected in the approved tasks |
 
 ### 2. Phase Gate Compliance
 
@@ -45,7 +45,7 @@ Additional spec-driven checks beyond CORE "Rigorous Against Prompt/Spec":
 - Code changes match TASK descriptions
 - No scope creep (changes outside spec scope)
 - No descoping without explicit approval
-- Non-exhaustive Code Anatomy is not treated as a closed completion checklist
+- Non-exhaustive Impact Map is not treated as a closed completion checklist
 - Task amendments are present for genuinely unexpected implementation findings after Phase 3 discovery
 - Phase gate sequencing is correct
 
@@ -63,7 +63,7 @@ Flag changes that are:
 | Missing REQ→DES trace | blocking | author-required |
 | Missing DES→TASK trace | blocking | author-required |
 | Missing REQ implementation coverage | blocking | author-required |
-| Missing or incomplete Phase 3 Discovery Evidence for non-exhaustive Code Anatomy | blocking | author-required |
+| Missing or incomplete Phase 3 Discovery Evidence for non-exhaustive Impact Map | blocking | author-required |
 | Phase gate violation | blocking | author-required |
 | Implementation mismatch | blocking | author-required |
 | Scope creep | warning | author-required |

@@ -50,7 +50,7 @@ Choose one primary change type and use it to determine depth and section inclusi
 These sections must always be present in a full design document:
 - `## Overview`
 - `## System Architecture`
-- `## Code Anatomy`
+- `## Impact Map`
 - `## Repository Context Evidence`
 - `## Traceability Matrix`
 
@@ -79,14 +79,14 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
   - a Mermaid diagram when the element has a flow, boundary, or sequence that a diagram makes clearer
   - an `_Implements: REQ-X.Y_` line
 - Every referenced requirement must exist in `requirements.md`.
-- Treat `## Code Anatomy` as an **impact map**, not a fake inventory: touched areas, contracts, discovery targets, and out-of-scope areas. It is not a closed completion checklist.
-- `## Code Anatomy` must include `### Coverage Declaration`, `### Required Touchpoints`, `### Known Impact Surface`, `### Discovery Targets`, and `### Out of Scope`.
+- Treat `## Impact Map` as an **impact map**, not a fake inventory: touched areas, contracts, discovery targets, and out-of-scope areas. It is not a closed completion checklist.
+- `## Impact Map` must include `### Coverage Declaration`, `### Required Touchpoints`, `### Known Impact Surface`, `### Discovery Targets`, and `### Out of Scope`.
 - `### Coverage Declaration` must use exactly one value: `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`.
 - Use `### Required Touchpoints` for files/directories that must change. Existing paths must be verified by `Glob` or `Read`; proposed paths must be labeled `New`.
 - Use `### Known Impact Surface` for files/directories that must be considered but may not change.
 - Use `### Discovery Targets` for searches, patterns, commands, or areas that must be investigated during task decomposition.
 - Use `### Out of Scope` for areas explicitly excluded from the change.
-- If coverage is not `Exhaustive`, state that Code Anatomy is not a completion checklist and that every Discovery Target must be executed during Phase 3 before `tasks.md` is written.
+- If coverage is not `Exhaustive`, state that Impact Map is not a completion checklist and that every Discovery Target must be executed during Phase 3 before `tasks.md` is written.
 - Use `## Traceability Matrix` to map every `DES-*` element to requirements.
 - Prefer architecture decisions over implementation details.
 - Record alternatives and rationale in `## Key Decisions` when a real choice was made.
@@ -149,9 +149,9 @@ If project guideline files do not exist:
 
 Before returning the design, verify:
 - [ ] Document starts with `# Design Document`
-- [ ] `## Overview`, `## System Architecture`, `## Code Anatomy`, `## Repository Context Evidence`, and `## Traceability Matrix` are present
-- [ ] `## Code Anatomy` declares `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`
-- [ ] Non-exhaustive Code Anatomy includes actionable discovery targets and warns that the list is not a completion checklist
+- [ ] `## Overview`, `## System Architecture`, `## Impact Map`, `## Repository Context Evidence`, and `## Traceability Matrix` are present
+- [ ] `## Impact Map` declares `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`
+- [ ] Non-exhaustive Impact Map includes actionable discovery targets and warns that the list is not a completion checklist
 - [ ] Every design element uses `### DES-N: Title`
 - [ ] Diagrams are present where they add information
 - [ ] Every design element includes `_Implements: REQ-X.Y_`

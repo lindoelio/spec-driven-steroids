@@ -23,7 +23,7 @@ Before finalizing a design element:
 2. Confirm its `_Implements:` line references real `REQ-*` criteria.
 3. Confirm the same references appear in the Traceability Matrix.
 
-## Code Anatomy Coverage
+## Impact Map Coverage
 
 Use the narrowest honest coverage level:
 
@@ -31,4 +31,4 @@ Use the narrowest honest coverage level:
 - `Coverage: Representative` when the design identifies important touchpoints but Phase 3 must still search for additional affected paths.
 - `Coverage: Initial Discovery Only` when the design intentionally stops at starting points and requires Phase 3 inventory before task decomposition.
 
-For `Representative` or `Initial Discovery Only`, include concrete `Discovery Targets` such as grep patterns, route directories, exported symbols, test suites, CLI commands, generated files, or integration boundaries. Phase 3 executes every target and records the result before `tasks.md` is approved. Do not let a representative Code Anatomy read like a closed completion checklist.
+For `Representative` or `Initial Discovery Only`, include concrete `Discovery Targets` such as grep patterns, route directories, exported symbols, test suites, CLI commands, generated files, or integration boundaries. Phase 3 executes every target and records the result before `tasks.md` is approved. Do not let a representative Impact Map read like a closed completion checklist.

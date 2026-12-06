@@ -10,7 +10,7 @@ Guidance for auditing task lists (implementation plans, task breakdowns).
 - All design elements are covered
 - All requirements have test coverage
 - All acceptance criteria have implementation coverage or an explicit allowed rationale
-- Non-exhaustive Code Anatomy has complete Phase 3 Discovery Evidence reflected in implementation tasks
+- Non-exhaustive Impact Map has complete Phase 3 Discovery Evidence reflected in implementation tasks
 - Dependencies are identified
 
 ### Correctness

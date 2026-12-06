@@ -15,7 +15,7 @@ Use this reference when tasks feel too broad, phases feel uneven, or acceptance-
 4. Supporting integration or error handling
 5. Final Verification
 
-If the design's Code Anatomy coverage is `Representative` or `Initial Discovery Only`, execute every Discovery Target and record evidence before writing Phase 1 tasks.
+If the design's Impact Map coverage is `Representative` or `Initial Discovery Only`, execute every Discovery Target and record evidence before writing Phase 1 tasks.
 
 ## Per-Phase Test Pattern
 
@@ -40,7 +40,7 @@ The per-slice test validates the slice's output. A separate cross-cutting accept
 
 ## Phase 3 Discovery Pattern
 
-Use this before implementation phases for non-exhaustive Code Anatomy:
+Use this before implementation phases for non-exhaustive Impact Map:
 
 ```markdown
 ## Discovery Evidence

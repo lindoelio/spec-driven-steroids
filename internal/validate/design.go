@@ -25,10 +25,10 @@ var codeAnatomyRequiredSubsections = []string{
 var validCoverageValues = []string{"Exhaustive", "Representative", "Initial Discovery Only"}
 
 var (
-	codeAnatomyHeadingPattern = regexp.MustCompile(`(?mi)^##\s+Code Anatomy\b.*$`)
+	codeAnatomyHeadingPattern = regexp.MustCompile(`(?mi)^##\s+(?:Code Anatomy|Impact Map)\b.*$`)
 	nextSectionPattern        = regexp.MustCompile(`\n##\s+`)
 	coveragePattern           = regexp.MustCompile(`(?im)^\s*Coverage:\s*(.+?)\s*$`)
-	designSectionPattern      = regexp.MustCompile(`(?i)##\s+(Overview|Code Anatomy|Traceability Matrix)`)
+	designSectionPattern      = regexp.MustCompile(`(?i)##\s+(Overview|Code Anatomy|Impact Map|Traceability Matrix)`)
 	actionableTablePattern    = regexp.MustCompile(`\|[^\n]*\|[^\n]*\|`)
 	actionableBulletPattern   = regexp.MustCompile(`(?m)^-\s+\S`)
 	notChecklistPattern       = regexp.MustCompile(`(?i)not\s+(?:a\s+)?(?:closed\s+)?(?:completion\s+)?checklist|not\s+exhaustive`)
@@ -78,11 +78,11 @@ func VerifyDesignFile(content string, requirementsContent string) Result {
 			Set("suggestedFix", "Add ## System Architecture section with Mermaid diagrams").
 			Set("skillDocLink", SKILL_DOC_DESIGN))
 	}
-	if enforceDocumentSections && !strings.Contains(content, "## Code Anatomy") {
+	if enforceDocumentSections && !strings.Contains(content, "## Code Anatomy") && !strings.Contains(content, "## Impact Map") {
 		errors = append(errors, *shared.NewIssue("error").
 			Set("errorType", "Structure Error").
-			Set("context", "Code Anatomy section not found").
-			Set("suggestedFix", "Add ## Code Anatomy section with file paths and details").
+			Set("context", "Impact Map or legacy Code Anatomy section not found").
+			Set("suggestedFix", "Add ## Impact Map with the touched areas and out-of-scope areas").
 			Set("skillDocLink", SKILL_DOC_DESIGN))
 	}
 

@@ -37,8 +37,8 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/artifacts/design.md",
-      "sha256": "3433e1e22d555e70ddf504c55f7b6cb500fd80722ff21bd20aca6be4203b54ed",
-      "bytes": 2878
+      "sha256": "bd00f7200673b9a3bde92e0e28efa09decaa790b387faee4475b600e8f89f105",
+      "bytes": 2870
     },
     {
       "root": "skills",
@@ -49,8 +49,8 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/artifacts/tasks.md",
-      "sha256": "0d690dabf1d9c09677daf292b25c366dd29ca235a996ebad516f48f4861b7bc3",
-      "bytes": 2462
+      "sha256": "a24e63d2da5af6a51aedbbd98c9e231234e2289b0da5eb046cf15f53ae5aeb73",
+      "bytes": 2460
     },
     {
       "root": "skills",
@@ -97,8 +97,8 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/extensions/spec-driven.md",
-      "sha256": "77ea310ed6d88e57a33ac4e6d75c85082cab654632e455b57579ca845d9ff100",
-      "bytes": 3110
+      "sha256": "09f631e21d8939a86e6862a7d9c8254d1047b7175f359ffb97ece3e97bec0b82",
+      "bytes": 3104
     },
     {
       "root": "skills",
@@ -367,8 +367,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "d90540e38809378a935a5d02e8b3c90f9248f8dbe569f0af471884ba0f80300b",
-      "bytes": 13765
+      "sha256": "8e7d901cd50ec49067937e4ef2832560622ba1c6dd8c18528b6a9e1b54df9fab",
+      "bytes": 13763
     },
     {
       "root": "skills",
@@ -397,7 +397,7 @@
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/document-templates.md",
-      "sha256": "4de4d18945586fe2f931f251bde8ea65859a6579213b8f3de2c0d0cd4ca4c053",
+      "sha256": "fc244ec849e3a48ce16a4e81cebee3cb9f2341e1e5295800246446ebd5705ec2",
       "bytes": 8304
     },
     {
@@ -421,20 +421,20 @@
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/references/task-patterns.md",
-      "sha256": "633c149e53e1e196fece9353c2313e86e97d2da52ac927c3b07e616de57e1f6e",
-      "bytes": 3968
+      "sha256": "c66e03a9da454562d8944ca3c58b1d44f3b99c3330cdc2ab1593e75c9d344321",
+      "bytes": 3964
     },
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/SKILL.md",
-      "sha256": "ed0d9197ae21dad4a47e2b4569d62d0c17de6c430546d2a778188ba4223788b6",
-      "bytes": 11144
+      "sha256": "aa410b85136d8fe4d9e7851f8a33d7c46598630ae1c90aab2fd6bfdabe5a1c87",
+      "bytes": 11136
     },
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/references/parallel-execution-patterns.md",
-      "sha256": "e66852c88332b0ad49c6d2677c0279c8443aefc77adfc01f818027656c0681e2",
-      "bytes": 4160
+      "sha256": "afc83f83f3fe04a2b3d0e7d2aaa942f6b058ff7da465c23a56c398b771eb4bc6",
+      "bytes": 4158
     },
     {
       "root": "skills",
@@ -445,20 +445,20 @@
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/SKILL.md",
-      "sha256": "ac9efbc30cc246da7b5135513e4631f520ee666c472f242ce27cd6d07fd2cdb7",
-      "bytes": 12797
+      "sha256": "5d7c917b6b3eb632c8fd3db4f5b2b3f900bb6939a8633782d7fa0d69d5651c30",
+      "bytes": 12793
     },
     {
       "root": "skills",
       "path": "spec-driven-technical-designer/references/design-section-guide.md",
-      "sha256": "a694f84dbd1962d54c7a84c12cbff74534f7bdaf4f44a20fbe3ea5346edfbc1c",
-      "bytes": 1775
+      "sha256": "6dc3afb4358397feab19f79d8bf0abd6232352f7c90c78e48019706b3cdcaed6",
+      "bytes": 1771
     },
     {
       "root": "skills",
       "path": "spec-driven-technical-designer/SKILL.md",
-      "sha256": "9f691eb92d49a6fffbbc64b5a1d1ac57961de971dc515b22b1b9f2476148c400",
-      "bytes": 9793
+      "sha256": "5d211552f48318a2abf7a8df6e36d15588777b98ec4998d374e5ae803eb9cf70",
+      "bytes": 9779
     },
     {
       "root": "skills",

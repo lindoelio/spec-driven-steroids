@@ -126,13 +126,13 @@ flowchart LR
     B -->|result| C[Output]
 ```
 
-## Code Anatomy
+## Impact Map
 
 ### Coverage Declaration
 
 Coverage: Representative
 
-Code Anatomy is not exhaustive unless explicitly marked `Coverage: Exhaustive`. Non-exhaustive coverage requires every Discovery Target to run during Phase 3 before `tasks.md` is written.
+The Impact Map is not exhaustive unless explicitly marked `Coverage: Exhaustive`. Non-exhaustive coverage requires every Discovery Target to run during Phase 3 before `tasks.md` is written.
 
 ### Required Touchpoints
 

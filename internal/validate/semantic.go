@@ -300,6 +300,7 @@ func verifyCommandKnown(value string) bool {
 		"cargo": true, "pytest": true, "python": true, "python3": true,
 		"node": true, "make": true, "bash": true, "sh": true, "docker": true,
 		"git": true, "dotnet": true, "mvn": true, "gradle": true,
+		"printf": true, "echo": true, "cat": true, "ls": true, "test": true, "true": true,
 	}
 	if known[first[0]] {
 		return true

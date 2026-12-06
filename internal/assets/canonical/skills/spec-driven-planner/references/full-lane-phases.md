@@ -102,7 +102,7 @@ Invoke the `spec-driven-task-decomposer` skill.
 1. Use approved `requirements.md` and `design.md`.
 2. Load the `long-running-work-planning` skill at the start of the phase when available.
 3. Run the mandatory context preflight for `tasks` and pass the results to the skill.
-4. If Code Anatomy coverage is not `Exhaustive`, execute every `Discovery Target` before decomposition and record Target, Result, and Plan impact evidence.
+4. If Impact Map coverage is not `Exhaustive`, execute every `Discovery Target` before decomposition and record Target, Result, and Plan impact evidence.
 5. If discovery changes approved architecture, public contracts, scope, security posture, or operational risk, stop and return to Phase 2 review.
 6. Invoke the `spec-driven-task-decomposer` skill with the completed discovery evidence.
 7. The phase skill writes `.specs/changes/<slug>/tasks.md` with `## Discovery Evidence` when coverage is non-exhaustive. Do not emit a discovery/inventory implementation task.
