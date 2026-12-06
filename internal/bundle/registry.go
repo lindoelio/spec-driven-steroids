@@ -3,8 +3,33 @@ package bundle
 // The skill registry names the skills the canonical tree carries and the
 // files a bundle must provide for them.
 
+// coreSkillDirs are the skills the workflow depends on. They are the default
+// install set.
+var coreSkillDirs = []string{
+	"spec-driven-planner",
+	"spec-driven-brief-planner",
+	"spec-driven-requirements-writer",
+	"spec-driven-technical-designer",
+	"spec-driven-task-decomposer",
+	"spec-driven-task-implementer",
+	"spec-driven-shared-protocol",
+	"agent-work-auditor",
+}
+
+// optionalSkillDirs are demoted skills kept for compatibility and explicit
+// opt-in. The core workflow does not depend on them.
+var optionalSkillDirs = []string{
+	"long-running-work-planning",
+	"project-guidelines-writer",
+	"code-review-hardening",
+	"quality-grading",
+	"universal-live-check",
+}
+
 // steroidSkillDirs are the thirteen skill directories the canonical tree
-// carries and a template bundle must provide.
+// carries. RequiredSkills keeps returning all of them for one compatibility
+// release; CoreSkills is the default install set and OptionalSkills is the
+// demoted set.
 var steroidSkillDirs = []string{
 	"spec-driven-planner",
 	"spec-driven-technical-designer",
@@ -25,7 +50,8 @@ var steroidSkillDirs = []string{
 // entry point.
 const plannerSkill = "spec-driven-planner"
 
-// RequiredSkills returns the thirteen required skill directory names.
+// RequiredSkills returns the thirteen skill directory names. It remains the
+// full set for one compatibility release; new installs use CoreSkills.
 func RequiredSkills() []string {
 	skills := make([]string, len(steroidSkillDirs))
 	copy(skills, steroidSkillDirs)
@@ -52,4 +78,23 @@ func RequiredSkillFiles(skills []string) []string {
 		}
 	}
 	return files
+}
+
+// CoreSkills returns the default install set.
+func CoreSkills() []string {
+	skills := make([]string, len(coreSkillDirs))
+	copy(skills, coreSkillDirs)
+	return skills
+}
+
+// OptionalSkills returns the demoted skills that require explicit opt-in.
+func OptionalSkills() []string {
+	skills := make([]string, len(optionalSkillDirs))
+	copy(skills, optionalSkillDirs)
+	return skills
+}
+
+// AllSkills returns the core and optional skills together.
+func AllSkills() []string {
+	return append(CoreSkills(), OptionalSkills()...)
 }

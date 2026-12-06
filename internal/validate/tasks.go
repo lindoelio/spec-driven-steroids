@@ -14,7 +14,7 @@ const SKILL_DOC_TASKS = "skills/spec-driven-task-decomposer/SKILL.md"
 var (
 	phaseHeaderPattern      = regexp.MustCompile(`(?mi)^##\s*Phase\s+\d+\s*:[^\n]*`)
 	phaseNumberPattern      = regexp.MustCompile(`(?i)^##\s*Phase\s+(\d+)\s*:`)
-	finalCheckpointPattern  = regexp.MustCompile(`(?i)Final\s+Checkpoint`)
+	finalCheckpointPattern  = regexp.MustCompile(`(?i)Final\s+(?:Checkpoint|Verification)`)
 	acceptanceTestingPatt   = regexp.MustCompile(`(?i)Acceptance\s+Criteria\s+Testing`)
 	taskLinePattern         = regexp.MustCompile(`(?m)^- \[[^\]]\]\s+.*$`)
 	taskStartPattern        = regexp.MustCompile(`^- \[[^\]]\]\s+`)
@@ -137,16 +137,16 @@ func VerifyTasksFile(content string, designContent string, requirementsContent s
 	if len(phases) > 1 && !hasFinalCheckpoint {
 		errors = append(errors, *shared.NewIssue("error").
 			Set("errorType", "Structure Error").
-			Set("context", "Final Checkpoint phase not found").
-			Set("suggestedFix", "Add ## Phase X: Final Checkpoint section at end").
+			Set("context", "Final Verification or Final Checkpoint phase not found").
+			Set("suggestedFix", "Add ## Phase X: Final Verification section at end").
 			Set("skillDocLink", SKILL_DOC_TASKS))
 	}
 	if hasFinalCheckpoint && len(phases) > 0 &&
 		!finalCheckpointPattern.MatchString(shared.StripInlineMarkdown(phases[len(phases)-1])) {
 		errors = append(errors, *shared.NewIssue("error").
 			Set("errorType", "Structure Error").
-			Set("context", "Final Checkpoint phase is not last").
-			Set("suggestedFix", "Move the Final Checkpoint phase to the end of tasks.md").
+			Set("context", "Final Verification or Final Checkpoint phase is not last").
+			Set("suggestedFix", "Move the Final Verification phase to the end of tasks.md").
 			Set("skillDocLink", SKILL_DOC_TASKS))
 	}
 

@@ -240,17 +240,19 @@ The CLI injects these universal skills that work across all platforms:
 | `spec-driven-task-decomposer` | Decompose into atomic tasks | 3 |
 | `spec-driven-task-implementer` | Execute tasks from tasks.md | 4 |
 | `spec-driven-shared-protocol` | Supply context, validation, and quality-gate protocols | Both lanes |
+| `agent-work-auditor` | Read-only spec, code, quality, and migration review | Planning and Code Review |
 
-### Universal Skills
+### Optional Skills
+
+These are demoted: the core workflow does not depend on them. `code-review-hardening` is a compatibility shim for `agent-work-auditor`; `quality-grading` is an optional rubric; `universal-live-check` is superseded by `sds verify`; `long-running-work-planning` is optional; `project-guidelines-writer` is the separate `/inject-guidelines` command.
 
 | Skill | Purpose |
 |-------|---------|
-| `quality-grading` | Grade code/specs across 4 dimensions |
-| `code-review-hardening` | Structured code review with self-repair |
-| `universal-live-check` | Real-time validation framework |
-| `long-running-work-planning` | Durable checkpointed execution for long tasks |
+| `quality-grading` | Optional craft rubric; never a gate |
+| `code-review-hardening` | Compatibility shim for `agent-work-auditor` |
+| `universal-live-check` | Optional verification discovery |
+| `long-running-work-planning` | Optional durable checkpointing |
 | `project-guidelines-writer` | Generate repository guidelines |
-| `agent-work-auditor` | Audit agent-generated artifacts |
 
 ### Agents Injected
 
@@ -339,7 +341,7 @@ You do not choose a lane or a phase. The model infers the next step from the req
 
 ## Long-Running Work
 
-For complex long-running tasks, SDS injects `long-running-work-planning`. It keeps agents working through durable artifacts, task status updates, checkpoints, and verification.
+For complex long-running tasks, the optional `long-running-work-planning` skill adds durable checkpoints. The default workflow already keeps progress in `.state.json` and `tasks.md`.
 
 ## Package Layout
 

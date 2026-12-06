@@ -50,3 +50,11 @@ func TestApplyBriefFileSemanticRejectsPlaceholderAndMissingFields(t *testing.T) 
 		t.Fatalf("expected placeholder, Files and Verify errors, got %d", len(result.Errors))
 	}
 }
+
+func TestParseSemanticTasksAcceptsBriefNumbering(t *testing.T) {
+	content := "## Implementation Plan\n\n- [ ] 1. Do it\n  - Files: `x`\n  - Verify: `go test ./...`\n  - _Implements: REQ-1_\n"
+	tasks := parseSemanticTasks(content)
+	if len(tasks) != 1 || tasks[0].id != "1" {
+		t.Fatalf("unexpected tasks: %+v", tasks)
+	}
+}

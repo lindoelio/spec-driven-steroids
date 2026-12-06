@@ -13,7 +13,7 @@ import (
 )
 
 var (
-	semanticTaskPattern     = regexp.MustCompile(`^- \[([ ~x])\]\s+(\d+\.\d+)\s+(.+)$`)
+	semanticTaskPattern     = regexp.MustCompile(`^- \[([ ~x])\]\s+(\d+\.\d+|\d+)\.?\s+(.+)$`)
 	semanticPhasePattern    = regexp.MustCompile(`(?i)^##\s*Phase\s+\d+\s*:\s*(.+)$`)
 	semanticFilesPattern    = regexp.MustCompile(`(?im)^\s*-\s+Files:\s+(.+)$`)
 	semanticVerifyPattern   = regexp.MustCompile(`(?im)^\s*-\s+Verify:\s+(.+)$`)
@@ -260,7 +260,7 @@ func parseSemanticTasks(content string) []semanticTask {
 			testType: firstSemanticCapture(semanticTestTypePattern, block),
 		}
 		task.isTest = strings.HasPrefix(strings.ToLower(task.title), "test:") || strings.Contains(strings.ToLower(phase), "acceptance criteria testing")
-		task.checkpoint = strings.Contains(strings.ToLower(phase), "final checkpoint")
+		task.checkpoint = strings.Contains(strings.ToLower(phase), "final checkpoint") || strings.Contains(strings.ToLower(phase), "final verification")
 		tasks = append(tasks, task)
 	}
 	return tasks

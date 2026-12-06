@@ -47,7 +47,7 @@ This section applies only to the full lane.
 
 At the start of every turn, call `sds status` and `sds next` for the active slug. Use the reported state instead of inferring the phase from the conversation. Record approvals with `sds approve`; run `sds guard --pre-approval` before requesting plan approval.
 
-At the start of each planning phase, load the `long-running-work-planning` skill when it is available before invoking the phase-specific skill. Use it to checkpoint progress, keep work aligned with durable artifacts, and make long-running phases resumable.
+For strict mode or unusually long work, load the optional `long-running-work-planning` skill to checkpoint progress. The default lane already uses `.state.json` and `tasks.md` as its durable queue.
 
 ### Mandatory Context Preflight
 
@@ -78,7 +78,6 @@ Invoke the `spec-driven-requirements-writer` skill.
 
 1. Propose a short, URL-friendly slug.
 2. Use the user request as input for `.specs/changes/<slug>/requirements.md`.
-3. Load the `long-running-work-planning` skill at the start of the phase when available.
 4. Run the mandatory context preflight for `requirements` and pass the results to the skill.
 5. Invoke the `spec-driven-requirements-writer` skill.
 6. The phase skill writes `.specs/changes/<slug>/requirements.md`; the orchestrator does not write it a second time.
@@ -90,7 +89,6 @@ Invoke the `spec-driven-requirements-writer` skill.
 Invoke the `spec-driven-technical-designer` skill.
 
 1. Use approved `requirements.md` as the source of truth.
-2. Load the `long-running-work-planning` skill at the start of the phase when available.
 3. Run the mandatory context preflight for `design` and pass the results to the skill.
 4. Invoke the `spec-driven-technical-designer` skill.
 5. The phase skill writes `.specs/changes/<slug>/design.md`; the orchestrator does not write it a second time.

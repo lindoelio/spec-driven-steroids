@@ -354,8 +354,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "124b7fcffd01b1c148b12f141a0d3f955b7a25a2f49d65593753c1ef5ac5d2e1",
-      "bytes": 14002
+      "sha256": "d90540e38809378a935a5d02e8b3c90f9248f8dbe569f0af471884ba0f80300b",
+      "bytes": 13765
     },
     {
       "root": "skills",
@@ -486,8 +486,8 @@
     {
       "root": "skills",
       "path": "universal-live-check/SKILL.md",
-      "sha256": "4927bfdc63adf3e4c1a7f69dc4f734c0aa41acbbc58ae890420f2bc5811d3660",
-      "bytes": 13103
+      "sha256": "1df5bd30754b1cda45b98ecda27ad85e8ca1b92eda78898f29c0984fde4972f0",
+      "bytes": 13199
     }
   ]
 }
