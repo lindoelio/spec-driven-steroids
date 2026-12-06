@@ -227,7 +227,7 @@ with an empty result.
 
 ## Skills Injected
 
-The CLI injects these universal skills that work across all platforms:
+The CLI installs the core skills by default. `sds inject --all` adds the optional skills for one compatibility release.
 
 ### Core Spec-Driven Skills
 
