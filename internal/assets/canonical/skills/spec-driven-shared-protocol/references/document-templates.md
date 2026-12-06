@@ -5,9 +5,9 @@ This file contains the required document templates for the Spec-Driven workflow.
 ## Requirements Document Template
 
 ```markdown
-# Requirements
+# Requirements Document
 
-## Overview
+## Introduction
 <1-3 short paragraphs describing the problem, user value, and scope>
 
 ## Glossary
@@ -49,7 +49,7 @@ This file contains the required document templates for the Spec-Driven workflow.
 
 ### Change Type
 
-<new-feature | enhancement | refactoring | bug-fix | performance | infrastructure | documentation>
+<feat | fix | hotfix | refactor | migrate | docs>
 
 ### Design Goals
 

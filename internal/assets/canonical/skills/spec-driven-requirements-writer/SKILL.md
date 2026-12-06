@@ -156,13 +156,13 @@ When `sds validate requirements` returns errors:
 
 After 3 failed validation attempts:
 1. Present all errors in a summary
-2. Ask: "Should I proceed with best-effort corrections?"
-3. If yes: make corrections, document assumptions in `## Assumptions`, proceed with `PASS WITH NOTES`
+2. Stop and ask for guidance
+3. Do not present the artifact as passing; a failed validation cannot become `PASS_WITH_NOTES`
 
 ## Quality Bar (Self-Check)
 
 Before returning the requirements, verify:
-- [ ] Document starts with `# Requirements`
+- [ ] Document starts with `# Requirements Document`
 - [ ] Each requirement uses `### REQ-N: Title` format
 - [ ] Each requirement has exactly one user story
 - [ ] Each acceptance criterion uses valid EARS syntax

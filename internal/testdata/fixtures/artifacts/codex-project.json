@@ -353,8 +353,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "fcfffde61ea568c33dcaf82a8071f1c479a01eb9a66290c37b2560a4024aa55c",
-      "bytes": 13657
+      "sha256": "0bd218dbd2501b6ee6700a69492727166e12bad4108cfc63bf742c8ee6e0c6f5",
+      "bytes": 13712
     },
     {
       "root": "skills",
@@ -365,8 +365,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "aa974e7c01e51f77adecf9265c453c024c81d2884a7f42ddbd865d6f173df1fc",
-      "bytes": 4621
+      "sha256": "31270674a6795cb38430b4ec23e502ef65e5e3f81764357d80b6923e8bb059f6",
+      "bytes": 5651
     },
     {
       "root": "skills",
@@ -377,20 +377,20 @@
     {
       "root": "skills",
       "path": "spec-driven-requirements-writer/SKILL.md",
-      "sha256": "7e8570df6a800524d91c080de114686e2f2a72b5083e4948c3dd85797395b64e",
-      "bytes": 7640
+      "sha256": "f5c5c734b1fd53637788ca4d434610fb58cd714b0a5ae1418930a78d4185e96a",
+      "bytes": 7614
     },
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/document-templates.md",
-      "sha256": "d750d58375e5c6dba76aa31c774a2889d7e84a248d9865088fd6afacf832dee9",
-      "bytes": 9084
+      "sha256": "fc9a46c76658a91cdf738d29e3f5529c94229dc1800fc9c4b01c49c90693b3f7",
+      "bytes": 9048
     },
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "cc307c03a448cb1d5dfdcd1ef6f7cb7780b99b0c57e8c9d80c5f13212f3dd0e7",
-      "bytes": 8975
+      "sha256": "7796ad2e8d861a95bb32d10fa99953383a5a628894c15f6b66b879e7a4e496bb",
+      "bytes": 8963
     },
     {
       "root": "skills",
@@ -437,8 +437,8 @@
     {
       "root": "skills",
       "path": "spec-driven-technical-designer/SKILL.md",
-      "sha256": "a6348a071d2a39f87d908113bfe5350559d147c3b7e6c9ca19f090f0570682f4",
-      "bytes": 9985
+      "sha256": "250e6066075ccc66f1ffffdf2b05aa0b0a1042dc0cfb680e438ed3552d31a0ea",
+      "bytes": 9938
     },
     {
       "root": "skills",

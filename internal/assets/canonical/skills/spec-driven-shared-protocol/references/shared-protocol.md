@@ -24,12 +24,12 @@ Follow the authoritative full-lane stop rule in `spec-driven-planner/references/
 After completing the Unified Quality Gate for a planning phase, declare the verdict explicitly:
 
 - `PASS` — All validations passed, quality bar met, no blocking findings.
-- `PASS WITH NOTES` — All validations passed, non-blocking concerns documented.
+- `PASS_WITH_NOTES` — All validations passed, non-blocking concerns documented; no action is required for approval.
 - `FAIL` — Blocking issues remain. Cannot ask for approval.
 
 ### Approval Questions
 
-After completing a planning phase with a PASS or PASS WITH NOTES verdict, end with a direct approval question:
+After completing a planning phase with a PASS or PASS_WITH_NOTES verdict, end with a direct approval question:
 
 - `Verdict: PASS. Approve Phase 1, and I'll move to Phase 2 (design).`
 - `Verdict: PASS. Approve Phase 2, and I'll move to Phase 3 (tasks).`
@@ -46,14 +46,14 @@ Each spec phase (Requirements, Design, Tasks) uses a single unified quality gate
 3. **Fix Failures** — If validation fails or self-check items are not met, fix the artifact and re-run validation.
 4. **Declare Verdict** — Based on evidence:
    - `PASS` if all validations pass and all quality bar items are checked.
-   - `PASS WITH NOTES` if all validations pass but non-blocking concerns exist (document them).
+   - `PASS_WITH_NOTES` if all validations pass but non-blocking concerns exist (document them).
    - `FAIL` if any validation fails or blocking issues remain after fix attempts.
 
 ### Fix Loop Rules
 
 - After each fix attempt, re-run the validation command.
-- After 3 failed validation attempts, declare `FAIL`, summarize remaining errors, and ask for guidance. Best-effort corrections may continue, but cannot substitute for passing validation or justify implementation approval.
-- Never declare `PASS` or `PASS WITH NOTES` unless the validation command was actually run and its output observed.
+- After 3 failed validation attempts, declare `FAIL`, summarize remaining errors, and ask for guidance. Do not present the artifact as passing and do not proceed to approval.
+- Never declare `PASS` or `PASS_WITH_NOTES` unless the validation command was actually run and its output observed.
 
 ### Evidence Required for PASS
 
@@ -154,7 +154,7 @@ Instructions:
 4. Produce a structured verdict with classified findings.
 
 Return:
-- Verdict: PASS | PASS WITH NOTES | FAIL
+- Verdict: PASS | PASS_WITH_NOTES | FAIL
 - Blocking findings: [list]
 - Non-blocking findings: [list]
 ```

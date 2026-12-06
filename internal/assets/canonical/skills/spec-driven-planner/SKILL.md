@@ -7,6 +7,30 @@ description: Use this skill to plan and implement approved Spec-Driven work in a
 
 This skill is the authoritative orchestration contract, whether invoked directly, through a command, or through a native agent. Entry points only route here. If their instructions conflict with this skill, follow this skill; never weaken human approval or the host's safety permissions.
 
+## Precedence
+
+When instructions conflict, the higher layer wins:
+
+1. The user's explicit instruction and the host's safety permissions.
+2. This planner skill.
+3. `references/lane-selection.md` and `references/full-lane-phases.md`.
+4. The active phase skill.
+5. `spec-driven-shared-protocol`.
+6. Templates and reference files.
+
+Lower layers link to higher layers; they do not restate a contract. If a lower layer contradicts a higher one, follow the higher layer and report the contradiction instead of choosing silently.
+
+## Vocabulary
+
+Use one vocabulary across the workflow:
+
+- Change type: `feat | fix | hotfix | refactor | migrate | docs`.
+- Finding severity: `blocking | non-blocking | info`; `Nit:` and `Mentoring:` are labels, not severities.
+- Planning verdict: `PASS | PASS_WITH_NOTES | FAIL`.
+- Review verdict: `APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES`.
+
+`PASS_WITH_NOTES` and `APPROVE_WITH_NOTES` mean no blocking finding and no action required for approval. They never mean "verification failed but proceed."
+
 ## Lane Selection
 
 Read `references/lane-selection.md` before selecting, resuming, or changing a lane. It is the single source for selection precedence, escalation criteria, slicing, and lane transitions. Do not infer the lane from a keyword, file count, or task count.

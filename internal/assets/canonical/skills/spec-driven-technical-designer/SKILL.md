@@ -60,13 +60,13 @@ Choose one primary change type and use it to determine depth and section inclusi
 
 | Change Type | Use When | Design Depth |
 |-------------|----------|--------------|
-| `new-feature` | Adding new capability | Full architecture plus all relevant optional sections |
-| `enhancement` | Extending existing behavior | Focused architecture delta and affected areas |
-| `refactoring` | Restructuring without behavior change | Structural design, file moving, dependency impact |
-| `bug-fix` | Correcting incorrect behavior | Minimal targeted design of root cause and fix path |
-| `performance` | Improving latency, throughput, or resource usage | Bottleneck-focused architecture and impact analysis |
-| `infrastructure` | Tooling, CI/CD, deployment, or configuration changes | Operational design and configuration anatomy |
-| `documentation` | Docs-only change | Lightweight design focused on affected documentation files |
+| `feat` | Adding new capability | Full architecture plus all relevant optional sections |
+| `feat` | Extending existing behavior | Focused architecture delta and affected areas |
+| `refactor` | Restructuring without behavior change | Structural design, file moving, dependency impact |
+| `fix` | Correcting incorrect behavior | Minimal targeted design of root cause and fix path |
+| `feat` | Improving latency, throughput, or resource usage | Bottleneck-focused architecture and impact analysis |
+| `feat` | Tooling, CI/CD, deployment, or configuration changes | Operational design and configuration anatomy |
+| `docs` | Docs-only change | Lightweight design focused on affected documentation files |
 
 ## Required Sections
 

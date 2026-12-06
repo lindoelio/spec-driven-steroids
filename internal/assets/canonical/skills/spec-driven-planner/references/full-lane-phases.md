@@ -81,9 +81,8 @@ Invoke the `spec-driven-requirements-writer` skill.
 3. Load the `long-running-work-planning` skill at the start of the phase when available.
 4. Run the mandatory context preflight for `requirements` and pass the results to the skill.
 5. Invoke the `spec-driven-requirements-writer` skill.
-6. Wait for the skill to produce requirements content.
-7. Write `.specs/changes/<slug>/requirements.md`.
-8. Run the Unified Quality Gate.
+6. The phase skill writes `.specs/changes/<slug>/requirements.md`; the orchestrator does not write it a second time.
+7. Confirm the file exists and run the Unified Quality Gate.
 9. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
 10. Do not begin design work until the user explicitly approves Phase 1.
 
@@ -95,9 +94,8 @@ Invoke the `spec-driven-technical-designer` skill.
 2. Load the `long-running-work-planning` skill at the start of the phase when available.
 3. Run the mandatory context preflight for `design` and pass the results to the skill.
 4. Invoke the `spec-driven-technical-designer` skill.
-5. Wait for the skill to produce design content.
-6. Write `.specs/changes/<slug>/design.md`.
-7. Run the Unified Quality Gate.
+5. The phase skill writes `.specs/changes/<slug>/design.md`; the orchestrator does not write it a second time.
+6. Confirm the file exists and run the Unified Quality Gate.
 8. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
 9. Do not begin task decomposition until the user explicitly approves Phase 2.
 
@@ -111,8 +109,7 @@ Invoke the `spec-driven-task-decomposer` skill.
 4. If Code Anatomy coverage is not `Exhaustive`, execute every `Discovery Target` before decomposition and record Target, Result, and Plan impact evidence.
 5. If discovery changes approved architecture, public contracts, scope, security posture, or operational risk, stop and return to Phase 2 review.
 6. Invoke the `spec-driven-task-decomposer` skill with the completed discovery evidence.
-7. Wait for the skill to produce tasks content.
-8. Write `.specs/changes/<slug>/tasks.md` with `## Discovery Evidence` when coverage is non-exhaustive. Do not emit a discovery/inventory implementation task.
+7. The phase skill writes `.specs/changes/<slug>/tasks.md` with `## Discovery Evidence` when coverage is non-exhaustive. Do not emit a discovery/inventory implementation task.
 9. Ensure every implementation-bearing phase contains at least one `Test:` task.
 10. Run the Unified Quality Gate.
 11. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
@@ -135,7 +132,7 @@ Launch a Red Team reviewer through the host's spawning interface. Adapt role and
 - Prompt: provide a standalone brief containing:
   - The three spec artifact paths: `.specs/changes/<slug>/requirements.md`, `.specs/changes/<slug>/design.md`, `.specs/changes/<slug>/tasks.md`.
   - The Red Team Reviewer role instructions below.
-  - Instruction to return a structured verdict (`PASS`, `PASS WITH NOTES`, or `FAIL`) with classified findings.
+  - Instruction to return a structured verdict (`PASS`, `PASS_WITH_NOTES`, or `FAIL`) with classified findings.
 
 **Red Team Reviewer role:**
 - Read all three spec artifacts.
@@ -146,7 +143,7 @@ Launch a Red Team reviewer through the host's spawning interface. Adapt role and
 
 **Verdict:**
 - `PASS` — No blocking findings. Proceed to Phase 4.
-- `PASS WITH NOTES` — No blocking findings, non-blocking concerns documented. Proceed to Phase 4.
+- `PASS_WITH_NOTES` — No blocking findings, non-blocking concerns documented. Proceed to Phase 4.
 - `FAIL` — Blocking findings exist. Fix and re-run Red Team Review.
 
 **Inline fallback:**
