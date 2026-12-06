@@ -18,6 +18,10 @@ Use one compact artifact and one approval for changes that do not require the fu
 
 Read the lane-selection reference in the `spec-driven-planner` skill before planning, including direct invocation of this skill. Brief is the normal path. Do not require a native agent or a separate lane approval. Record the lane rationale in Intent and any explicitly accepted lane risk under Risks.
 
+## Grooming
+
+Before writing the brief, resolve material ambiguity with the user. Ask all questions in one batch. If the request is clear, say `No material ambiguity; proceeding`. Do not create an Open Questions section; record resolved decisions in Intent, Non-Goals, or Assumptions.
+
 ## Planning Workflow
 
 1. Propose a short URL-friendly slug.

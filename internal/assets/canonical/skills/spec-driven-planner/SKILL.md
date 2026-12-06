@@ -7,6 +7,16 @@ description: Use this skill to plan and implement approved Spec-Driven work in a
 
 This skill is the authoritative orchestration contract, whether invoked directly, through a command, or through a native agent. Entry points only route here. If their instructions conflict with this skill, follow this skill; never weaken human approval or the host's safety permissions.
 
+## Grooming
+
+Before selecting a lane or writing an artifact, resolve material ambiguity with the user. This is a conversation, not a questionnaire.
+
+- Check the goal, actors, scope and non-goals, observable behavior, data and contracts, risk and rollback, verification, and constraints.
+- Ask all material questions in one batch, in plain language.
+- If the request is clear, say `No material ambiguity; proceeding` and continue.
+- Do not create an `Open Questions` section. Record resolved decisions in the artifact; record only low-risk assumptions under `## Assumptions`.
+- If a new material ambiguity appears during planning, stop and ask. Never write a placeholder or guess.
+
 ## Precedence
 
 When instructions conflict, the higher layer wins:

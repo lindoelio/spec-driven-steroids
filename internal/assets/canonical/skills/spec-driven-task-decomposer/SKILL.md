@@ -68,6 +68,8 @@ See the `spec-driven-shared-protocol` skill's `references/document-templates.md`
 - Resolve all placeholders before returning output.
 - Do not include HTML comments, TODO markers, or drafting notes.
 - Include `## Repository Constraints` when guidelines, repository evidence, or design evidence affects task ordering, test placement, naming, package boundaries, or verification commands.
+- Include `## Test Matrix` when more than one acceptance criterion is tested.
+- Include `## Risks And Rollback` for risky or destructive work.
 - If `design.md` Code Anatomy uses `Coverage: Representative` or `Coverage: Initial Discovery Only`, execute every Discovery Target before writing tasks and include `## Discovery Evidence`.
 
 ## Task Types

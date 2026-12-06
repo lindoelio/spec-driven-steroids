@@ -131,7 +131,14 @@ Avoid weak verbs:
 - Resolve all placeholders before returning output.
 - Do not include editorial comments, HTML comments, TODO markers, or drafting notes.
 - Include `## Glossary` only if domain-specific terms need definition.
+- Include `## Non-Goals` so scope boundaries are explicit.
+- Make numeric thresholds measurable; name the metric, threshold, and measurement point.
+- Enabler requirements may use `As a maintainer, ...` when the outcome is internal but observable.
 - Include `## Assumptions` only if assumptions materially affect scope or interpretation.
+
+## Grooming
+
+Before writing requirements, resolve material ambiguity with the user in one batch. Do not create an `Open Questions` section. If the request is clear, state that and proceed. Record only low-risk assumptions under `## Assumptions`.
 
 ## Clarification Policy
 

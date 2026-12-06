@@ -83,6 +83,9 @@ Include a section only when it adds design value. Do not add empty placeholders.
 
 | Section | Include When | Skip When |
 |---------|--------------|-----------|
+| `## Key Decisions` | The design chose between real alternatives | There is only one reasonable option |
+| `## Contracts` | API, event, data shape, or external interface changes | No interface or data contract changes |
+| `## Failure Modes` | New failure behavior or recovery paths | Existing failure behavior is unchanged |
 | `## Data Flow` | Multi-step processing, transformation, orchestration | Local, structural, or single-step interaction |
 | `## Data Models` | Data structures, contracts, state shapes, or schemas added/changed | No meaningful data structure changes |
 | `## Error Handling` | New failure modes, recovery paths, or user-visible errors introduced | Existing error behavior unchanged |
@@ -96,10 +99,10 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
 - Every design element must have:
   - a `### DES-N: Title` heading
   - a short description of responsibility and boundaries
-  - at least one Mermaid diagram
+  - a Mermaid diagram when the element has a flow, boundary, or sequence that a diagram makes clearer
   - an `_Implements: REQ-X.Y_` line
 - Every referenced requirement must exist in `requirements.md`.
-- Use `## Code Anatomy` to describe implementation touchpoints and discovery scope, not a closed inventory unless explicitly marked `Coverage: Exhaustive`.
+- Treat `## Code Anatomy` as an **impact map**, not a fake inventory: touched areas, contracts, discovery targets, and out-of-scope areas. It is not a closed completion checklist.
 - `## Code Anatomy` must include `### Coverage Declaration`, `### Required Touchpoints`, `### Known Impact Surface`, `### Discovery Targets`, and `### Out of Scope`.
 - `### Coverage Declaration` must use exactly one value: `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`.
 - Use `### Required Touchpoints` for files/directories that must change. Existing paths must be verified by `Glob` or `Read`; proposed paths must be labeled `New`.
@@ -109,6 +112,10 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
 - If coverage is not `Exhaustive`, state that Code Anatomy is not a completion checklist and that every Discovery Target must be executed during Phase 3 before `tasks.md` is written.
 - Use `## Traceability Matrix` to map every `DES-*` element to requirements.
 - Prefer architecture decisions over implementation details.
+- Record alternatives and rationale in `## Key Decisions` when a real choice was made.
+- Record external contracts and invariants in `## Contracts`.
+- Record new failure behavior and recovery in `## Failure Modes`.
+- Depth is adaptive: a fix can be a short delta; a feature or migration carries the full architecture, contracts, and impact analysis.
 - Do not include task breakdowns, code patches, or step-by-step instructions.
 - Resolve all placeholders before returning output.
 
@@ -169,7 +176,7 @@ Before returning the design, verify:
 - [ ] `## Code Anatomy` declares `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`
 - [ ] Non-exhaustive Code Anatomy includes actionable discovery targets and warns that the list is not a completion checklist
 - [ ] Every design element uses `### DES-N: Title`
-- [ ] Every design element includes a Mermaid diagram
+- [ ] Diagrams are present where they add information
 - [ ] Every design element includes `_Implements: REQ-X.Y_`
 - [ ] All requirement references exist in `requirements.md`
 - [ ] Mermaid diagrams are simple and syntactically safe

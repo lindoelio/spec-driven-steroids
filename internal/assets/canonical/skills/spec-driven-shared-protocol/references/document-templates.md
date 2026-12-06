@@ -19,6 +19,9 @@ This file contains the required document templates for the Spec-Driven workflow.
 - <assumption 1>
 - <assumption 2>
 
+## Non-Goals
+- <explicitly excluded behavior>
+
 ## Requirements
 
 ### REQ-1: <short requirement title>
@@ -60,6 +63,30 @@ This file contains the required document templates for the Spec-Driven workflow.
 
 - **REQ-1**: <requirement title>
 - **REQ-2**: <requirement title>
+
+## Key Decisions
+
+_Include when the design chose between real alternatives._
+
+| Decision | Alternatives Considered | Rationale |
+|----------|-------------------------|-----------|
+| <decision> | <alternative> | <why this choice wins> |
+
+## Contracts
+
+_Include when an API, event, data shape, or external interface changes._
+
+| Contract | Shape or Invariant | Compatibility |
+|----------|--------------------|---------------|
+| <name> | <request/response, event, or data shape> | <compatible, breaking, or migrated> |
+
+## Failure Modes
+
+_Include when new failure behavior is introduced._
+
+| Failure | Detection | Response | Recovery |
+|---------|-----------|----------|----------|
+| <failure> | <signal> | <behavior> | <recovery> |
 
 ## System Architecture
 
@@ -217,6 +244,22 @@ _Include only when modifying existing features, shared code, contracts, or opera
 ## Overview
 
 <One paragraph: the slices, their order, and the final verification.>
+
+## Test Matrix
+
+_Include when more than one acceptance criterion is tested._
+
+| Requirement | Test Task | Command | Type |
+|-------------|-----------|---------|------|
+| REQ-1.1 | 1.2 | `<command>` | unit |
+
+## Risks And Rollback
+
+_Include for risky or destructive work._
+
+| Risk | Mitigation | Rollback |
+|------|------------|----------|
+| <risk> | <mitigation> | <recovery> |
 
 ## Repository Constraints
 
