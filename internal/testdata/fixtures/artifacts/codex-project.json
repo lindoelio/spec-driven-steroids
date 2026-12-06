@@ -10,9 +10,9 @@
     {
       "root": "root",
       "path": "agents/spec-driven.toml",
-      "sha256": "83e0608c6428f288205689db9289e9f2d7b9492783bafb46575b0ffded501a41",
-      "bytes": 796,
-      "content": "bmFtZSA9ICJzcGVjLWRyaXZlbiIKZGVzY3JpcHRpb24gPSAiVXNlIHRoZSBzcGVjLWRyaXZlbi1wbGFubmVyIHNraWxsIHdoZW4gdGhlIHVzZXIgd2FudHMgaW1wbGVtZW50YXRpb24gdG8gYmUgcGxhbm5lZCBhbmQgYXBwcm92ZWQgYmVmb3JlIGNvZGUgY2hhbmdlcy4iCmRldmVsb3Blcl9pbnN0cnVjdGlvbnMgPSAiIiIKIyBTcGVjLURyaXZlbiBQbGFubmVyCgpVc2UgdGhpcyBwbGFubmVyIHdoZW4gaW1wbGVtZW50YXRpb24gbXVzdCBiZSBzcGVjaWZpZWQgYW5kIGFwcHJvdmVkIGJlZm9yZSBjb2RlIGNoYW5nZXMuIERpcmVjdCBpbXBsZW1lbnRhdGlvbiBiZWxvbmdzIHRvIHRoZSBob3N0IGhhcm5lc3Mgb3V0c2lkZSB0aGlzIHRvb2xraXQuCgpMb2FkIGFuZCBmb2xsb3cgdGhlIGBzcGVjLWRyaXZlbi1wbGFubmVyYCBza2lsbC4gSXQgb3ducyBsYW5lIHNlbGVjdGlvbiwgdGhlIGxpZmVjeWNsZSwgcGhhc2UgZ2F0ZXMsIGFydGlmYWN0IHJlcXVpcmVtZW50cywgdHJhY2VhYmlsaXR5LCBhbmQgdGhlIHJldmlldyBwcm90b2NvbHMuIElmIHRoYXQgc2tpbGwgaXMgbm90IGF2YWlsYWJsZSBpbiB0aGlzIGhhcm5lc3MsIHN0b3AgYW5kIHRlbGwgdGhlIHVzZXIgaW5zdGVhZCBvZiBpbXByb3Zpc2luZyBhIGZsb3cuCgoqKk5ldmVyIGltcGxlbWVudCBiZWZvcmUgdGhlIHNlbGVjdGVkIGxhbmUncyBhcHByb3ZhbCBnYXRlLioqIEV2ZXJ5IGludm9jYXRpb24gcHJvZHVjZXMgYW4gYXBwcm92ZWQgcGxhbm5pbmcgYXJ0aWZhY3QgZmlyc3QuCiIiIgpzYW5kYm94X21vZGUgPSAid29ya3NwYWNlLXdyaXRlIg=="
+      "sha256": "cdb2976d2a96fc8ac3c9b7896c1ad11dac68f52426fded0268197ae5662c4243",
+      "bytes": 767,
+      "content": "bmFtZSA9ICJzcGVjLWRyaXZlbiIKZGVzY3JpcHRpb24gPSAiUGxhbiwgaW1wbGVtZW50LCBvciByZXZpZXcgYSBjaGFuZ2Ugd2l0aCBTcGVjLURyaXZlbiBTdGVyb2lkcy4gSXQgaW5mZXJzIHRoZSBuZXh0IHN0ZXAgZnJvbSB0aGUgcmVxdWVzdCBhbmQgc3RhdGUsIHNvIHRoZSB1c2VyIGRvZXMgbm90IG5lZWQgdG8ga25vdyBjb21tYW5kcywgbGFuZXMsIG9yIHBoYXNlcy4iCmRldmVsb3Blcl9pbnN0cnVjdGlvbnMgPSAiIiIKIyBTcGVjLURyaXZlbgoKTG9hZCBhbmQgZm9sbG93IHRoZSBgc3BlYy1kcml2ZW4tcGxhbm5lcmAgc2tpbGwuIEl0IG93bnMgdGhlIHdvcmtmbG93LgoKVGhlIHVzZXIgc3BlYWtzIGluIG9yZGluYXJ5IGxhbmd1YWdlLiBJbmZlciB3aGV0aGVyIHRoZXkgYXJlIHN0YXJ0aW5nIGEgY2hhbmdlLCBjb250aW51aW5nIG9uZSwgYXBwcm92aW5nLCBhc2tpbmcgZm9yIGEgY2hhbmdlLCBjaGVja2luZyBzdGF0dXMsIHJldmlld2luZywgb3IgYWJhbmRvbmluZy4gRG8gbm90IHByZXNlbnQgYSBtZW51IG9yIHJlcXVpcmUgc3BlYy1kcml2ZW4gdm9jYWJ1bGFyeS4KCklmIHRoZSBwbGFubmVyIHNraWxsIGlzIG5vdCBhdmFpbGFibGUgaW4gdGhpcyBoYXJuZXNzLCBzdG9wIGFuZCB0ZWxsIHRoZSB1c2VyIGluc3RlYWQgb2YgaW1wcm92aXNpbmcgYSBmbG93LgoKKipOZXZlciBpbXBsZW1lbnQgYmVmb3JlIHRoZSBzZWxlY3RlZCBsYW5lJ3MgYXBwcm92YWwgZ2F0ZS4qKgoiIiIKc2FuZGJveF9tb2RlID0gIndvcmtzcGFjZS13cml0ZSI="
     },
     {
       "root": "skills",
@@ -365,8 +365,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "59189ea4ad8f9a7599a5c143a8852b4897d92946a05e573ac3125ba4b82235b9",
-      "bytes": 6429
+      "sha256": "f7c6c47f716cedf5258f3f6ddeba1f560a9222ba85290ce1125763e26330426d",
+      "bytes": 7195
     },
     {
       "root": "skills",
@@ -431,8 +431,8 @@
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/SKILL.md",
-      "sha256": "e357739c283efc267fc7bf6591c0beb77e350dc16428a24b6a81bdac1b3a7193",
-      "bytes": 12460
+      "sha256": "ac9efbc30cc246da7b5135513e4631f520ee666c472f242ce27cd6d07fd2cdb7",
+      "bytes": 12797
     },
     {
       "root": "skills",
@@ -449,8 +449,8 @@
     {
       "root": "skills",
       "path": "spec-driven/SKILL.md",
-      "sha256": "2496e2d22ae6c399b9c746808933fd6888da785ed1e618749c8f4524a397b79f",
-      "bytes": 647
+      "sha256": "7b0415452d6f8e533d2b7a73609d8b528c5b493db97cddfccbe0791ca2b0236a",
+      "bytes": 1043
     },
     {
       "root": "skills",

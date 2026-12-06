@@ -325,17 +325,17 @@ sds inject
 
 This reviews `AGENTS.md`, `CONVENTIONS.md`, `TESTING.md`, `ARCHITECTURE.md`, and `SECURITY.md`, creating missing files unless explicitly skipped. Existing `CONTRIBUTING.md` and `STYLEGUIDE.md` content is merged into `CONVENTIONS.md` at the section level, preserving the original wording of user-authored rules. Existing documents receive only justified, targeted updates; files that need no changes are not rewritten. Guidelines are ordinary Markdown without generator branding or ownership markers. Legacy managed-section delimiters are removed without regenerating their content.
 
-3. Start the spec flow:
+3. Start the flow with one command or one agent, then speak in ordinary language:
 
 - GitHub Copilot: `@spec-driven Add a rate limiter`
 - OpenCode: use the `Spec-Driven` agent
-- Cline: `/spec-driven`
-- Antigravity IDE: `/spec-driven`
-- Antigravity CLI (AGY): `/spec-driven`
-- MiniMax Code: `/skill:spec-driven`
+- Cline, Antigravity IDE, Antigravity CLI: `/spec-driven Add a rate limiter`
+- MiniMax Code: `/skill:spec-driven Add a rate limiter`
 - Codex: select the `spec-driven` skill with `/skills` or mention `$spec-driven`
 
-4. Approve the single brief or each full-lane planning phase, then move to implementation.
+You do not choose a lane or a phase. The model infers the next step from the request and `sds status`; `/spec-driven` with no request reports status and the next action.
+
+4. Approve the plan when asked, then let the implementation run. Destructive scope is approved with the plan; the agent does not ask again for every destructive command.
 
 ## Long-Running Work
 

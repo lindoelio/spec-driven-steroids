@@ -20,6 +20,9 @@ const SchemaVersion = 1
 // FileName is the hidden state file inside a change directory.
 const FileName = ".state.json"
 
+// PromptVersion is the canonical prompt generation this state follows.
+const PromptVersion = "2.0.0"
+
 // Lane identifies the planning lane.
 type Lane string
 
@@ -115,6 +118,9 @@ func Save(projectRoot string, value State) error {
 	if value.Schema == 0 {
 		value.Schema = SchemaVersion
 	}
+	if value.PromptVersion == "" {
+		value.PromptVersion = PromptVersion
+	}
 	if value.Approvals == nil {
 		value.Approvals = map[string]Approval{}
 	}
@@ -149,12 +155,13 @@ func Save(projectRoot string, value State) error {
 // Infer builds a state from the artifacts present in the change directory.
 func Infer(projectRoot, slug string) State {
 	value := State{
-		Schema:    SchemaVersion,
-		Slug:      slug,
-		Lane:      LaneFull,
-		Phase:     PhasePlanning,
-		Strict:    true,
-		Approvals: map[string]Approval{},
+		Schema:        SchemaVersion,
+		PromptVersion: PromptVersion,
+		Slug:          slug,
+		Lane:          LaneFull,
+		Phase:         PhasePlanning,
+		Strict:        true,
+		Approvals:     map[string]Approval{},
 	}
 	dir := ChangeDir(projectRoot, slug)
 	if fileExists(filepath.Join(dir, "brief.md")) {

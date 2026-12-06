@@ -263,6 +263,10 @@ func runAbandon(command *cmdr.Command) error {
 	if err != nil {
 		return err
 	}
+	archive, err := archiveChange(root, slug)
+	if err != nil {
+		return err
+	}
 	value.Phase = state.PhaseAbandoned
 	if err := state.Save(root, value); err != nil {
 		return err
@@ -272,7 +276,7 @@ func runAbandon(command *cmdr.Command) error {
 		fmt.Fprintln(os.Stdout, string(raw))
 		return nil
 	}
-	fmt.Fprintf(os.Stdout, "%s marked %s abandoned; artifacts were not deleted.\n", yellow("Abandoned"), bold(slug))
+	fmt.Fprintf(os.Stdout, "%s marked %s abandoned; snapshot: %s\n", yellow("Abandoned"), bold(slug), archive)
 	return nil
 }
 
@@ -351,4 +355,29 @@ func implementationChanges(root string) ([]string, error) {
 		changed = append(changed, normalized)
 	}
 	return changed, nil
+}
+
+func archiveChange(root, slug string) (string, error) {
+	source := state.ChangeDir(root, slug)
+	destination := filepath.Join(root, ".specs", "changes", ".archive", slug+"-"+time.Now().UTC().Format("20060102T150405Z"))
+	if err := os.MkdirAll(destination, 0o755); err != nil {
+		return "", err
+	}
+	entries, err := os.ReadDir(source)
+	if err != nil {
+		return "", err
+	}
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
+		raw, err := os.ReadFile(filepath.Join(source, entry.Name()))
+		if err != nil {
+			return "", err
+		}
+		if err := os.WriteFile(filepath.Join(destination, entry.Name()), raw, 0o644); err != nil {
+			return "", err
+		}
+	}
+	return destination, nil
 }

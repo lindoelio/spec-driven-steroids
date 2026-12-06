@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "agents/spec-driven.agent.md",
-      "sha256": "aeb5c25b8cb894d7891d78fae10087e472276668dfb1736ee92f95dab9d8323b",
-      "bytes": 734
+      "sha256": "172f9a38867887b3f3b55d72da392c8e9da9a45d9379c48e5d563ae019c23d8a",
+      "bytes": 705
     },
     {
       "path": "commands/inject-guidelines.command.md",
@@ -13,8 +13,8 @@
     },
     {
       "path": "commands/spec-driven.command.md",
-      "sha256": "9156a14bf967023888d7b3cee067f70312655ab4c5c1db5e80416ee8516b5119",
-      "bytes": 524
+      "sha256": "2f89a7e82cd03bae8a8c1306728362bd9c2871885f906d2c8100a8953505b705",
+      "bytes": 918
     },
     {
       "path": "skills/agent-work-auditor/artifacts/code.md",
@@ -303,8 +303,8 @@
     },
     {
       "path": "skills/spec-driven-planner/SKILL.md",
-      "sha256": "59189ea4ad8f9a7599a5c143a8852b4897d92946a05e573ac3125ba4b82235b9",
-      "bytes": 6429
+      "sha256": "f7c6c47f716cedf5258f3f6ddeba1f560a9222ba85290ce1125763e26330426d",
+      "bytes": 7195
     },
     {
       "path": "skills/spec-driven-requirements-writer/references/requirements-patterns.md",
@@ -358,8 +358,8 @@
     },
     {
       "path": "skills/spec-driven-task-implementer/SKILL.md",
-      "sha256": "e357739c283efc267fc7bf6591c0beb77e350dc16428a24b6a81bdac1b3a7193",
-      "bytes": 12460
+      "sha256": "ac9efbc30cc246da7b5135513e4631f520ee666c472f242ce27cd6d07fd2cdb7",
+      "bytes": 12797
     },
     {
       "path": "skills/spec-driven-technical-designer/references/design-section-guide.md",

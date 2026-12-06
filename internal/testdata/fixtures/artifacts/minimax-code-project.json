@@ -358,8 +358,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "59189ea4ad8f9a7599a5c143a8852b4897d92946a05e573ac3125ba4b82235b9",
-      "bytes": 6429
+      "sha256": "f7c6c47f716cedf5258f3f6ddeba1f560a9222ba85290ce1125763e26330426d",
+      "bytes": 7195
     },
     {
       "root": "skills",
@@ -424,8 +424,8 @@
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/SKILL.md",
-      "sha256": "e357739c283efc267fc7bf6591c0beb77e350dc16428a24b6a81bdac1b3a7193",
-      "bytes": 12460
+      "sha256": "ac9efbc30cc246da7b5135513e4631f520ee666c472f242ce27cd6d07fd2cdb7",
+      "bytes": 12797
     },
     {
       "root": "skills",
@@ -442,8 +442,8 @@
     {
       "root": "skills",
       "path": "spec-driven/SKILL.md",
-      "sha256": "44426d6f6cb9248ee4f5a0d5136e817e5f10c5c961cf76d650b810da3e4c20cd",
-      "bytes": 733
+      "sha256": "4f912d540c8d0a9d7b046c66d1811403be473bf69242cbf316b12a325a5c5f32",
+      "bytes": 706
     },
     {
       "root": "skills",
