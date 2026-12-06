@@ -62,7 +62,8 @@ See the `spec-driven-shared-protocol` skill's `references/document-templates.md`
 - Use checkbox task format: `- [ ] N.M Task title`.
 - Number phases sequentially as `## Phase 1: ...`, `## Phase 2: ...`, and so on.
 - Number tasks sequentially inside each phase using the phase number (`1.1`, `1.2`, `2.1`, etc.).
-- Every non-checkpoint task must include an `_Implements:` line.
+- Every non-checkpoint task must include `Change:`, `Files:`, `Verify:`, and an `_Implements:` line.
+- Every test task must include `Test type:`; a completed task must include an observed `Evidence:` line.
 - Use `_Depends:` only when the dependency is real and useful.
 - Resolve all placeholders before returning output.
 - Do not include HTML comments, TODO markers, or drafting notes.
@@ -77,7 +78,9 @@ Use implementation tasks for building or modifying design elements:
 
 ```markdown
 - [ ] 2.1 Add authorization middleware
-  - Implement the request guard used by protected endpoints.
+  - Change: Implement the request guard used by protected endpoints.
+  - Files: `src/auth/middleware.ts`, `tests/auth/middleware.test.ts`
+  - Verify: `pnpm test -- auth/middleware`
   - _Depends: 1.2_
   - _Implements: DES-1, REQ-1.1_
 ```
@@ -87,6 +90,7 @@ Rules:
 - Add `REQ-*` references when the task clearly delivers a specific requirement behavior.
 - Every `REQ-X.Y` acceptance criterion must be referenced in the `_Implements:` line of at least one implementation or test task.
 - Keep titles action-oriented: `Add`, `Update`, `Refactor`, `Wire`, `Create`, `Remove`.
+- For behavior changes, add the test task before or alongside the implementation task. For bug fixes, add a reproducing test first.
 
 ### Phase 3 Discovery Evidence
 
@@ -112,7 +116,10 @@ Use test tasks in the dedicated `Acceptance Criteria Testing` phase:
 
 ```markdown
 - [ ] 3.1 Test: reject unauthorized access
-  - Verify requests without the required role are rejected.
+  - Change: Add a test that requests without the required role are rejected.
+  - Files: `tests/auth/authorization.test.ts`
+  - Verify: `pnpm test -- authorization`
+  - Evidence: `pnpm test -- authorization` -> <observed result>
   - Test type: integration
   - _Depends: 2.1_
   - _Implements: REQ-1.1_
@@ -213,7 +220,7 @@ Before returning the tasks, verify:
 - [ ] `Acceptance Criteria Testing` is the penultimate phase
 - [ ] `Final Checkpoint` is the last phase
 - [ ] Every task uses checkbox format
-- [ ] Every non-checkpoint task includes `_Implements:`
+- [ ] Every non-checkpoint task includes `Change:`, `Files:`, `Verify:`, and `_Implements:`
 - [ ] Each implementation-bearing phase contains at least one `Test:` task
 - [ ] Non-exhaustive Code Anatomy has complete Phase 3 Discovery Evidence and no discovery/inventory implementation task
 - [ ] Every `DES-*` from `design.md` is covered by implementation tasks

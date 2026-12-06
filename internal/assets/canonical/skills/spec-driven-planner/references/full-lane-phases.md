@@ -165,7 +165,8 @@ Invoke the `spec-driven-task-implementer` skill.
   - mark `[x]` only after verification succeeds
   - save the file immediately after each status change
 - Keep REQ and DES IDs inside `_Implements:` traceability tags in `tasks.md`; use behavior-focused names for tests and test cases.
-- Use the smallest meaningful verification for each task before marking it complete.
+- Every implementation task carries `Change`, `Files`, and `Verify`; every completed task carries `Evidence`.
+- Run the task's `Verify` command or the smallest meaningful verification, record the observed result in `Evidence:`, and only then mark it complete.
 - If implementation discovers additional in-scope work under existing `REQ-*`/`DES-*`, use the Task Amendment Protocol in `tasks.md` instead of treating it as scope creep.
 - If discovered work changes requirements, architecture, public contracts, migration scope, security posture, or operational risk, stop for mini-review before proceeding.
 - Continue within that scope unless blocked by a real conflict, failed verification, or material ambiguity.

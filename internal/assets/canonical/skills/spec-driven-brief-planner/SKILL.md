@@ -68,6 +68,7 @@ If CLI execution is unavailable, provide the exact validation commands and reque
   - Change: <exact scoped change>
   - Files: `path/to/file.ts`
   - Verify: `focused command or observable check`
+  - Evidence: <observed result, added when the task completes>
   - _Implements: REQ-1_
 
 ## Risks
@@ -86,7 +87,8 @@ If CLI execution is unavailable, provide the exact validation commands and reque
 - Use 1-5 sequential `REQ-N` acceptance criteria.
 - Use 1-8 sequential checkbox tasks.
 - Keep acceptance criteria observable and implementation-independent.
-- Give every task `Change`, `Files`, `Verify`, and `_Implements` fields.
+- Give every task `Change`, `Files`, `Verify`, and `_Implements` fields. Add `Evidence` with the observed result when the task completes.
+- For code changes, include at least one automated test task or a `Verify` that exercises the changed behavior; if neither is possible, state why in `Risks`.
 - Use a backticked verification command or `Check: <action> => <observable outcome>`. This syntactic signal is not proof of adequate verification; inspect what the check actually exercises.
 - Every task Files path must have a matching Existing or New entry in Repository Evidence. Normalize separators and leading `./` consistently; do not replace file evidence with broad directory guesses.
 - Cover every requirement with at least one task.

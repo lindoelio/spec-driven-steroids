@@ -63,16 +63,17 @@ Context files:
 - .specs/changes/<slug>/tasks.md
 
 Task to implement:
-<copy the full task line and description from tasks.md, including _Implements: and any _Discovered from: tags>
+<copy the full task block from tasks.md, including Change, Files, Verify, _Implements, and any _Discovered from: tags>
 
 Rules:
 1. Read the assigned task; the orchestrator already marked it [~] and owns serialized ledger writes.
-2. Implement only the scoped behavior required by this task.
-3. Follow design.md for architecture and file placement.
-4. Follow CONVENTIONS.md and surrounding code for naming and patterns.
-5. Run the smallest meaningful verification.
-6. If verification passes, return evidence and proposed [x] status; do not concurrently rewrite tasks.md.
-7. If verification fails, keep the task at - [~] and fix.
+2. Use the task's Files as the only implementation scope and Verify as the completion command.
+3. Implement only the scoped behavior required by this task.
+4. Follow design.md for architecture and file placement.
+5. Follow CONVENTIONS.md and surrounding code for naming and patterns.
+6. Run Verify or the smallest meaningful verification.
+7. If verification passes, return the observed evidence and proposed [x] status; do not concurrently rewrite tasks.md.
+8. If verification fails, keep the task at - [~] and fix.
 
 Return:
 - Changed files: list of files modified or created

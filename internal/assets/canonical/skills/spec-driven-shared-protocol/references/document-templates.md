@@ -216,88 +216,41 @@ _Include only when modifying existing features, shared code, contracts, or opera
 
 ## Overview
 
-This implementation is organized into 4 phases with at least one test task per implementation phase:
-
-1. **Foundation** - Prepare core structures and entry points
-2. **Feature Delivery** - Implement the main design elements
-3. **Acceptance Criteria Testing** - Verify requirement behavior
-4. **Final Checkpoint** - Validate completeness and readiness
-
-**Estimated Effort**: Medium (3-5 sessions)
+<One paragraph: the slices, their order, and the final verification.>
 
 ## Repository Constraints
 
 - Follow `TESTING.md` for test placement and command selection.
-- Follow `CONVENTIONS.md` and the design document's `Repository Context Evidence` for naming, file placement, and package boundaries.
-- If design Code Anatomy coverage is not `Exhaustive`, execute every Discovery Target during Phase 3 and record the evidence below before writing implementation tasks.
+- Follow `CONVENTIONS.md` and the design's Impact Map for naming, file placement, and package boundaries.
 
 ## Discovery Evidence
 
-- Target: `Grep for handleExample and related exports`
-  - Result: `src/example/service.ts`, `src/example/handler.ts`, and `src/example/tests/`
-  - Plan impact: Tasks 1.1, 1.2, and 2.1 cover the discovered touchpoints
+- Target: `<discovery target>`
+  - Result: `<paths, symbols, or "No additional touchpoints">`
+  - Plan impact: <task IDs or "No plan change">
 
-## Phase 1: Foundation
+## Phase 1: <behavior slice>
 
-- [ ] 1.1 Add request entry point
-  - Create the main request handler for protected operations.
-  - _Implements: DES-1_
+- [ ] 1.1 <implementation action>
+  - Change: <exact behavior delivered>
+  - Files: `src/example.ts`, `tests/example.test.ts`
+  - Verify: `<command>` or Check: <action> => <observable outcome>
+  - _Implements: DES-1, REQ-1.1_
 
-- [ ] 1.2 Add authorization service
-  - Implement the shared authorization decision logic used by protected operations.
+- [ ] 1.2 Test: <behavior-focused title>
+  - Change: <test added or updated>
+  - Files: `tests/example.test.ts`
+  - Verify: `<test command>`
+  - Evidence: `<test command>` -> <observed result>
+  - Test type: unit
   - _Depends: 1.1_
-  - _Implements: DES-1, REQ-1.1, REQ-1.2_
-
-- [ ] 1.3 Test: verify authorization service rejects unauthorized requests
-  - Confirm the authorization service rejects requests without the required role.
-  - Test type: integration
-  - _Depends: 1.2_
   - _Implements: REQ-1.1_
 
-## Phase 2: Feature Delivery
+## Phase 2: Final Verification
 
-- [ ] 2.1 Add denial feedback path
-  - Return a user-visible denial response when authorization fails.
-  - _Depends: 1.2_
-  - _Implements: DES-1, REQ-2.1_
-
-- [ ] 2.2 Add audit logging for denied actions
-  - Record authorization failures when audit logging is enabled.
-  - _Depends: 1.2_
-  - _Implements: DES-2, REQ-3.1, REQ-3.2_
-
-- [ ] 2.3 Test: verify denial feedback and audit logging
-  - Confirm denied actions display the denial response and record the denial event.
-  - Test type: integration
-  - _Depends: 2.1, 2.2_
-  - _Implements: REQ-2.1, REQ-3.1_
-
-## Phase 3: Acceptance Criteria Testing
-
-- [ ] 3.1 Test: reject non-administrator protected actions
-  - Verify protected actions are rejected for non-administrator users.
-  - Test type: integration
-  - _Depends: 1.2_
-  - _Implements: REQ-1.1_
-
-- [ ] 3.2 Test: allow administrator protected actions
-  - Verify protected actions succeed for administrator users.
-  - Test type: integration
-  - _Depends: 1.2_
-  - _Implements: REQ-1.2_
-
-- [ ] 3.3 Test: show denial feedback and record denied attempts
-  - Verify denied protected actions display the denial response and record the denial event.
-  - Test type: integration
-  - _Depends: 2.1, 2.2_
-  - _Implements: REQ-2.1, REQ-3.1_
-
-## Phase 4: Final Checkpoint
-
-- [ ] 4.1 Verify all acceptance criteria
-  - REQ-1: Confirm protected actions enforce authentication and administrator authorization.
-  - REQ-2: Confirm denied access returns clear feedback.
-  - REQ-3: Confirm denied actions are recorded when logging is enabled.
-  - For each REQ-X.Y, list implemented behavior, files changed, covering test, verification command, and any gap/rationale before declaring completion.
+- [ ] 2.1 Verify all acceptance criteria
+  - Change: Run `sds validate spec <slug> --strict` and the full verification; summarize the coverage table and any residual risk.
   - _Implements: All requirements_
 ```
+
+Every non-checkpoint task has `Change`, `Files`, `Verify`, and `_Implements`. Test tasks add `Test type`. A task marked `[x]` has an observed `Evidence` line. The final checkpoint is a coverage and verification summary, not a duplicate test.
