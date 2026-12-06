@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/lindoelio/spec-driven-steroids/internal/bundle"
 	"github.com/lindoelio/spec-driven-steroids/internal/cmdr"
 	"github.com/lindoelio/spec-driven-steroids/internal/config"
 	"github.com/lindoelio/spec-driven-steroids/internal/descriptor"
@@ -66,6 +67,7 @@ func NewInjectCommand() *cmdr.Command {
 	cmd.Option("--json", "Emit a machine-readable JSON summary")
 	cmd.Option("--backup", "Back up existing platform roots before writing")
 	cmd.Option("--yes", "Skip prompts when --platform is provided")
+	cmd.Option("--all", "Install the optional skills as well as the core set")
 	cmd.Action(func(command *cmdr.Command, args []string) error {
 		return runInject(command)
 	})
@@ -98,6 +100,10 @@ func runInject(command *cmdr.Command) error {
 	dryRun := command.OptBool("dry-run")
 	asJSON := command.OptBool("json")
 	backup := command.OptBool("backup")
+	skills := bundle.CoreSkills()
+	if command.OptBool("all") {
+		skills = bundle.AllSkills()
+	}
 	log := func(string) {}
 	if !asJSON {
 		log = func(message string) { fmt.Fprintln(os.Stdout, message) }
@@ -170,6 +176,7 @@ func runInject(command *cmdr.Command) error {
 			Scope:        effectiveScope,
 			ArtifactRoot: artifactRoot,
 			Tree:         tree,
+			Skills:       skills,
 		})
 		if err != nil {
 			results = append(results, injectionResult{Platform: platform, DisplayName: displayName, Scope: effectiveScope, Layer: string(layer), OK: false, Error: err.Error()})

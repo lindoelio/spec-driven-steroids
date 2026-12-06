@@ -153,6 +153,9 @@ type Options struct {
 	ArtifactRoot string
 	// Tree is the resolved canonical tree. It is nil for the embedded tree.
 	Tree fs.FS
+	// Skills limits the skill directories written into the canonical tree.
+	// An empty list keeps every skill.
+	Skills []string
 }
 
 // Build computes the canonical tree and the platform-side artifacts of one
@@ -163,6 +166,9 @@ func Build(desc *descriptor.Descriptor, options Options) (*Plan, error) {
 	canonical, err := CanonicalTreeFrom(options.Tree)
 	if err != nil {
 		return nil, err
+	}
+	if len(options.Skills) > 0 {
+		canonical = filterCanonicalSkills(canonical, options.Skills)
 	}
 	plan.Canonical = canonical
 
@@ -367,4 +373,26 @@ func FlattenedPaths(root string, paths []string) []string {
 		out = append(out, path)
 	}
 	return out
+}
+
+// filterCanonicalSkills keeps the canonical files that are not skills, plus
+// the files of the selected skill directories.
+func filterCanonicalSkills(files []File, skills []string) []File {
+	allowed := map[string]bool{}
+	for _, skill := range skills {
+		allowed[skill] = true
+	}
+	filtered := make([]File, 0, len(files))
+	for _, file := range files {
+		if !strings.HasPrefix(file.RelPath, "skills/") {
+			filtered = append(filtered, file)
+			continue
+		}
+		rest := strings.TrimPrefix(file.RelPath, "skills/")
+		name := strings.SplitN(rest, "/", 2)[0]
+		if allowed[name] {
+			filtered = append(filtered, file)
+		}
+	}
+	return filtered
 }

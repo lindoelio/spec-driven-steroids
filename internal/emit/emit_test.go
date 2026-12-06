@@ -313,3 +313,20 @@ func TestTheCollisionRuleSkipsTheKindItNames(t *testing.T) {
 		t.Error("an unrelated kind was skipped")
 	}
 }
+
+func TestFilterCanonicalSkills(t *testing.T) {
+	files := []File{
+		{RelPath: "agents/spec-driven.agent.md"},
+		{RelPath: "skills/spec-driven-planner/SKILL.md"},
+		{RelPath: "skills/quality-grading/SKILL.md"},
+	}
+	filtered := filterCanonicalSkills(files, []string{"spec-driven-planner"})
+	if len(filtered) != 2 {
+		t.Fatalf("filtered = %d, want 2", len(filtered))
+	}
+	for _, file := range filtered {
+		if strings.Contains(file.RelPath, "quality-grading") {
+			t.Fatal("the optional skill was not filtered")
+		}
+	}
+}

@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/lindoelio/spec-driven-steroids/internal/bundle"
 	"github.com/lindoelio/spec-driven-steroids/internal/cleanup"
 	"github.com/lindoelio/spec-driven-steroids/internal/cmdr"
 	"github.com/lindoelio/spec-driven-steroids/internal/config"
@@ -370,6 +371,7 @@ func runRepair(command *cmdr.Command) error {
 			Scope:        current.Scope,
 			ArtifactRoot: resolver.RootFor(config.Scope(current.Scope)),
 			Tree:         tree,
+			Skills:       bundle.AllSkills(),
 		})
 		if err != nil {
 			repaired = append(repaired, repairEntry{Platform: current.Platform, Scope: current.Scope, Files: 0, OK: false, Error: err.Error()})

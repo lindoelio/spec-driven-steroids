@@ -11,4 +11,5 @@ Options:
   --json                Emit a machine-readable JSON summary
   --backup              Back up existing platform roots before writing
   --yes                 Skip prompts when --platform is provided
+  --all                 Install the optional skills as well as the core set
   -h, --help            display help for command

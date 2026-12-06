@@ -183,6 +183,7 @@ function capture(platform, scope, declaration) {
       '--platform', platform,
       '--scope', scope,
       '--yes',
+      '--all',
       '--templates', 'bundled'
     ], { cwd: workDir, env: environment, stdio: 'pipe' });
   } else {

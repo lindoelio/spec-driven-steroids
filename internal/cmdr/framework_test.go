@@ -77,6 +77,7 @@ func fixtureProgram(t *testing.T) *Command {
 		Option("--json", "Emit a machine-readable JSON summary").
 		Option("--backup", "Back up existing platform roots before writing").
 		Option("--yes", "Skip prompts when --platform is provided").
+		Option("--all", "Install the optional skills as well as the core set").
 		Action(noopAction)
 
 	program.Command("clean").
