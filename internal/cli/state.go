@@ -349,7 +349,7 @@ func implementationChanges(root string) ([]string, error) {
 			continue
 		}
 		normalized := filepath.ToSlash(path)
-		if strings.HasPrefix(normalized, ".specs/") {
+		if strings.HasPrefix(normalized, ".specs/") || strings.HasPrefix(normalized, ".sds/") {
 			continue
 		}
 		changed = append(changed, normalized)
