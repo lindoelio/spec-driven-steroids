@@ -1,13 +1,11 @@
 package validate
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
 
-	"github.com/lindoelio/spec-driven-steroids/internal/projectconfig"
 	"github.com/lindoelio/spec-driven-steroids/internal/state"
 	"github.com/lindoelio/spec-driven-steroids/internal/validate/shared"
 )
@@ -33,7 +31,6 @@ type semanticTask struct {
 	files      string
 	filePaths  []string
 	verify     string
-	verifyCmd  string
 	evidence   string
 	testType   string
 	isTest     bool
@@ -52,7 +49,11 @@ func ApplySemantic(result *Result, projectRoot, slug, lane string) {
 		}
 	}
 
-	for name, content := range contents {
+	for _, name := range []string{"brief.md", "requirements.md", "design.md", "tasks.md"} {
+		content, ok := contents[name]
+		if !ok {
+			continue
+		}
 		if semanticOpenQuestions.MatchString(content) {
 			result.Errors = append(result.Errors, *shared.NewIssue("error").
 				Set("errorType", "Semantic Error").
@@ -103,19 +104,25 @@ func applyBriefFileSemantic(result *Result, content string, root string) {
 			Set("context", "brief.md still contains an unresolved placeholder").
 			Set("suggestedFix", "Resolve the placeholder before presenting the brief."))
 	}
-	checkTasks(result, parseSemanticTasks(content), root, declaredPathsFromBrief(content))
+	tasks := parseSemanticTasks(content)
+	checkTasks(result, tasks, root, declaredPathsFromBrief(content))
+	validateDeclaredPaths(result, root, declaredPathsFromBrief(content), "brief.md Repository Evidence", SKILL_DOC_BRIEF, taskFileSet(tasks))
 	result.Valid = len(result.Errors) == 0
 }
 
 func applyBriefSemantic(result *Result, projectRoot, slug, brief string) {
 	tasks := parseSemanticTasks(brief)
-	checkTasks(result, tasks, projectRoot, declaredPathsFromBrief(brief))
+	declared := declaredPathsFromBrief(brief)
+	checkTasks(result, tasks, projectRoot, declared)
+	validateDeclaredPaths(result, projectRoot, declared, "brief.md Repository Evidence", SKILL_DOC_BRIEF, taskFileSet(tasks))
 	checkRequirementCoverage(result, shared.ExtractAcceptanceCriteriaRefs(brief), nil, tasks, true)
 }
 
 func applyFullSemantic(result *Result, projectRoot, slug, requirements, design, tasksContent string, contents map[string]string) {
 	tasks := parseSemanticTasks(tasksContent)
-	checkTasks(result, tasks, projectRoot, declaredPathsFromDesign(design))
+	declared := declaredPathsFromDesign(design)
+	checkTasks(result, tasks, projectRoot, declared)
+	validateDeclaredPaths(result, projectRoot, declared, "design.md Required Touchpoints", SKILL_DOC_DESIGN, taskFileSet(tasks))
 
 	criteria := shared.ExtractAcceptanceCriteriaRefs(requirements)
 	designRefs := shared.ExtractRequirementRefs(design)
@@ -288,7 +295,6 @@ func parseSemanticTasks(content string) []semanticTask {
 			testType: firstSemanticCapture(semanticTestTypePattern, block),
 		}
 		task.filePaths = semanticPaths(task.files)
-		task.verifyCmd = firstSemanticBacktick(task.verify)
 		task.isTest = strings.HasPrefix(strings.ToLower(task.title), "test:") || strings.Contains(strings.ToLower(phase), "acceptance criteria testing")
 		task.checkpoint = strings.Contains(strings.ToLower(phase), "final checkpoint") || strings.Contains(strings.ToLower(phase), "final verification")
 		tasks = append(tasks, task)
@@ -312,54 +318,27 @@ func firstSemanticCapture(pattern *regexp.Regexp, value string) string {
 	return strings.TrimSpace(match[1])
 }
 
-func verifyCommandKnown(value string) bool {
-	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(value)), "check:") {
-		return true
-	}
-	commands := semanticBacktickPattern.FindAllStringSubmatch(value, -1)
-	if len(commands) == 0 {
-		return false
-	}
-	command := strings.TrimSpace(commands[0][1])
-	first := strings.Fields(command)
-	if len(first) == 0 {
-		return false
-	}
-	known := map[string]bool{
-		"go": true, "npm": true, "npx": true, "pnpm": true, "yarn": true,
-		"cargo": true, "pytest": true, "python": true, "python3": true,
-		"node": true, "make": true, "bash": true, "sh": true, "docker": true,
-		"git": true, "dotnet": true, "mvn": true, "gradle": true,
-		"printf": true, "echo": true, "cat": true, "ls": true, "test": true, "true": true,
-	}
-	if known[first[0]] {
-		return true
-	}
-	config := projectconfig.Load(workingDirectory())
-	for _, configured := range []string{config.Fast(), config.Full()} {
-		if configured != "" && strings.Contains(configured, first[0]) {
-			return true
+func validateDeclaredPaths(result *Result, root string, declared map[string]string, source string, skillDocLink string, skip map[string]bool) {
+	for filePath, status := range declared {
+		if status != "existing" || skip[filePath] {
+			continue
+		}
+		if message := validateTaskPath(root, filePath, map[string]string{filePath: "existing"}); message != "" {
+			result.Errors = append(result.Errors, *shared.NewIssue("error").
+				Set("errorType", "Semantic Error").
+				Set("context", source+": "+message).
+				Set("suggestedFix", "Correct the Existing path or reclassify it as New.").
+				Set("skillDocLink", skillDocLink))
 		}
 	}
-	return false
 }
 
-// readScriptNames returns the script names of package.json, used only to make
-// the command warning less noisy.
-func readScriptNames(root string) []string {
-	raw, err := os.ReadFile(filepath.Join(root, "package.json"))
-	if err != nil {
-		return nil
+func taskFileSet(tasks []semanticTask) map[string]bool {
+	paths := map[string]bool{}
+	for _, task := range tasks {
+		for _, filePath := range task.filePaths {
+			paths[normalizeTaskPath(filePath)] = true
+		}
 	}
-	var value struct {
-		Scripts map[string]string `json:"scripts"`
-	}
-	if json.Unmarshal(raw, &value) != nil {
-		return nil
-	}
-	names := make([]string, 0, len(value.Scripts))
-	for name := range value.Scripts {
-		names = append(names, name)
-	}
-	return names
+	return paths
 }

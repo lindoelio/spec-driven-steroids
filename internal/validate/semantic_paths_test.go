@@ -144,3 +144,22 @@ func TestDeclaredExistingPathMustExist(t *testing.T) {
 		t.Fatal("a declared Existing path that is missing was accepted")
 	}
 }
+
+func TestBriefStrictRejectsStaleExistingEvidence(t *testing.T) {
+	root := t.TempDir()
+	content := "# Change Brief\n\n**Lane:** brief\n\n## Repository Evidence\n- Existing: `src/gone.ts` - stale\n- New: `src/new.ts` - new\n\n## Implementation Plan\n- [ ] 1. Work\n  - Change: x\n  - Files: `src/new.ts`\n  - Verify: `printf ok`\n  - _Implements: REQ-1_\n"
+	result := Result{Valid: true}
+	applyBriefFileSemantic(&result, content, root)
+	if !strings.Contains(issueText(result), "src/gone.ts") {
+		t.Fatalf("stale Existing evidence was accepted: %s", issueText(result))
+	}
+}
+
+func TestDeclaredExistingPathIsValidatedWithoutATask(t *testing.T) {
+	root := t.TempDir()
+	result := Result{Valid: true}
+	validateDeclaredPaths(&result, root, map[string]string{"src/gone.ts": "existing"}, "design.md Required Touchpoints", SKILL_DOC_DESIGN, nil)
+	if !strings.Contains(issueText(result), "src/gone.ts") {
+		t.Fatalf("stale declared Existing path was accepted: %s", issueText(result))
+	}
+}
