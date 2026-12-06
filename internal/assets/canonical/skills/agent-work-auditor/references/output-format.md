@@ -1,94 +1,58 @@
 # Output Format
 
-## Markdown Report Template
+The review report is read-only. It cites evidence and returns one verdict.
+
+## Markdown
 
 ```markdown
-# Audit Report — {change-type}
+# Review — {mode}
 
-**Artifact:** {path}
-**Timestamp:** {ISO-8601}
-**Verdict:** Approve | Request Changes | Approval with Notes
+**Scope:** {artifacts or diff}
+**Review mode:** independent | inline adversarial
+**Verdict:** APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES
 
 ## Summary
-{2-3 sentence overall assessment}
+{2–3 sentences}
 
-## Direct Fixes Applied
-| Finding | Fix Applied | Status |
-|---------|-------------|--------|
-| {title} | {fix description} | fixed |
+## Blocking Findings
+| ID | Category | Evidence | Decision Needed |
+|----|----------|----------|-----------------|
 
-## Blocking Findings (Author Required)
-| Finding | Decision Needed | Status |
-|---------|---------------|--------|
-| {title} | {question needing answer} | pending |
+## Non-Blocking Findings
+| ID | Category | Evidence | Note |
+|----|----------|----------|------|
 
-## Nit Findings
-| Finding | Suggestion | Status |
-|---------|------------|--------|
-| {title} | {suggestion} | fixed | pending |
+## Verification Observed
+| Command | Result |
+|---------|--------|
 
-## Mentoring / Good Things
-| Observation |
-|-------------|
-| {positive finding} |
-
-## Traceability Matrix (spec-driven only)
-| REQ | DES | TASK | Coverage |
-|-----|-----|------|----------|
-| REQ-1 | DES-1 | TASK-1.1 | Covered |
+## Notes
+- {limitations, unavailable checks, residual risk}
 ```
 
----
-
-## JSON Output Schema
+## JSON
 
 ```json
 {
-  "artifact": "{path}",
-  "changeType": "{type}",
-  "artifactType": "code | specification | design | tasks | mixed",
-  "timestamp": "{ISO-8601}",
-  "verdict": "Approve | Request Changes | Approval with Notes",
-  "dimensions": {
-    "completeness": { "score": 1-5, "findings": [] },
-    "correctness": { "score": 1-5, "findings": [] },
-    "consistency": { "score": 1-5, "findings": [] },
-    "traceability": { "score": 1-5, "findings": [] },
-    "safety": { "score": 1-5, "findings": [] },
-    "maintainability": { "score": 1-5, "findings": [] }
-  },
+  "mode": "spec | code | quality | migration",
+  "scope": "{path or diff}",
+  "reviewMode": "independent | inline",
+  "verdict": "APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES",
   "findings": [
     {
-      "id": "F-1",
-      "severity": "blocking | warning | info",
-      "fixability": "direct-fix | author-required | informational",
-      "dimension": "{dimension}",
-      "title": "{finding title}",
-      "description": "{detailed description}",
-      "location": "{file:line or artifact:section}",
-      "fix": "{suggested fix or null}",
-      "status": "fixed | pending | escalated"
+      "id": "F1",
+      "severity": "blocking | non-blocking | info",
+      "category": "correctness | coverage | traceability | scope | security | maintainability | contract",
+      "evidence": "path:line or command + observed result",
+      "decision": "what the author must decide or change",
+      "owner": "author | reviewer | none"
     }
   ],
-  "summary": "{overall assessment}",
-  "statistics": {
-    "total": {n},
-    "blocking": {n},
-    "warning": {n},
-    "info": {n},
-    "fixed": {n},
-    "pending": {n},
-    "escalated": {n}
-  }
+  "verification": [
+    { "command": "...", "result": "passed | failed | not run" }
+  ],
+  "notes": []
 }
 ```
 
----
-
-## Verdict Definitions
-
-| Verdict | Definition |
-|---------|------------|
-| **Approve** | All blocking findings resolved. Ready to merge. |
-| **Request Changes** | Author-required blocking findings present. Author must address. |
-| **Approval with Notes** | Scoped review complete. Other reviewers should address remaining items. |
+A missing or failed required verification cannot be approved with notes. It is `REQUEST_CHANGES`.

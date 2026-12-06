@@ -1,258 +1,153 @@
 ---
 name: agent-work-auditor
-description: >
-  Unified auditing skill for AI agent workflows.
-  Provides change-type-aware, artifact-adaptive auditing with self-fix capabilities.
-  Works standalone or with spec-driven extensions.
-  Three-layer architecture: core (always active), modules (per-type), extensions (auto-detected).
+description: Unified read-only review engine for specs, code, quality, and migrations. Use when a change needs independent or inline review, or when the Spec-Driven workflow reaches Code Review. It cites evidence, classifies findings, and produces one verdict; it does not edit the reviewed work.
 ---
 
-# agent-work-auditor
+# Agent Work Auditor
 
-A unified, modular auditing framework for AI agent workflows. Provides adversarial audits designed to find gaps and block premature approval. Every audit must switch the agent from author mode to critic mode and force specific, named weaknesses to be surfaced.
+One review engine for the whole workflow. The reviewer switches to critic mode, reads the evidence, and reports. It does not rewrite the author's work.
 
-## Activation
+## Non-Negotiables
 
-Load this skill when:
+- **Read-only by default.** Do not edit `brief.md`, `requirements.md`, `design.md`, `tasks.md`, code, tests, or configuration while reviewing.
+- **Evidence over opinion.** Every finding cites a path/line, a diff hunk, or an observed command result.
+- **One finding schema and one verdict vocabulary.** Do not invent a second severity or verdict system.
+- **No scores.** A 1–5 score is not a gate. Use findings.
+- **No self-repair loop.** If a fix is needed, the implementer applies it; the reviewer re-reviews.
+- **Independent means a fresh context.** A subagent that shares the author's context is inline review; label it honestly.
 
-- User asks to audit code, a PR, or a change set
-- Spec-driven Code Review requires auditing
-- User mentions "are you sure?" after producing work
-- User wants verification of completeness or correctness
+## Modes
 
-## Three-Layer Architecture
+| Mode | Use When | Primary Question |
+|------|----------|------------------|
+| `spec` | Before plan approval | Is the specification complete, traceable, unambiguous, and safe to implement? |
+| `code` | After implementation | Does the diff implement the approved spec without gaps, regressions, or scope creep? |
+| `quality` | Optional rubric request | Is the artifact well-crafted for its type? Never a gate. |
+| `migration` | Migration or inventory review | Is the migration complete, compatible, and reversible? |
 
-### Layer 1: Core (Always Active)
+## Inputs
 
-Universal dimensions evaluated for every audit:
+- Artifact paths: `brief.md`, or `requirements.md`, `design.md`, `tasks.md`.
+- The changed files or diff for `code`.
+- The verification commands already run and their observed results.
+- The host's independent-review capability, if any.
 
-| Dimension | Question | Auto-Fix |
-|-----------|----------|----------|
-| Completeness | Is everything present? | Yes |
-| Correctness | Is it right? | Yes |
-| Consistency | Does it fit patterns? | Yes |
-| Traceability | Can we trace it? | Partial |
-| Safety | Could it cause harm? | No |
-| Maintainability | Will future devs thank us? | Partial |
-| Rigorous Against Prompt/Spec | Does it match the original intent? | Partial |
+## Workflow
 
-### Layer 2: Change-Type Modules (Per-Invocation)
+1. **Establish the mode and scope.** If the caller did not specify a mode, infer it: planning artifacts → `spec`; implementation diff → `code`; explicit quality request → `quality`; migration scope → `migration`.
+2. **Read the source of truth.** Read the artifacts, the diff, and the evidence. Do not review a summary when the source is available.
+3. **Check the mode checklist.** Follow the checklist below; use references only when a finding needs deeper guidance.
+4. **Classify findings.** Each finding gets a severity, category, evidence, and owner.
+5. **Return one verdict.** Do not ask for approval; the orchestrator or user decides.
+6. **Stop.** Do not start fixing unless the caller explicitly asked for `--fix-code`.
 
-Loaded based on detected change type:
+## Finding Schema
 
-| Type | Posture | Focus |
-|------|---------|-------|
-| feat | Thorough | Design, scalability |
-| fix | Focused | Bug repro, verification |
-| hotfix | Compressed | Scope min, correctness |
-| refactor | Rigorous | Behavioral parity |
-| migrate | Cautious | Backward compat, schema |
-| docs | Lightweight | Accuracy |
-
-### Layer 3: Context Extensions (Auto-Detected)
-
-Activated when relevant context is detected:
-
-- `spec-driven` — When `.specs/` or spec artifacts found
-- (Extensible for future context types)
-
-## Invocation
-
-### Input Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `artifact` | Yes | — | Path(s) to audit |
-| `changeType` | No | auto-detect | feat, fix, hotfix, refactor, migrate, docs, general |
-| `mode` | No | standard | quick, standard, thorough |
-| `extensions` | No | auto | Array of extension names |
-
-### Invocation Patterns
-
-```text
-# Explicit type
-"Audit this PR using agent-work-auditor, type:feat"
-
-# Quick check
-"Quick audit on these changes"
-
-# Spec-driven (auto-loads spec-driven extension)
-"Validate the spec implementation"
-
-# Combined types
-"Audit this refactor+fix"
+```yaml
+- id: F1
+  severity: blocking | non-blocking | info
+  category: correctness | coverage | traceability | scope | security | maintainability | contract
+  evidence: path:line | command and observed result
+  decision: what the author must decide or change
+  owner: author | reviewer | none
 ```
 
-## Audit Workflow
+`Nit:` is a non-blocking label, not a severity. `Mentoring:` is informational, not a gate.
 
-```
-1. DETECT change type
-   └─ Explicit tag → Branch scan → Commit scan → Heuristic → Fallback
+## Verdicts
 
-2. DETECT artifact type
-   └─ code | specification | design | tasks | mixed
+- `APPROVE` — No blocking findings.
+- `APPROVE_WITH_NOTES` — No blocking findings; documented notes require no action for approval.
+- `REQUEST_CHANGES` — At least one blocking finding.
 
-3. GATHER context
-   └─ Style guide, conventions, project docs
+A missing or failed required verification cannot become `APPROVE_WITH_NOTES`. It is `REQUEST_CHANGES`.
 
-4. ACTIVATE layers
-   └─ Core (always) → Type module → Extensions (if detected)
+## Mode Checklists
 
-5. EVALUATE dimensions
-   └─ Universal (7) → Type-specific → Extension-specific
+### Spec Review
 
-6. CLASSIFY findings
-   └─ Severity (blocking, warning, info)
-   └─ Fixability (direct-fix, author-required, informational)
+- Every `REQ` acceptance criterion is observable and unambiguous.
+- Every criterion links to at least one `DES`.
+- Every `DES` links to at least one implementation task.
+- Every criterion has a behavioral test task or an explicit, justified manual check.
+- Tasks carry `Files`, `Verify`, and `_Implements`; completed tasks carry `Evidence`.
+- The plan stays inside Intent/Overview and Non-Goals.
+- Destructive work has an executable rollback or recovery strategy.
+- No `Open Questions` section and no unresolved placeholder remains.
+- Approval is current; material changes after approval require renewed review.
 
-7. SELF-FIX LOOP
-   └─ Pass 1: Apply direct-fix → Re-review
-   └─ Pass 2: Apply direct-fix → Re-review
-   └─ Escalate remaining to author-required
+### Code Review
 
-8. OUTPUT
-   └─ Markdown report + JSON (machine consumption)
-```
+- Read every changed line or explicitly record why it is out of scope.
+- The diff implements the approved behavior and nothing outside it.
+- Tests exercise real behavior; they are not skipped, hardcoded, or mocked past the behavior under test.
+- Error handling, boundary conditions, and failure paths match the spec.
+- Security, secrets, data handling, and destructive behavior match the approved risk posture.
+- The change does not add speculative abstraction or over-engineering.
+- The observed verification covers the changed path, not only a generic “tests pass.”
+- No unrelated refactor, dead code, or execution debris is left behind.
 
-## Finding Classification
+### Quality Review
 
-### Severity Axis
+Optional. Grade only when the caller asks. Use the existing quality references as calibration, but return findings, not a gate score. A score below 5 never blocks a workflow gate.
 
-| Level | Label | Blocks Approval? |
-|-------|-------|-----------------|
-| Blocking | Must Fix | Yes |
-| Warning | Should Fix | No |
-| Info | FYI | No |
+### Migration Review
 
-### Fixability Axis
+- Inventory is complete enough to prove what moves.
+- Public contracts and data formats are preserved or migrated deliberately.
+- Backward compatibility and rollback are explicit.
+- Every migrated surface has a verification path.
+- Findings link to `REQ-*`/`DES-*` where the spec-driven extension is active.
 
-| Level | Label | Action |
-|-------|-------|--------|
-| direct-fix | Auto-Fix | Agent applies immediately |
-| author-required | Human Decision | Author must resolve |
-| informational | Mentoring | FYI only |
+## Read-Only And Fixes
 
-### Prefixes
+If the caller explicitly asks the reviewer to fix code:
 
-- No prefix for blocking findings
-- `Nit:` for non-blocking polish suggestions
-- `Mentoring:` for educational comments
+- fix only code or tests, never `brief.md`, `requirements.md`, `design.md`, or `tasks.md`;
+- disclose every file changed;
+- re-run the affected review and verdict;
+- do not mark the original finding fixed until the re-review passes.
 
-## Self-Fix Loop
+If the caller asks the reviewer to fix a spec artifact, stop and return the finding instead. Approved artifacts are changed only through the planning workflow and renewed approval.
 
-1. For each `direct-fix` finding:
-   - Apply the fix autonomously
-   - Re-review to verify no new issues
-   - If new blocking issues: rollback, mark author-required
+## Independent Vs Inline
 
-2. Max 3 passes to prevent infinite loops
+Use a fresh reviewer context when the host exposes one. If not, perform the same checklist inline and label the result `Review mode: inline adversarial`. Never claim independence you do not have.
 
-3. After max passes, escalate remaining direct-fix to author-required
-
-## Output Format
-
-### Markdown Report
+## Output
 
 ```markdown
-# Audit Report — {change-type}
+# Review — {mode}
 
-**Artifact:** {path}
-**Timestamp:** {ISO-8601}
-**Verdict:** Approve | Request Changes | Approval with Notes
+**Scope:** {artifacts or diff}
+**Review mode:** independent | inline adversarial
+**Verdict:** APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES
 
 ## Summary
-{2-3 sentence assessment}
-
-## Direct Fixes Applied
-| Finding | Fix Applied | Status |
-|---------|-------------|--------|
-| ... | ... | fixed |
+{2–3 sentences}
 
 ## Blocking Findings
-| Finding | Decision Needed | Status |
-|---------|---------------|--------|
-| ... | ... | pending |
+| ID | Category | Evidence | Decision Needed |
+|----|----------|----------|-----------------|
 
-## Nit Findings
-| Finding | Suggestion | Status |
-|---------|------------|--------|
-| ... | ... | fixed |
+## Non-Blocking Findings
+| ID | Category | Evidence | Note |
+|----|----------|----------|------|
 
-## Traceability Matrix (spec-driven only)
-| REQ | DES | TASK | Coverage |
-|-----|-----|------|----------|
+## Verification Observed
+| Command | Result |
+|---------|--------|
+
+## Notes
+- {limitations, unavailable checks, or residual risk}
 ```
 
-### JSON Output
-
-```json
-{
-  "artifact": "{path}",
-  "changeType": "{type}",
-  "timestamp": "{ISO-8601}",
-  "verdict": "Approve | Request Changes | Approval with Notes",
-  "dimensions": {
-    "{dimension}": {
-      "score": 1-5,
-      "findings": []
-    }
-  },
-  "findings": [
-    {
-      "severity": "blocking | warning | info",
-      "fixability": "direct-fix | author-required | informational",
-      "title": "...",
-      "description": "...",
-      "fix": "...",
-      "status": "fixed | pending | escalated"
-    }
-  ],
-  "summary": "..."
-}
-```
-
-## Verdict Rules
-
-- `Approve` — No blocking findings remain.
-- `Approval with Notes` — No blocking findings, non-blocking concerns documented.
-- `Request Changes` — Blocking findings remain.
-
-## Context Detection
-
-Detection happens in priority order:
-
-1. **Explicit config** (`auditor.json`) — apply configured defaults
-2. **Directory scan** (`.specs/`) — auto-load spec-driven extension
-3. **File scan** (requirements.md, design.md, tasks.md) — auto-load spec-driven
-4. **Package scan** (package.json, Cargo.toml) — domain inference
-5. **Fallback** — general-purpose audit
-
-## Portability
-
-- Zero external dependencies
-- Works standalone in any project
-- Optional `auditor.json` for configuration
-
-## Reference Loading
-
-Load reference files on demand:
+## References
 
 | File | When |
 |------|------|
-| `dimensions/*.md` | During dimension evaluation |
-| `modules/{type}.md` | After type detection |
-| `extensions/spec-driven.md` | When `.specs/` detected |
-| `references/migration/*` | When migrate type detected |
-| `references/finding-severity.md` | During finding classification |
-| `references/output-format.md` | During output generation |
-
-## Migration Auditing
-
-When `migrate` type is detected:
-
-1. **Phase 0 (Gating)**: Codebase Inventory must complete before requirements
-2. **Eight Dimensions**: DIM-1 through DIM-8 with 1-5 scoring
-3. **Prove-It Challenges**: Agent must demonstrate comprehension
-4. **Approval Threshold**: ALL 8 dimensions must score 5+ (any <5 blocks)
-
-See `references/migration/` for detailed migration auditing.
+| `references/code-review.md` | Code mode checklist and review heuristics |
+| `references/finding-severity.md` | Classifying a finding |
+| `output-format.md` | Machine-readable output |
+| `artifacts/*.md` | Spec review questions |
+| `references/migration/*` | Migration mode |

@@ -178,37 +178,30 @@ Invoke the `spec-driven-task-implementer` skill.
 
 **Triggered after all tasks in `tasks.md` are marked `[x]`.**
 
-This is a comprehensive implementation review performed by a separate reviewer when spawning is available.
+The review is read-only. The reviewer does not edit code or spec artifacts; the implementer applies fixes and the reviewer re-reviews.
 
-**Platform detection:** Use any available sub-agent spawning capability, regardless of tool name. Otherwise fall back to structured inline adversarial review and disclose that it is not independent.
+**Before spawning the reviewer**, run `sds validate spec <slug> --strict` and the repository's full verification command. Record the observed results. A review cannot approve unobserved or failed required verification.
+
+**Platform detection:** Use any available sub-agent spawning capability, regardless of tool name. Otherwise perform the same checklist inline and label it `Review mode: inline adversarial`.
 
 **Sub-agent delegation protocol:**
-
-Launch a Code Reviewer through the host's spawning interface. Adapt role and parameter names to that interface:
 
 - `subagent_type`: `general`
 - `description`: `Code Review for <slug>`
 - Prompt: provide a standalone brief containing:
-  - The spec artifact paths: `.specs/changes/<slug>/requirements.md`, `.specs/changes/<slug>/design.md`, `.specs/changes/<slug>/tasks.md`.
-  - The list of changed implementation files (from `git diff --name-only` against the base branch).
-  - The Code Reviewer role instructions below.
-  - Instruction to invoke `agent-work-auditor` with the `spec-driven` extension and `universal-live-check` for final validation.
-  - Instruction to return a structured verdict.
+  - The spec artifact paths.
+  - The changed files from `git diff --name-only` against the base branch.
+  - The observed strict validation and full verification results.
+  - Instruction to load `agent-work-auditor` in `code` mode and return its structured verdict.
+  - Explicit instruction: **do not edit any file**.
 
 **Code Reviewer role:**
-- Read the spec artifacts and all changed implementation files.
-- Invoke `agent-work-auditor` with `spec-driven` extension.
-- Invoke `universal-live-check` for final validation.
-- Verify implementation traces to `DES-*` and `REQ-*`.
-- Produce a structured verdict.
+- Read the spec artifacts, the diff, and the observed verification evidence.
+- Load `agent-work-auditor` with mode `code`.
+- Check behavior against `REQ-*` and `DES-*`, tests, error handling, security, scope, and over-engineering.
+- Return `APPROVE`, `APPROVE_WITH_NOTES`, or `REQUEST_CHANGES` with evidence.
 
-**Verdict:**
-- `APPROVE` — Implementation is complete and correct.
-- `APPROVE WITH NOTES` — Implementation is complete, non-blocking concerns documented.
-- `REQUEST CHANGES` — Blocking findings exist. Fix and re-run Code Review.
-
-**Inline fallback:**
-- If spawning is unavailable, perform the Code Review yourself. Read the same artifacts, invoke the same skills, cite source/diff and observed verification results, and produce the same structured verdict. Label the review inline, not independent. Failed or unobserved required verification cannot be approved.
+**If changes are requested:** the implementer fixes the blocking findings, re-runs the affected verification, and the reviewer performs one focused follow-up review. Do not edit approved spec artifacts to make a finding disappear.
 
 After Code Review passes, declare: `Implementation complete. Code Review: APPROVE.`
 

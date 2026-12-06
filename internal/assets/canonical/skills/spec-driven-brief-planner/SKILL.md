@@ -107,7 +107,7 @@ After explicit approval:
 
 ## Compact Review
 
-Run one compact review after implementation. Use an independent reviewer if any sub-agent spawning capability is available; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support.
+Run one compact review after implementation. Use an independent reviewer if any sub-agent spawning capability is available; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support. The review is read-only: the reviewer reports; the author fixes.
 
 Give a separate reviewer this standalone context, or use it as the explicit inline checklist:
 
@@ -132,16 +132,16 @@ Check:
 For every check, cite the relevant source/diff and the observed verification command/results as applicable. Re-read Intent and Non-Goals against the actual diff. A passed test name without its observed result is not sufficient evidence.
 
 Return:
-- Verdict: APPROVE | APPROVE WITH NOTES | REQUEST CHANGES
+- Verdict: APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES
 - Blocking findings: [list]
 - Non-blocking findings: [list]
 - Review mode: independent | inline adversarial
 - Check evidence: [criterion, source/diff, command/result]
 ```
 
-Fix blocking findings, rerun verification affected by the fix, and perform one focused follow-up review. Do not introduce unrelated acceptance criteria. If blockers remain, report REQUEST CHANGES and keep the work incomplete rather than forcing approval.
+Fix blocking findings as the author, rerun verification affected by the fix, and perform one focused follow-up review. Do not introduce unrelated acceptance criteria. If blockers remain, report REQUEST_CHANGES and keep the work incomplete rather than forcing approval.
 
-When independent review is unavailable, state that limitation and the inline review performed. If some review capability is unavailable, APPROVE WITH NOTES is allowed only when every required verification was actually observed passing and no blocking finding remains. Missing or failed required checks mean REQUEST CHANGES, not automatic approval with a limitation note.
+When independent review is unavailable, state that limitation and the inline review performed. If some review capability is unavailable, APPROVE_WITH_NOTES is allowed only when every required verification was actually observed passing and no blocking finding remains. Missing or failed required checks mean REQUEST_CHANGES, not automatic approval with a limitation note.
 
 ## Quality Bar
 

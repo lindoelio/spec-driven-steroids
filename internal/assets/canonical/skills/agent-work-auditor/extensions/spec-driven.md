@@ -1,6 +1,6 @@
 # Spec-Driven Extension
 
-Auto-activates when `.specs/` directory or spec artifacts are detected.
+Auto-activates when `.specs/` directory or spec artifacts are detected. The review is read-only; findings are reported, never applied to approved artifacts.
 
 **Note:** "Rigorous Against Prompt/Spec" is a CORE dimension (always active for every audit). This extension provides additional spec-specific verification beyond that core check.
 
@@ -60,10 +60,10 @@ Flag changes that are:
 
 | Finding | Severity | Fixability |
 |---------|----------|------------|
-| Missing REQ→DES trace | blocking | direct-fix |
-| Missing DES→TASK trace | blocking | direct-fix |
-| Missing REQ implementation coverage | blocking | direct-fix |
-| Missing or incomplete Phase 3 Discovery Evidence for non-exhaustive Code Anatomy | blocking | direct-fix |
+| Missing REQ→DES trace | blocking | author-required |
+| Missing DES→TASK trace | blocking | author-required |
+| Missing REQ implementation coverage | blocking | author-required |
+| Missing or incomplete Phase 3 Discovery Evidence for non-exhaustive Code Anatomy | blocking | author-required |
 | Phase gate violation | blocking | author-required |
 | Implementation mismatch | blocking | author-required |
 | Scope creep | warning | author-required |

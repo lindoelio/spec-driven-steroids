@@ -170,14 +170,13 @@ Artifacts to review:
 - Changed files: <list from git diff --name-only against base branch>
 
 Instructions:
-1. Read all spec artifacts and changed files.
-2. Invoke agent-work-auditor with spec-driven extension.
-3. Invoke universal-live-check for final validation.
-4. Verify implementation traces to DES-* and REQ-*.
-5. Produce a structured verdict.
+1. Read all spec artifacts, changed files, and the observed strict validation and full verification results.
+2. Load agent-work-auditor in code mode. The review is read-only: do not edit any file.
+3. Verify implementation traces to DES-* and REQ-*.
+4. Produce a structured verdict with evidence.
 
 Return:
-- Verdict: APPROVE | APPROVE WITH NOTES | REQUEST CHANGES
+- Verdict: APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES
 - Findings: [list]
 - Validation output: [summary]
 ```

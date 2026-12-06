@@ -90,8 +90,8 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/extensions/spec-driven.md",
-      "sha256": "a122eb5f28f7e32ef32cb6ab39cecdddd13c7d8e983dfe8126abd23eb2f088c6",
-      "bytes": 3005
+      "sha256": "77ea310ed6d88e57a33ac4e6d75c85082cab654632e455b57579ca845d9ff100",
+      "bytes": 3110
     },
     {
       "root": "skills",
@@ -149,9 +149,21 @@
     },
     {
       "root": "skills",
+      "path": "agent-work-auditor/references/change-type-strategies.md",
+      "sha256": "a2b2c41c0aafdcf536128b7cc0aec8b9e237b9c875f1fe7c29cf4af45a26e235",
+      "bytes": 8009
+    },
+    {
+      "root": "skills",
+      "path": "agent-work-auditor/references/code-review.md",
+      "sha256": "e93a2736cfd4d9bba47479dbf37a482e5d2e65dd670b9b17d62bdcd47d1a4306",
+      "bytes": 10103
+    },
+    {
+      "root": "skills",
       "path": "agent-work-auditor/references/finding-severity.md",
-      "sha256": "137fab84ff1878bc71506eec974aeffd6c71e2ee92e9051c647a93b0e960df66",
-      "bytes": 2406
+      "sha256": "294f46e10438dcf1e12dc3ca8a108169d119184c08e97549dc8e062bf51c7e24",
+      "bytes": 1258
     },
     {
       "root": "skills",
@@ -222,44 +234,20 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/references/output-format.md",
-      "sha256": "2a78edcbd5830bc9af59b7d7d9a7b707d8352f0a5568ddbf8694fd4ae9ef655c",
-      "bytes": 2458
+      "sha256": "f8f78187e3ad80f98e52f1ef501c93c3d1a69e5f0f7ee0b6e95fa2476a34f704",
+      "bytes": 1434
     },
     {
       "root": "skills",
       "path": "agent-work-auditor/SKILL.md",
-      "sha256": "4aed218fdddba790242424564a9753dae8f6106daf78345946244a39cab411f0",
-      "bytes": 7135
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/change-type-strategies.md",
-      "sha256": "a2b2c41c0aafdcf536128b7cc0aec8b9e237b9c875f1fe7c29cf4af45a26e235",
-      "bytes": 8009
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/escalation.md",
-      "sha256": "fb50ac4388f34d7598dd02e0c10980245db5367a25f788b358c16f2ee56f3784",
-      "bytes": 4326
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/finding-severity.md",
-      "sha256": "bac6592f6369e864b06314de03dc286b8570f1bd1135fe3db7d826b51268e4eb",
-      "bytes": 8513
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/review-checklist.md",
-      "sha256": "e93a2736cfd4d9bba47479dbf37a482e5d2e65dd670b9b17d62bdcd47d1a4306",
-      "bytes": 10103
+      "sha256": "5e30ffcd8c00d65e1d6ded5ced9c4a8dbcffe8bb0e2376b83f3b0e1cbc54e981",
+      "bytes": 6859
     },
     {
       "root": "skills",
       "path": "code-review-hardening/SKILL.md",
-      "sha256": "f5cde5f5196bc9ca7db5807bf1c31746bd415eb7622ead54bba6eeb74e123e31",
-      "bytes": 10488
+      "sha256": "90ae1d09b070572ec57097857aee3d2499efcfe2428e8d3ddcf74a1d2a03a04e",
+      "bytes": 642
     },
     {
       "root": "skills",
@@ -354,20 +342,20 @@
     {
       "root": "skills",
       "path": "quality-grading/SKILL.md",
-      "sha256": "5e2683c1ba767b96e6f41250fae4d4b16ddbed5d3101af9f8d900adc8153dcef",
-      "bytes": 10459
+      "sha256": "7cabdde0c226d3f1f20de0cb3c135f0e9205f348854e978e27e92a152b70f0e3",
+      "bytes": 1213
     },
     {
       "root": "skills",
       "path": "spec-driven-brief-planner/SKILL.md",
-      "sha256": "bce08ee4a25d9d4a26d997878e8b5f8b591e1adedde61627747058e0044ba576",
-      "bytes": 7986
+      "sha256": "ef6847ab2da894a53d89e553e4cc7ba111c497b3dbe98bcf2dd3575b730da624",
+      "bytes": 8065
     },
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "120ea0b513cf1065a66bfeb63a2cf7488ae02b79fa7c0ce44cbba6c9f381bff4",
-      "bytes": 13970
+      "sha256": "fcfffde61ea568c33dcaf82a8071f1c479a01eb9a66290c37b2560a4024aa55c",
+      "bytes": 13657
     },
     {
       "root": "skills",
@@ -402,8 +390,8 @@
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "40930b58fe9d14775240c1cdcf28bc2f633d76b6c723c782c3a79c9739cd22c0",
-      "bytes": 8920
+      "sha256": "cc307c03a448cb1d5dfdcd1ef6f7cb7780b99b0c57e8c9d80c5f13212f3dd0e7",
+      "bytes": 8975
     },
     {
       "root": "skills",
