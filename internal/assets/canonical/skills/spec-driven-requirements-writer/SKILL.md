@@ -21,28 +21,6 @@ Read `references/requirements-patterns.md` when you need example EARS phrasing, 
 
 Follow the Context Preflight and Phase Gate protocols in the `spec-driven-shared-protocol` skill's `references/shared-protocol.md`.
 
-## Per-Phase Todo List
-
-When this skill begins execution, create a todo list containing the following items in `pending` state. This list is scoped to this phase only — do not carry over items from any previous phase.
-
-1. Read project guidelines
-2. Review repository evidence for business rules and constraints
-3. Analyze user description and context
-4. Extract actors, actions, and constraints
-5. Write EARS requirements
-6. Save requirements.md
-7. Run CLI validation (`sds validate requirements`)
-8. Complete quality bar self-check
-9. Fix validation failures (if any)
-10. Declare verdict
-
-### Progress Rules
-
-- Mark an item `in_progress` when starting that work step.
-- Mark an item `completed` only after the work step has been verified.
-- Do not mark an item `completed` until verification passes.
-- Create a fresh list when this phase begins; do not append to a prior phase's list.
-
 ## Output File
 
 `.specs/changes/<slug>/requirements.md`
@@ -131,7 +109,14 @@ Avoid weak verbs:
 - Resolve all placeholders before returning output.
 - Do not include editorial comments, HTML comments, TODO markers, or drafting notes.
 - Include `## Glossary` only if domain-specific terms need definition.
+- Include `## Non-Goals` so scope boundaries are explicit.
+- Make numeric thresholds measurable; name the metric, threshold, and measurement point.
+- Enabler requirements may use `As a maintainer, ...` when the outcome is internal but observable.
 - Include `## Assumptions` only if assumptions materially affect scope or interpretation.
+
+## Grooming
+
+Before writing requirements, resolve material ambiguity with the user in one batch. Do not create an `Open Questions` section. If the request is clear, state that and proceed. Record only low-risk assumptions under `## Assumptions`.
 
 ## Clarification Policy
 
@@ -156,13 +141,13 @@ When `sds validate requirements` returns errors:
 
 After 3 failed validation attempts:
 1. Present all errors in a summary
-2. Ask: "Should I proceed with best-effort corrections?"
-3. If yes: make corrections, document assumptions in `## Assumptions`, proceed with `PASS WITH NOTES`
+2. Stop and ask for guidance
+3. Do not present the artifact as passing; a failed validation cannot become `PASS_WITH_NOTES`
 
 ## Quality Bar (Self-Check)
 
 Before returning the requirements, verify:
-- [ ] Document starts with `# Requirements`
+- [ ] Document starts with `# Requirements Document`
 - [ ] Each requirement uses `### REQ-N: Title` format
 - [ ] Each requirement has exactly one user story
 - [ ] Each acceptance criterion uses valid EARS syntax

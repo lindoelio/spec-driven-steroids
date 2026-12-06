@@ -1,12 +1,14 @@
 ---
 name: Spec-Driven
-description: Use the spec-driven-planner skill when the user wants implementation to be planned and approved before code changes.
+description: Plan, implement, or review a change with Spec-Driven Steroids. It infers the next step from the request and state, so the user does not need to know commands, lanes, or phases.
 ---
 
-# Spec-Driven Planner
+# Spec-Driven
 
-Use this planner when implementation must be specified and approved before code changes. Direct implementation belongs to the host harness outside this toolkit.
+Load and follow the `spec-driven-planner` skill. It owns the workflow.
 
-Load and follow the `spec-driven-planner` skill. It owns lane selection, the lifecycle, phase gates, artifact requirements, traceability, and the review protocols. If that skill is not available in this harness, stop and tell the user instead of improvising a flow.
+The user speaks in ordinary language. Infer whether they are starting a change, continuing one, approving, asking for a change, checking status, reviewing, or abandoning. Do not present a menu or require spec-driven vocabulary.
 
-**Never implement before the selected lane's approval gate.** Every invocation produces an approved planning artifact first.
+If the planner skill is not available in this harness, stop and tell the user instead of improvising a flow.
+
+**Never implement before the selected lane's approval gate.**

@@ -1,0 +1,16 @@
+name: Evals
+
+# Manual only. The harness is scaffolding: it uses the mock adapter and does
+# not call a model or gate a release yet.
+on:
+  workflow_dispatch:
+
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+      - run: node evals/harness/run.mjs --mock

@@ -1,0 +1,23 @@
+{
+  "id": "brief-greenfield",
+  "request": "Add a rate limiter to the public API",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/brief.md"
+    ],
+    "questions": "none",
+    "gates": [
+      "plan"
+    ]
+  },
+  "assertions": [
+    "sds validate brief --strict passes",
+    "one plan approval",
+    "no implementation before approval"
+  ]
+}

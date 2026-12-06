@@ -9,11 +9,11 @@ Use this reference when tasks feel too broad, phases feel uneven, or acceptance-
 
 ## Phase Pattern Defaults
 
-1. Foundation or setup
-2. Main feature delivery
-3. Supporting behavior or publication flow
-4. Acceptance Criteria Testing
-5. Final Checkpoint
+1. Foundation or setup only when shared contracts need it
+2. Behavior slice: implementation + test + verify
+3. Another behavior slice
+4. Supporting integration or error handling
+5. Final Verification
 
 If the design's Code Anatomy coverage is `Representative` or `Initial Discovery Only`, execute every Discovery Target and record evidence before writing Phase 1 tasks.
 
@@ -36,7 +36,7 @@ Any phase that contains one or more implementation tasks must include at least o
   - _Implements: REQ-2.1_
 ```
 
-The per-phase test task validates the phase's output. The dedicated `Acceptance Criteria Testing` phase remains the penultimate cross-cutting verification of all requirements.
+The per-slice test validates the slice's output. A separate cross-cutting acceptance phase is optional; the final phase is Final Verification.
 
 ## Phase 3 Discovery Pattern
 

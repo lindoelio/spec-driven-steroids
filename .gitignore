@@ -51,3 +51,6 @@ coverage/
 !.opencode/commands/release.md
 opencode.json
 opencode.jsonc
+
+# Eval runs
+evals/runs/

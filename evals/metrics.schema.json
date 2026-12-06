@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "scenario": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "firstPassStrictValidation": {
+      "type": "boolean"
+    },
+    "humanEdits": {
+      "type": "number"
+    },
+    "approvalCycles": {
+      "type": "number"
+    },
+    "tasksCompleted": {
+      "type": "number"
+    },
+    "evidenceCoverage": {
+      "type": "number"
+    },
+    "tokenCost": {
+      "type": "number"
+    },
+    "wallTimeMs": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "scenario"
+  ]
+}

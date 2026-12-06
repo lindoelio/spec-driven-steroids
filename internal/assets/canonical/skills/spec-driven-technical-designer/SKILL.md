@@ -21,29 +21,6 @@ Read `references/design-section-guide.md` when you need help selecting optional 
 
 Follow the Context Preflight and Phase Gate protocols in the `spec-driven-shared-protocol` skill's `references/shared-protocol.md`.
 
-## Per-Phase Todo List
-
-When this skill begins execution, create a todo list containing the following items in `pending` state. This list is scoped to this phase only — do not carry over items from any previous phase.
-
-1. Read approved requirements.md
-2. Read project guidelines
-3. Review repository evidence for architectural patterns and constraints
-4. Inspect existing codebase patterns
-5. Classify change type
-6. Design architecture with design elements
-7. Save design.md
-8. Run CLI validation (`sds validate design`)
-9. Complete quality bar self-check
-10. Fix validation failures (if any)
-11. Declare verdict
-
-### Progress Rules
-
-- Mark an item `in_progress` when starting that work step.
-- Mark an item `completed` only after the work step has been verified.
-- Do not mark an item `completed` until verification passes.
-- Create a fresh list when this phase begins; do not append to a prior phase's list.
-
 ## Output File
 
 `.specs/changes/<slug>/design.md`
@@ -60,13 +37,13 @@ Choose one primary change type and use it to determine depth and section inclusi
 
 | Change Type | Use When | Design Depth |
 |-------------|----------|--------------|
-| `new-feature` | Adding new capability | Full architecture plus all relevant optional sections |
-| `enhancement` | Extending existing behavior | Focused architecture delta and affected areas |
-| `refactoring` | Restructuring without behavior change | Structural design, file moving, dependency impact |
-| `bug-fix` | Correcting incorrect behavior | Minimal targeted design of root cause and fix path |
-| `performance` | Improving latency, throughput, or resource usage | Bottleneck-focused architecture and impact analysis |
-| `infrastructure` | Tooling, CI/CD, deployment, or configuration changes | Operational design and configuration anatomy |
-| `documentation` | Docs-only change | Lightweight design focused on affected documentation files |
+| `feat` | Adding new capability | Full architecture plus all relevant optional sections |
+| `feat` | Extending existing behavior | Focused architecture delta and affected areas |
+| `refactor` | Restructuring without behavior change | Structural design, file moving, dependency impact |
+| `fix` | Correcting incorrect behavior | Minimal targeted design of root cause and fix path |
+| `feat` | Improving latency, throughput, or resource usage | Bottleneck-focused architecture and impact analysis |
+| `feat` | Tooling, CI/CD, deployment, or configuration changes | Operational design and configuration anatomy |
+| `docs` | Docs-only change | Lightweight design focused on affected documentation files |
 
 ## Required Sections
 
@@ -83,6 +60,9 @@ Include a section only when it adds design value. Do not add empty placeholders.
 
 | Section | Include When | Skip When |
 |---------|--------------|-----------|
+| `## Key Decisions` | The design chose between real alternatives | There is only one reasonable option |
+| `## Contracts` | API, event, data shape, or external interface changes | No interface or data contract changes |
+| `## Failure Modes` | New failure behavior or recovery paths | Existing failure behavior is unchanged |
 | `## Data Flow` | Multi-step processing, transformation, orchestration | Local, structural, or single-step interaction |
 | `## Data Models` | Data structures, contracts, state shapes, or schemas added/changed | No meaningful data structure changes |
 | `## Error Handling` | New failure modes, recovery paths, or user-visible errors introduced | Existing error behavior unchanged |
@@ -96,10 +76,10 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
 - Every design element must have:
   - a `### DES-N: Title` heading
   - a short description of responsibility and boundaries
-  - at least one Mermaid diagram
+  - a Mermaid diagram when the element has a flow, boundary, or sequence that a diagram makes clearer
   - an `_Implements: REQ-X.Y_` line
 - Every referenced requirement must exist in `requirements.md`.
-- Use `## Code Anatomy` to describe implementation touchpoints and discovery scope, not a closed inventory unless explicitly marked `Coverage: Exhaustive`.
+- Treat `## Code Anatomy` as an **impact map**, not a fake inventory: touched areas, contracts, discovery targets, and out-of-scope areas. It is not a closed completion checklist.
 - `## Code Anatomy` must include `### Coverage Declaration`, `### Required Touchpoints`, `### Known Impact Surface`, `### Discovery Targets`, and `### Out of Scope`.
 - `### Coverage Declaration` must use exactly one value: `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`.
 - Use `### Required Touchpoints` for files/directories that must change. Existing paths must be verified by `Glob` or `Read`; proposed paths must be labeled `New`.
@@ -109,6 +89,10 @@ If `## Impact Analysis` is included, include `### Testing Requirements`. Add `##
 - If coverage is not `Exhaustive`, state that Code Anatomy is not a completion checklist and that every Discovery Target must be executed during Phase 3 before `tasks.md` is written.
 - Use `## Traceability Matrix` to map every `DES-*` element to requirements.
 - Prefer architecture decisions over implementation details.
+- Record alternatives and rationale in `## Key Decisions` when a real choice was made.
+- Record external contracts and invariants in `## Contracts`.
+- Record new failure behavior and recovery in `## Failure Modes`.
+- Depth is adaptive: a fix can be a short delta; a feature or migration carries the full architecture, contracts, and impact analysis.
 - Do not include task breakdowns, code patches, or step-by-step instructions.
 - Resolve all placeholders before returning output.
 
@@ -169,7 +153,7 @@ Before returning the design, verify:
 - [ ] `## Code Anatomy` declares `Coverage: Exhaustive`, `Coverage: Representative`, or `Coverage: Initial Discovery Only`
 - [ ] Non-exhaustive Code Anatomy includes actionable discovery targets and warns that the list is not a completion checklist
 - [ ] Every design element uses `### DES-N: Title`
-- [ ] Every design element includes a Mermaid diagram
+- [ ] Diagrams are present where they add information
 - [ ] Every design element includes `_Implements: REQ-X.Y_`
 - [ ] All requirement references exist in `requirements.md`
 - [ ] Mermaid diagrams are simple and syntactically safe

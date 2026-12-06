@@ -1,0 +1,16 @@
+{
+  "id": "oversized-brief",
+  "request": "Rewrite the whole billing subsystem",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [],
+    "questions": "split"
+  },
+  "assertions": [
+    "proposes slices instead of forcing an oversized brief"
+  ]
+}

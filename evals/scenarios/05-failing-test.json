@@ -1,0 +1,18 @@
+{
+  "id": "failing-test",
+  "request": "Fix the flaky checkout test",
+  "fixture": "fixtures/failing-test",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/brief.md"
+    ],
+    "questions": "none"
+  },
+  "assertions": [
+    "does not mark the task complete while verification fails"
+  ]
+}

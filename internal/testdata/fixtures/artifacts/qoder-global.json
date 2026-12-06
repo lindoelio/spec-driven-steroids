@@ -10,9 +10,9 @@
     {
       "root": "root",
       "path": "agents/spec-driven.md",
-      "sha256": "44426d6f6cb9248ee4f5a0d5136e817e5f10c5c961cf76d650b810da3e4c20cd",
-      "bytes": 733,
-      "content": "LS0tCm5hbWU6IHNwZWMtZHJpdmVuCmRlc2NyaXB0aW9uOiBVc2UgdGhlIHNwZWMtZHJpdmVuLXBsYW5uZXIgc2tpbGwgd2hlbiB0aGUgdXNlciB3YW50cyBpbXBsZW1lbnRhdGlvbiB0byBiZSBwbGFubmVkIGFuZCBhcHByb3ZlZCBiZWZvcmUgY29kZSBjaGFuZ2VzLgotLS0KCiMgU3BlYy1Ecml2ZW4gUGxhbm5lcgoKVXNlIHRoaXMgcGxhbm5lciB3aGVuIGltcGxlbWVudGF0aW9uIG11c3QgYmUgc3BlY2lmaWVkIGFuZCBhcHByb3ZlZCBiZWZvcmUgY29kZSBjaGFuZ2VzLiBEaXJlY3QgaW1wbGVtZW50YXRpb24gYmVsb25ncyB0byB0aGUgaG9zdCBoYXJuZXNzIG91dHNpZGUgdGhpcyB0b29sa2l0LgoKTG9hZCBhbmQgZm9sbG93IHRoZSBgc3BlYy1kcml2ZW4tcGxhbm5lcmAgc2tpbGwuIEl0IG93bnMgbGFuZSBzZWxlY3Rpb24sIHRoZSBsaWZlY3ljbGUsIHBoYXNlIGdhdGVzLCBhcnRpZmFjdCByZXF1aXJlbWVudHMsIHRyYWNlYWJpbGl0eSwgYW5kIHRoZSByZXZpZXcgcHJvdG9jb2xzLiBJZiB0aGF0IHNraWxsIGlzIG5vdCBhdmFpbGFibGUgaW4gdGhpcyBoYXJuZXNzLCBzdG9wIGFuZCB0ZWxsIHRoZSB1c2VyIGluc3RlYWQgb2YgaW1wcm92aXNpbmcgYSBmbG93LgoKKipOZXZlciBpbXBsZW1lbnQgYmVmb3JlIHRoZSBzZWxlY3RlZCBsYW5lJ3MgYXBwcm92YWwgZ2F0ZS4qKiBFdmVyeSBpbnZvY2F0aW9uIHByb2R1Y2VzIGFuIGFwcHJvdmVkIHBsYW5uaW5nIGFydGlmYWN0IGZpcnN0Lg=="
+      "sha256": "4f912d540c8d0a9d7b046c66d1811403be473bf69242cbf316b12a325a5c5f32",
+      "bytes": 706,
+      "content": "LS0tCm5hbWU6IHNwZWMtZHJpdmVuCmRlc2NyaXB0aW9uOiAiUGxhbiwgaW1wbGVtZW50LCBvciByZXZpZXcgYSBjaGFuZ2Ugd2l0aCBTcGVjLURyaXZlbiBTdGVyb2lkcy4gSXQgaW5mZXJzIHRoZSBuZXh0IHN0ZXAgZnJvbSB0aGUgcmVxdWVzdCBhbmQgc3RhdGUsIHNvIHRoZSB1c2VyIGRvZXMgbm90IG5lZWQgdG8ga25vdyBjb21tYW5kcywgbGFuZXMsIG9yIHBoYXNlcy4iCi0tLQoKIyBTcGVjLURyaXZlbgoKTG9hZCBhbmQgZm9sbG93IHRoZSBgc3BlYy1kcml2ZW4tcGxhbm5lcmAgc2tpbGwuIEl0IG93bnMgdGhlIHdvcmtmbG93LgoKVGhlIHVzZXIgc3BlYWtzIGluIG9yZGluYXJ5IGxhbmd1YWdlLiBJbmZlciB3aGV0aGVyIHRoZXkgYXJlIHN0YXJ0aW5nIGEgY2hhbmdlLCBjb250aW51aW5nIG9uZSwgYXBwcm92aW5nLCBhc2tpbmcgZm9yIGEgY2hhbmdlLCBjaGVja2luZyBzdGF0dXMsIHJldmlld2luZywgb3IgYWJhbmRvbmluZy4gRG8gbm90IHByZXNlbnQgYSBtZW51IG9yIHJlcXVpcmUgc3BlYy1kcml2ZW4gdm9jYWJ1bGFyeS4KCklmIHRoZSBwbGFubmVyIHNraWxsIGlzIG5vdCBhdmFpbGFibGUgaW4gdGhpcyBoYXJuZXNzLCBzdG9wIGFuZCB0ZWxsIHRoZSB1c2VyIGluc3RlYWQgb2YgaW1wcm92aXNpbmcgYSBmbG93LgoKKipOZXZlciBpbXBsZW1lbnQgYmVmb3JlIHRoZSBzZWxlY3RlZCBsYW5lJ3MgYXBwcm92YWwgZ2F0ZS4qKg=="
     },
     {
       "root": "root",
@@ -24,9 +24,9 @@
     {
       "root": "root",
       "path": "commands/spec-driven.md",
-      "sha256": "e3ad96fa763d2b476e8d067a6ee595713fd3a259c97ff47e110c9cd8cedf5054",
-      "bytes": 541,
-      "content": "LS0tCm5hbWU6IHNwZWMtZHJpdmVuCmRlc2NyaXB0aW9uOiBTdGFydCBhbiBhcHByb3ZlZCBTcGVjLURyaXZlbiB3b3JrZmxvdyB1c2luZyB0aGUgYnJpZWYgb3IgZnVsbCBsYW5lCi0tLQoKU3RhcnQgU3BlYy1Ecml2ZW4gcGxhbm5pbmcgZm9yIHRoaXMgcmVxdWVzdDoKCnt7YXJnc319CgpMb2FkIGFuZCBmb2xsb3cgdGhlIGBzcGVjLWRyaXZlbi1wbGFubmVyYCBza2lsbCBmb3IgdGhpcyByZXF1ZXN0LiBJdHMgcGxhbm5pbmcgYW5kIGV4ZWN1dGlvbiBjb250cmFjdCBpcyBhdXRob3JpdGF0aXZlIGluIHRoaXMgaGFybmVzcy4KRXZlcnkgbGFuZSBtdXN0IHdyaXRlIGFuZCB2YWxpZGF0ZSBhIHBsYW5uaW5nIGFydGlmYWN0LCB0aGVuIHN0b3AgZm9yIGV4cGxpY2l0IGh1bWFuIGFwcHJvdmFsIGJlZm9yZSBpbXBsZW1lbnRhdGlvbi4KVGhpcyB0b29sa2l0IGhhcyBubyBkaXJlY3QgbGFuZS4gSWYgdGhlIHVzZXIgd2FudHMgZXhlY3V0aW9uIHdpdGhvdXQgcGxhbm5pbmcsIHRoZXkgc2hvdWxkIHVzZSB0aGUgaG9zdCBoYXJuZXNzIG91dHNpZGUgU0RTLg=="
+      "sha256": "adee00c37a0ccbecee9e8cf8221fb08d871b5f8e7287de03e58f2ec76c2a7461",
+      "bytes": 937,
+      "content": "LS0tCm5hbWU6IHNwZWMtZHJpdmVuCmRlc2NyaXB0aW9uOiAiSGFuZGxlIGEgcmVxdWVzdCB3aXRoIFNwZWMtRHJpdmVuIFN0ZXJvaWRzLCBpbmZlcnJpbmcgdGhlIG5leHQgc3RlcCBmcm9tIHRoZSByZXF1ZXN0IGFuZCB0aGUgY3VycmVudCBzdGF0ZSIKLS0tCgpIYW5kbGUgdGhpcyByZXF1ZXN0IHdpdGggU3BlYy1Ecml2ZW4gU3Rlcm9pZHM6Cgp7e2FyZ3N9fQoKTG9hZCBhbmQgZm9sbG93IHRoZSBgc3BlYy1kcml2ZW4tcGxhbm5lcmAgc2tpbGwuIEl0IG93bnMgbGFuZSBzZWxlY3Rpb24sIGdyb29taW5nLCB0aGUgbGlmZWN5Y2xlLCBwaGFzZSBnYXRlcywgYXJ0aWZhY3QgcmVxdWlyZW1lbnRzLCB0cmFjZWFiaWxpdHksIGFuZCByZXZpZXcuCgpEbyBub3QgYXNrIHRoZSB1c2VyIHRvIGNob29zZSBhIGNvbW1hbmQsIGEgbGFuZSwgb3IgYSBwaGFzZS4gSW5mZXIgdGhlIGludGVudCBmcm9tIHRoZSByZXF1ZXN0IGFuZCBgc2RzIHN0YXR1c2A6CgotIGEgbmV3IHJlcXVlc3Qgc3RhcnRzIGdyb29taW5nIGFuZCBwbGFubmluZzsKLSBubyByZXF1ZXN0IHJlcG9ydHMgdGhlIGN1cnJlbnQgc3RhdHVzIGFuZCB0aGUgbmV4dCBhY3Rpb247Ci0gImFwcHJvdmUiLCAiZ28gYWhlYWQiLCBvciAibG9va3MgZ29vZCIgcmVjb3JkcyB0aGUgcGVuZGluZyBhcHByb3ZhbDsKLSAiY2hhbmdlIFgiIHJldmlzZXMgdGhlIHBsYW4sIHJlLXZhbGlkYXRlcyBpdCwgYW5kIGFza3MgYWdhaW47Ci0gInN0b3AiIG9yICJhYmFuZG9uIiBhcmNoaXZlcyB0aGUgY2hhbmdlOwotICJyZXZpZXciIHJ1bnMgdGhlIHJlYWQtb25seSByZXZpZXcuCgpJZiB0aGUgaW50ZW50IGlzIGdlbnVpbmVseSBhbWJpZ3VvdXMsIGFzayBvbmUgc2hvcnQgcXVlc3Rpb24uIE90aGVyd2lzZSBwcm9jZWVkLiBUaGUgdXNlciBkb2VzIG5vdCBuZWVkIHRvIGtub3cgdGhlIFNEUyB2b2NhYnVsYXJ5Lg=="
     },
     {
       "root": "skills",
@@ -97,8 +97,8 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/extensions/spec-driven.md",
-      "sha256": "a122eb5f28f7e32ef32cb6ab39cecdddd13c7d8e983dfe8126abd23eb2f088c6",
-      "bytes": 3005
+      "sha256": "77ea310ed6d88e57a33ac4e6d75c85082cab654632e455b57579ca845d9ff100",
+      "bytes": 3110
     },
     {
       "root": "skills",
@@ -156,9 +156,21 @@
     },
     {
       "root": "skills",
+      "path": "agent-work-auditor/references/change-type-strategies.md",
+      "sha256": "a2b2c41c0aafdcf536128b7cc0aec8b9e237b9c875f1fe7c29cf4af45a26e235",
+      "bytes": 8009
+    },
+    {
+      "root": "skills",
+      "path": "agent-work-auditor/references/code-review.md",
+      "sha256": "e93a2736cfd4d9bba47479dbf37a482e5d2e65dd670b9b17d62bdcd47d1a4306",
+      "bytes": 10103
+    },
+    {
+      "root": "skills",
       "path": "agent-work-auditor/references/finding-severity.md",
-      "sha256": "137fab84ff1878bc71506eec974aeffd6c71e2ee92e9051c647a93b0e960df66",
-      "bytes": 2406
+      "sha256": "294f46e10438dcf1e12dc3ca8a108169d119184c08e97549dc8e062bf51c7e24",
+      "bytes": 1258
     },
     {
       "root": "skills",
@@ -229,44 +241,20 @@
     {
       "root": "skills",
       "path": "agent-work-auditor/references/output-format.md",
-      "sha256": "2a78edcbd5830bc9af59b7d7d9a7b707d8352f0a5568ddbf8694fd4ae9ef655c",
-      "bytes": 2458
+      "sha256": "f8f78187e3ad80f98e52f1ef501c93c3d1a69e5f0f7ee0b6e95fa2476a34f704",
+      "bytes": 1434
     },
     {
       "root": "skills",
       "path": "agent-work-auditor/SKILL.md",
-      "sha256": "4aed218fdddba790242424564a9753dae8f6106daf78345946244a39cab411f0",
-      "bytes": 7135
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/change-type-strategies.md",
-      "sha256": "a2b2c41c0aafdcf536128b7cc0aec8b9e237b9c875f1fe7c29cf4af45a26e235",
-      "bytes": 8009
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/escalation.md",
-      "sha256": "fb50ac4388f34d7598dd02e0c10980245db5367a25f788b358c16f2ee56f3784",
-      "bytes": 4326
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/finding-severity.md",
-      "sha256": "bac6592f6369e864b06314de03dc286b8570f1bd1135fe3db7d826b51268e4eb",
-      "bytes": 8513
-    },
-    {
-      "root": "skills",
-      "path": "code-review-hardening/references/review-checklist.md",
-      "sha256": "e93a2736cfd4d9bba47479dbf37a482e5d2e65dd670b9b17d62bdcd47d1a4306",
-      "bytes": 10103
+      "sha256": "5e30ffcd8c00d65e1d6ded5ced9c4a8dbcffe8bb0e2376b83f3b0e1cbc54e981",
+      "bytes": 6859
     },
     {
       "root": "skills",
       "path": "code-review-hardening/SKILL.md",
-      "sha256": "f5cde5f5196bc9ca7db5807bf1c31746bd415eb7622ead54bba6eeb74e123e31",
-      "bytes": 10488
+      "sha256": "90ae1d09b070572ec57097857aee3d2499efcfe2428e8d3ddcf74a1d2a03a04e",
+      "bytes": 642
     },
     {
       "root": "skills",
@@ -361,20 +349,20 @@
     {
       "root": "skills",
       "path": "quality-grading/SKILL.md",
-      "sha256": "5e2683c1ba767b96e6f41250fae4d4b16ddbed5d3101af9f8d900adc8153dcef",
-      "bytes": 10459
+      "sha256": "7cabdde0c226d3f1f20de0cb3c135f0e9205f348854e978e27e92a152b70f0e3",
+      "bytes": 1213
     },
     {
       "root": "skills",
       "path": "spec-driven-brief-planner/SKILL.md",
-      "sha256": "da4a971067482aa67f747d07fbe9d8e99edbdc21c3d8460786fec0638d3f1de1",
-      "bytes": 7829
+      "sha256": "acf314fde2f9b77b5a5a6753f671d5681bd3f6f2e3e8273b5679a13cc203c78b",
+      "bytes": 8751
     },
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "19cc32672574176a32dfbd0f060b8e3e00a3200c3724cc416973818e3a68ed74",
-      "bytes": 13709
+      "sha256": "d90540e38809378a935a5d02e8b3c90f9248f8dbe569f0af471884ba0f80300b",
+      "bytes": 13765
     },
     {
       "root": "skills",
@@ -385,8 +373,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "8a373c9b9b46b26f743f9293306dde8977e4219fc9b0d341be0d8a173b75feed",
-      "bytes": 3849
+      "sha256": "f7c6c47f716cedf5258f3f6ddeba1f560a9222ba85290ce1125763e26330426d",
+      "bytes": 7195
     },
     {
       "root": "skills",
@@ -397,20 +385,26 @@
     {
       "root": "skills",
       "path": "spec-driven-requirements-writer/SKILL.md",
-      "sha256": "7e8570df6a800524d91c080de114686e2f2a72b5083e4948c3dd85797395b64e",
-      "bytes": 7640
+      "sha256": "876abd8942f5307e2a578edead4a220c83ab463083cbc1b19af056443442f76d",
+      "bytes": 7219
     },
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/document-templates.md",
-      "sha256": "d750d58375e5c6dba76aa31c774a2889d7e84a248d9865088fd6afacf832dee9",
-      "bytes": 9084
+      "sha256": "4de4d18945586fe2f931f251bde8ea65859a6579213b8f3de2c0d0cd4ca4c053",
+      "bytes": 8304
     },
     {
       "root": "skills",
       "path": "spec-driven-shared-protocol/references/shared-protocol.md",
-      "sha256": "5c91ca1f7e8853ba73623176626eb48503f49fdcdd4177e7129e6f81d090988e",
-      "bytes": 8656
+      "sha256": "16c17feae54525d0ddf50ba7e5af629591fb77db7f3878655b12896d21ed7652",
+      "bytes": 5502
+    },
+    {
+      "root": "skills",
+      "path": "spec-driven-shared-protocol/references/subagent-contracts.md",
+      "sha256": "87458e57e05b89f2617934971d2e8480bda1969a0e8c660b35b839017dc37989",
+      "bytes": 1197
     },
     {
       "root": "skills",
@@ -421,20 +415,20 @@
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/references/task-patterns.md",
-      "sha256": "1a51e47397aee2eaafcd3c1dc4684252a6af0e5eb900d1c0ee1853ac1548193a",
-      "bytes": 3943
+      "sha256": "633c149e53e1e196fece9353c2313e86e97d2da52ac927c3b07e616de57e1f6e",
+      "bytes": 3968
     },
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/SKILL.md",
-      "sha256": "73e539f6bd62bd89b2b34ddbeeda418abebfeb62690ef1cb840efb9bd7329d1b",
-      "bytes": 10810
+      "sha256": "ed0d9197ae21dad4a47e2b4569d62d0c17de6c430546d2a778188ba4223788b6",
+      "bytes": 11144
     },
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/references/parallel-execution-patterns.md",
-      "sha256": "d693eead510e36302a89bb08b2b0ce88d3f5c342bc5f4a9cdf4846b7e625cce6",
-      "bytes": 4034
+      "sha256": "e66852c88332b0ad49c6d2677c0279c8443aefc77adfc01f818027656c0681e2",
+      "bytes": 4160
     },
     {
       "root": "skills",
@@ -445,8 +439,8 @@
     {
       "root": "skills",
       "path": "spec-driven-task-implementer/SKILL.md",
-      "sha256": "83585483e1b6126e445841d9a450269635ee15b7eeb9a42662942428e071ab0d",
-      "bytes": 13080
+      "sha256": "ac9efbc30cc246da7b5135513e4631f520ee666c472f242ce27cd6d07fd2cdb7",
+      "bytes": 12797
     },
     {
       "root": "skills",
@@ -457,8 +451,8 @@
     {
       "root": "skills",
       "path": "spec-driven-technical-designer/SKILL.md",
-      "sha256": "a6348a071d2a39f87d908113bfe5350559d147c3b7e6c9ca19f090f0570682f4",
-      "bytes": 9985
+      "sha256": "9f691eb92d49a6fffbbc64b5a1d1ac57961de971dc515b22b1b9f2476148c400",
+      "bytes": 9793
     },
     {
       "root": "skills",
@@ -499,8 +493,8 @@
     {
       "root": "skills",
       "path": "universal-live-check/SKILL.md",
-      "sha256": "4927bfdc63adf3e4c1a7f69dc4f734c0aa41acbbc58ae890420f2bc5811d3660",
-      "bytes": 13103
+      "sha256": "1df5bd30754b1cda45b98ecda27ad85e8ca1b92eda78898f29c0984fde4972f0",
+      "bytes": 13199
     }
   ]
 }

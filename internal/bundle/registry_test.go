@@ -59,3 +59,20 @@ func TestRequiredSkillFilesWithoutSkills(t *testing.T) {
 		t.Fatalf("files = %v, want none", files)
 	}
 }
+
+func TestCoreAndOptionalSkills(t *testing.T) {
+	if got := len(CoreSkills()); got != 8 {
+		t.Fatalf("core skills = %d, want 8", got)
+	}
+	if got := len(OptionalSkills()); got != 5 {
+		t.Fatalf("optional skills = %d, want 5", got)
+	}
+	if got := len(AllSkills()); got != 13 {
+		t.Fatalf("all skills = %d, want 13", got)
+	}
+	for _, skill := range CoreSkills() {
+		if !contains(RequiredSkills(), skill) {
+			t.Errorf("core skill %s is not in the required set", skill)
+		}
+	}
+}

@@ -24,12 +24,12 @@ Follow the authoritative full-lane stop rule in `spec-driven-planner/references/
 After completing the Unified Quality Gate for a planning phase, declare the verdict explicitly:
 
 - `PASS` — All validations passed, quality bar met, no blocking findings.
-- `PASS WITH NOTES` — All validations passed, non-blocking concerns documented.
+- `PASS_WITH_NOTES` — All validations passed, non-blocking concerns documented; no action is required for approval.
 - `FAIL` — Blocking issues remain. Cannot ask for approval.
 
 ### Approval Questions
 
-After completing a planning phase with a PASS or PASS WITH NOTES verdict, end with a direct approval question:
+After completing a planning phase with a PASS or PASS_WITH_NOTES verdict, end with a direct approval question:
 
 - `Verdict: PASS. Approve Phase 1, and I'll move to Phase 2 (design).`
 - `Verdict: PASS. Approve Phase 2, and I'll move to Phase 3 (tasks).`
@@ -46,14 +46,14 @@ Each spec phase (Requirements, Design, Tasks) uses a single unified quality gate
 3. **Fix Failures** — If validation fails or self-check items are not met, fix the artifact and re-run validation.
 4. **Declare Verdict** — Based on evidence:
    - `PASS` if all validations pass and all quality bar items are checked.
-   - `PASS WITH NOTES` if all validations pass but non-blocking concerns exist (document them).
+   - `PASS_WITH_NOTES` if all validations pass but non-blocking concerns exist (document them).
    - `FAIL` if any validation fails or blocking issues remain after fix attempts.
 
 ### Fix Loop Rules
 
 - After each fix attempt, re-run the validation command.
-- After 3 failed validation attempts, declare `FAIL`, summarize remaining errors, and ask for guidance. Best-effort corrections may continue, but cannot substitute for passing validation or justify implementation approval.
-- Never declare `PASS` or `PASS WITH NOTES` unless the validation command was actually run and its output observed.
+- After 3 failed validation attempts, declare `FAIL`, summarize remaining errors, and ask for guidance. Do not present the artifact as passing and do not proceed to approval.
+- Never declare `PASS` or `PASS_WITH_NOTES` unless the validation command was actually run and its output observed.
 
 ### Evidence Required for PASS
 
@@ -68,7 +68,7 @@ After writing a spec artifact, validate it using the CLI. Do not claim validatio
 ### Brief Validation
 
 ```bash
-sds validate brief .specs/changes/<slug>/brief.md
+sds validate brief .specs/changes/<slug>/brief.md --strict
 ```
 
 ### Requirements Validation
@@ -92,8 +92,10 @@ sds validate tasks .specs/changes/<slug>/tasks.md --design .specs/changes/<slug>
 ### Full Spec Validation
 
 ```bash
-sds validate spec <slug>
+sds validate spec <slug> --strict
 ```
+
+**New work uses `--strict`:** structural checks plus semantic coverage, placeholders, task fields, evidence, and approval freshness. Existing artifacts may use `--legacy` until they are migrated. `--strict` never replaces the structural checks.
 
 **Note:** Both `sds` and `spec-driven-steroids` work interchangeably as the CLI command name.
 
@@ -122,100 +124,4 @@ Create a todo list containing the following items in `pending` state:
 
 ## Sub-Agent Delegation Protocol
 
-This protocol governs delegation when the host exposes a sub-agent spawning capability. Tool names and roles are host-specific; missing spawning support means inline review or sequential implementation, not reduced verification.
-
-### When To Delegate
-
-The orchestrator delegates to sub-agents for:
-
-1. **Red Team Review** — After Phase 3 approval, before Phase 4 starts
-2. **Code Review** — After all implementation tasks are complete
-3. **Parallel Implementation** — When executing a phase or full feature with independent task batches
-
-### Sub-Agent Context Bundle
-
-Every delegated sub-agent receives a self-contained context bundle. The orchestrator constructs this bundle before spawning the sub-agent:
-
-#### Red Team Review Sub-Agent Bundle
-```
-Task: Red Team Review for <slug>
-
-Artifacts to review:
-- .specs/changes/<slug>/requirements.md
-- .specs/changes/<slug>/design.md
-- .specs/changes/<slug>/tasks.md
-
-Instructions:
-1. Read all three artifacts.
-2. Use agent-work-auditor/artifacts/{requirements,design,tasks}.md for review questions.
-3. Focus on cross-artifact issues: traceability gaps, requirement-to-design mismatches, task coverage holes, scope creep, ambiguous acceptance criteria.
-4. Produce a structured verdict with classified findings.
-
-Return:
-- Verdict: PASS | PASS WITH NOTES | FAIL
-- Blocking findings: [list]
-- Non-blocking findings: [list]
-```
-
-#### Code Review Sub-Agent Bundle
-```
-Task: Code Review for <slug>
-
-Artifacts to review:
-- .specs/changes/<slug>/requirements.md
-- .specs/changes/<slug>/design.md
-- .specs/changes/<slug>/tasks.md
-- Changed files: <list from git diff --name-only against base branch>
-
-Instructions:
-1. Read all spec artifacts and changed files.
-2. Invoke agent-work-auditor with spec-driven extension.
-3. Invoke universal-live-check for final validation.
-4. Verify implementation traces to DES-* and REQ-*.
-5. Produce a structured verdict.
-
-Return:
-- Verdict: APPROVE | APPROVE WITH NOTES | REQUEST CHANGES
-- Findings: [list]
-- Validation output: [summary]
-```
-
-#### Implementation Task Sub-Agent Bundle
-```
-Task: Implement task <task-id>: <task title>
-
-Context files:
-- .specs/changes/<slug>/requirements.md
-- .specs/changes/<slug>/design.md
-- .specs/changes/<slug>/tasks.md
-
-Task to implement:
-<copy the full task line from tasks.md including all metadata>
-
-Rules (from spec-driven-task-implementer):
-1. Read the assigned task; the orchestrator has already saved its [~] status and owns serialized ledger writes.
-2. Implement only the scoped behavior required by this task.
-3. Follow design.md for architecture and file placement.
-4. Follow project guidelines for naming, patterns, and structure.
-5. Run the smallest meaningful verification.
-6. Return verification evidence and the proposed [x] status; do not rewrite shared tasks.md concurrently.
-7. If verification fails, report the failure and fix it; the orchestrator keeps the task at [~].
-8. If the task discovers additional in-scope work, apply the Task Amendment Protocol.
-
-Return:
-- Changed files: [list of files modified or created]
-- Verification outcome: passed | failed
-- Task status: [x] | [~]
-- Discovery notes: [any amendments or observations]
-```
-
-### Orchestrator Responsibilities
-
-When using sub-agents, the orchestrator:
-
-1. Builds and sends the appropriate context bundle
-2. Launches sub-agents simultaneously for parallel batches
-3. Collects results from all sub-agents
-4. Reconciles results against `tasks.md` and spec artifacts
-5. Re-spawns or handles failed tasks before proceeding
-6. Owns serialized status updates and falls back to sequential execution if spawning or safe file ownership is unavailable
+Use the single contract in `subagent-contracts.md`. It covers Red Team Review, Code Review, and parallel implementation. The orchestrator owns task-ledger writes; the reviewer is read-only. Do not maintain a separate bundle per phase.

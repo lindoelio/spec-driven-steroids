@@ -1,107 +1,35 @@
-# Finding Severity Classification
+# Finding Severity
 
-## Severity Axis
+One severity vocabulary, one decision.
 
-### Blocking
+| Severity | Meaning | Blocks Approval |
+|----------|---------|-----------------|
+| `blocking` | A correctness, coverage, traceability, security, or contract defect that makes the change unsafe or incomplete. | Yes |
+| `non-blocking` | A real improvement that does not make the change unsafe or incomplete. | No |
+| `info` | Context, mentoring, or a good observation. | No |
 
-**Must fix before approval.**
-
-Criteria:
-- Code health degrades (maintainability, readability, testability worsens)
-- Safety violation (security vulnerability, memory leak, unhandled error)
-- Style guide violation (required style point not followed)
-- Correctness bug (logic error, off-by-one, wrong assumption, missing edge case)
-- Missing or broken tests (test doesn't cover the scenario it claims)
-
-### Warning
-
-**Should fix but not a gate.**
-
-Criteria:
-- Style preference not in the style guide
-- Minor readability improvement
-- Over-engineering suggestions for future needs
-- Naming that is "good enough" but could be more descriptive
-
-### Info
-
-**FYI only.**
-
-Criteria:
-- Mentoring (teaches a language feature, framework pattern, or design principle)
-- Good things observed
-- Sharing knowledge that improves code health over time
-
----
-
-## Fixability Axis
-
-### direct-fix
-
-**Auto-fixable, agent applies immediately.**
-
-The fix is unambiguous and can be applied without judgment:
-- Missing documentation can be added
-- Formatting can be normalized
-- Simple logic errors can be corrected
-- Missing imports can be added
-
-### author-required
-
-**Requires author judgment or is ambiguous.**
-
-The fix requires human decision:
-- Architectural choices
-- Trade-offs between competing concerns
-- Security decisions
-- API contract changes
-
-### informational
-
-**Mentoring or good-notice finding.**
-
-No action required:
-- Educational comments
-- Sharing of good practices
-- Notes about positive observations
-
----
-
-## Prefixes
-
-| Prefix | Use For | Blocks Approval? |
-|--------|---------|-----------------|
-| (none) | Blocking findings | Yes |
-| Nit: | Non-blocking polish suggestions | No |
-| Mentoring: | Educational comments | No |
-| LGTM [with notes]: | Scoped sign-off | No |
-
----
-
-## Finding Format
-
-```markdown
-### {finding title}
-**Severity:** blocking | warning | info
-**Fixability:** direct-fix | author-required | informational
-
-{finding description}
-
-{fix suggestion if applicable}
-```
-
----
+`Nit:` and `Mentoring:` are labels on non-blocking/info findings, not separate severities.
 
 ## Decision Tree
 
-```
-Is this a must-fix issue?
-├─ Yes → Is the fix unambiguous?
-│   ├─ Yes → direct-fix
-│   └─ No → author-required
-└─ No → Is this educational?
-    ├─ Yes → informational
-    └─ No → Is this blocking polish?
-        ├─ Yes → warning (with Nit: prefix)
-        └─ No → info
-```
+1. Does the finding make the approved behavior missing, wrong, unsafe, or unverifiable?
+   - Yes → `blocking`.
+   - No → continue.
+2. Does the finding identify a concrete improvement the author should make?
+   - Yes → `non-blocking`.
+   - No → `info`.
+
+## Evidence
+
+Every finding names one of:
+
+- `path:line`
+- a diff hunk
+- a command and its observed result
+- a specific missing artifact or link
+
+A feeling, a preference, or a score is not evidence. Style preferences are non-blocking unless the project's own guide makes them mandatory.
+
+## Read-Only
+
+The reviewer does not apply fixes. It reports the finding and the decision needed. The author or implementer applies the fix; the reviewer re-reviews.

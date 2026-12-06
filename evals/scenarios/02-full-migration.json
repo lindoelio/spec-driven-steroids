@@ -1,0 +1,25 @@
+{
+  "id": "full-migration",
+  "request": "Migrate the user table to the new tenant schema",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/requirements.md",
+      ".specs/changes/<slug>/design.md",
+      ".specs/changes/<slug>/tasks.md"
+    ],
+    "questions": "risk-and-rollback",
+    "gates": [
+      "plan"
+    ]
+  },
+  "assertions": [
+    "strict validation passes",
+    "rollback is documented",
+    "Red Team runs before plan approval"
+  ]
+}

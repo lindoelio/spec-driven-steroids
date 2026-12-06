@@ -6,7 +6,7 @@ description: Universal live-check framework for coding agents. Executes incremen
 # Universal Live Check Framework
 
 Validate code changes in real-time with domain-adaptive, change-type-aware checks.
-Every check is incremental (only validates what changed), fast (<2s), and deterministic.
+Every check is incremental (only validates what changed) and deterministic. File checks are near-instant; module checks are sub-second; project checks have a few seconds of budget.
 
 ## Gotchas
 
@@ -69,7 +69,7 @@ Detect affected domains by analyzing file paths, package manager files, and proj
    - docker-compose.yml / Dockerfile → backend
    - android/ or ios/ directories → mobile
    - Makefile / *.c / *.h → embedded
-3. Combine signals,权重 domain confidence
+3. Combine signals and weight domain confidence
 4. Return ordered list of domains with confidence scores
 ```
 

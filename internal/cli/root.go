@@ -25,6 +25,16 @@ func NewProgram() *cmdr.Command {
 	program.AddCommand(NewUninstallCommand())
 	program.AddCommand(NewTemplatesCommand())
 
+	// Workflow state commands. They are internal to the agent and available
+	// to power users; the user-facing entry point stays a single request.
+	program.AddCommand(NewStatusCommand())
+	program.AddCommand(NewNextCommand())
+	program.AddCommand(NewApproveCommand())
+	program.AddCommand(NewGuardCommand())
+	program.AddCommand(NewAbandonCommand())
+	program.AddCommand(NewVerifyCommand())
+	program.AddCommand(NewContextCommand())
+
 	program.AddCommand(NewInjectCommand())
 	program.AddCommand(NewCleanCommand())
 	program.AddCommand(NewPackageCommand())

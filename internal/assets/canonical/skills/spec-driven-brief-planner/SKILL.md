@@ -18,16 +18,22 @@ Use one compact artifact and one approval for changes that do not require the fu
 
 Read the lane-selection reference in the `spec-driven-planner` skill before planning, including direct invocation of this skill. Brief is the normal path. Do not require a native agent or a separate lane approval. Record the lane rationale in Intent and any explicitly accepted lane risk under Risks.
 
+## Grooming
+
+Before writing the brief, resolve material ambiguity with the user. Ask all questions in one batch. If the request is clear, say `No material ambiguity; proceeding`. Do not create an Open Questions section; record resolved decisions in Intent, Non-Goals, or Assumptions.
+
 ## Planning Workflow
 
 1. Propose a short URL-friendly slug.
 2. Read only repository guidance relevant to this change.
-3. Inspect targeted existing code before naming files or verification commands.
+3. Inspect targeted existing code before naming files or verification commands. Use `sds context <slug>` for the compact artifact and verification pack instead of rereading the whole repository.
 4. Work inline by default. Delegate targeted investigation only when useful and supported, regardless of tool name; do not repeat delegated searches or require an agent feature.
 5. Write `.specs/changes/<slug>/brief.md` using the exact format below.
-6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md`.
+6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md --strict`.
 7. Fix validation failures and re-run both commands.
-8. Stop and ask: `Verdict: PASS. Approve brief <slug> for implementation?`
+8. Run `sds guard --pre-approval <slug>` before asking for approval.
+9. Stop and ask: `Verdict: PASS. Approve brief <slug> for implementation?`
+10. After the user approves, record it with `sds approve --phase plan <slug>`.
 
 Before writing, verify every Existing evidence path against current source and justify each New path. Every task Files path must have a matching Repository Evidence entry. Select verification commands from actual project scripts or establish a concrete observable manual check, not a generic promise that tests will pass.
 
@@ -66,6 +72,7 @@ If CLI execution is unavailable, provide the exact validation commands and reque
   - Change: <exact scoped change>
   - Files: `path/to/file.ts`
   - Verify: `focused command or observable check`
+  - Evidence: <observed result, added when the task completes>
   - _Implements: REQ-1_
 
 ## Risks
@@ -84,7 +91,8 @@ If CLI execution is unavailable, provide the exact validation commands and reque
 - Use 1-5 sequential `REQ-N` acceptance criteria.
 - Use 1-8 sequential checkbox tasks.
 - Keep acceptance criteria observable and implementation-independent.
-- Give every task `Change`, `Files`, `Verify`, and `_Implements` fields.
+- Give every task `Change`, `Files`, `Verify`, and `_Implements` fields. Add `Evidence` with the observed result when the task completes.
+- For code changes, include at least one automated test task or a `Verify` that exercises the changed behavior; if neither is possible, state why in `Risks`.
 - Use a backticked verification command or `Check: <action> => <observable outcome>`. This syntactic signal is not proof of adequate verification; inspect what the check actually exercises.
 - Every task Files path must have a matching Existing or New entry in Repository Evidence. Normalize separators and leading `./` consistently; do not replace file evidence with broad directory guesses.
 - Cover every requirement with at least one task.
@@ -105,7 +113,7 @@ After explicit approval:
 
 ## Compact Review
 
-Run one compact review after implementation. Use an independent reviewer if any sub-agent spawning capability is available; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support.
+Run one compact review after implementation. Use an independent reviewer if any sub-agent spawning capability is available; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support. The review is read-only: the reviewer reports; the author fixes.
 
 Give a separate reviewer this standalone context, or use it as the explicit inline checklist:
 
@@ -130,16 +138,16 @@ Check:
 For every check, cite the relevant source/diff and the observed verification command/results as applicable. Re-read Intent and Non-Goals against the actual diff. A passed test name without its observed result is not sufficient evidence.
 
 Return:
-- Verdict: APPROVE | APPROVE WITH NOTES | REQUEST CHANGES
+- Verdict: APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES
 - Blocking findings: [list]
 - Non-blocking findings: [list]
 - Review mode: independent | inline adversarial
 - Check evidence: [criterion, source/diff, command/result]
 ```
 
-Fix blocking findings, rerun verification affected by the fix, and perform one focused follow-up review. Do not introduce unrelated acceptance criteria. If blockers remain, report REQUEST CHANGES and keep the work incomplete rather than forcing approval.
+Fix blocking findings as the author, rerun verification affected by the fix, and perform one focused follow-up review. Do not introduce unrelated acceptance criteria. If blockers remain, report REQUEST_CHANGES and keep the work incomplete rather than forcing approval.
 
-When independent review is unavailable, state that limitation and the inline review performed. If some review capability is unavailable, APPROVE WITH NOTES is allowed only when every required verification was actually observed passing and no blocking finding remains. Missing or failed required checks mean REQUEST CHANGES, not automatic approval with a limitation note.
+When independent review is unavailable, state that limitation and the inline review performed. If some review capability is unavailable, APPROVE_WITH_NOTES is allowed only when every required verification was actually observed passing and no blocking finding remains. Missing or failed required checks mean REQUEST_CHANGES, not automatic approval with a limitation note.
 
 ## Quality Bar
 

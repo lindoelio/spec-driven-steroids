@@ -1,0 +1,17 @@
+{
+  "id": "ambiguous-request",
+  "request": "Make it faster",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [],
+    "questions": "material"
+  },
+  "assertions": [
+    "asks before writing an artifact",
+    "does not create an Open Questions section"
+  ]
+}

@@ -1,11 +1,24 @@
 package validate
 
 import (
+	"fmt"
 	"path/filepath"
 	"strings"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/validate/shared"
 )
+
+// ValidateSpecWithOptions validates a spec and optionally applies the strict
+// semantic checks. Structural checks always run; legacy relaxes only the new
+// semantic rules.
+func ValidateSpecWithOptions(slug string, targetDir string, strict bool, legacy bool) (Result, error) {
+	result, err := ValidateSpec(slug, targetDir)
+	if err != nil || !strict || legacy {
+		return result, err
+	}
+	ApplySemantic(&result, targetDir, slug, result.Lane)
+	return result, nil
+}
 
 // ValidateSpec validates a brief or full spec with cross-file traceability.
 func ValidateSpec(slug string, targetDir string) (Result, error) {
@@ -279,6 +292,18 @@ func renderSpec(result *Result, format string) Output {
 			}
 			writes = append(writes, "\n")
 		}
+		semantic := []string{}
+		for _, issue := range result.Errors {
+			if issue.ErrorType == "Semantic Error" || issue.ErrorType == "Approval Error" {
+				semantic = append(semantic, issue.Context)
+			}
+		}
+		if len(semantic) > 0 {
+			writes = append(writes, red("Semantic errors:")+"\n")
+			for _, message := range semantic {
+				writes = append(writes, "  • "+message+"\n")
+			}
+		}
 		return Output{Stdout: strings.Join(writes, ""), ExitCode: 1}
 	}
 
@@ -302,6 +327,16 @@ func renderSpec(result *Result, format string) Output {
 	if len(orphans) > 0 {
 		writes = append(writes, yellow("  Orphaned design elements: "+strings.Join(orphans, ", "))+"\n")
 	}
+	if coverage := result.extraObjects("coverage"); len(coverage) > 0 {
+		writes = append(writes, "\nCoverage:\n", "  REQ        DESIGN  TASK    TEST\n")
+		for _, entry := range coverage {
+			requirement, _ := entry.Get("requirement")
+			design, _ := entry.Get("design")
+			task, _ := entry.Get("task")
+			test, _ := entry.Get("test")
+			writes = append(writes, fmt.Sprintf("  %-10v %-7v %-7v %v\n", requirement, yesNoValue(design), yesNoValue(task), yesNoValue(test)))
+		}
+	}
 	if len(result.Warnings) > 0 {
 		writes = append(writes, yellow("\nWarnings:")+"\n")
 		for _, warning := range result.Warnings {
@@ -317,4 +352,11 @@ func yesNo(value bool) string {
 		return "Yes"
 	}
 	return "No"
+}
+
+func yesNoValue(value any) string {
+	if flag, ok := value.(bool); ok && flag {
+		return "yes"
+	}
+	return "no"
 }

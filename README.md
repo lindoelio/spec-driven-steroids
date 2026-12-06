@@ -124,8 +124,8 @@ or install manifests. Exit codes: `0` success, `1` validation/partial failure, `
 # Validate spec folder structure
 sds validate structure <slug>
 
-# Validate a lightweight brief
-sds validate brief <path>
+# Validate a lightweight brief (structural + semantic)
+sds validate brief <path> --strict
 
 # Validate EARS requirements
 sds validate requirements <path>
@@ -136,8 +136,8 @@ sds validate design <path>
 # Validate task structure and traceability
 sds validate tasks <path>
 
-# Auto-detect and validate a brief or full spec
-sds validate spec <slug>
+# Auto-detect and validate a brief or full spec (structural + semantic)
+sds validate spec <slug> --strict
 
 # Aggregate every spec in one result
 sds validate all --format json
@@ -145,11 +145,38 @@ sds validate all --format json
 
 Mermaid validation is structural and best-effort; it checks diagram type and sequence participant references but is not a full Mermaid parser.
 
+`--strict` keeps every structural check and adds semantic checks: unresolved placeholders, REQ-to-design and REQ-to-test coverage, `Files` and `Verify` on tasks, `Evidence` on completed tasks, known verification commands, and fresh plan approvals. Existing artifacts can use `--legacy` until they are migrated.
+
 Brief validation warns when task file paths lack matching Repository Evidence entries or a Verify field lacks a backticked command or `Check: <action> => <observable outcome>`. These warnings do not invalidate existing briefs or change successful aggregate exit codes. New plans must resolve them before approval; syntactic checks alone do not prove correctness.
+
+### Repository Configuration
+
+A repository can declare its verification commands and protected paths in `.sds/config.json`. The file is optional; the validator and `sds verify` infer common cases when it is absent.
+
+```json
+{
+  "verify": { "fast": "go test ./...", "full": "go test ./..." },
+  "protectedPaths": ["internal/auth/", "migrations/"]
+}
+```
 
 ### Other Commands
 
 ```bash
+# Show the lane, phase, approval and next action
+sds status <slug>
+
+# Record explicit human approval
+sds approve --phase plan <slug>
+sds approve --phase implementation <slug>
+
+# Check that planning did not modify implementation files
+sds guard --pre-approval <slug>
+
+# Run the fast, full or task-level verification
+sds verify <slug> --fast
+sds verify <slug> --task 2.1
+
 # Clean globally injected steroids
 sds clean --global
 
@@ -213,17 +240,19 @@ The CLI injects these universal skills that work across all platforms:
 | `spec-driven-task-decomposer` | Decompose into atomic tasks | 3 |
 | `spec-driven-task-implementer` | Execute tasks from tasks.md | 4 |
 | `spec-driven-shared-protocol` | Supply context, validation, and quality-gate protocols | Both lanes |
+| `agent-work-auditor` | Read-only spec, code, quality, and migration review | Planning and Code Review |
 
-### Universal Skills
+### Optional Skills
+
+These are demoted: the core workflow does not depend on them. `code-review-hardening` is a compatibility shim for `agent-work-auditor`; `quality-grading` is an optional rubric; `universal-live-check` is superseded by `sds verify`; `long-running-work-planning` is optional; `project-guidelines-writer` is the separate `/inject-guidelines` command.
 
 | Skill | Purpose |
 |-------|---------|
-| `quality-grading` | Grade code/specs across 4 dimensions |
-| `code-review-hardening` | Structured code review with self-repair |
-| `universal-live-check` | Real-time validation framework |
-| `long-running-work-planning` | Durable checkpointed execution for long tasks |
+| `quality-grading` | Optional craft rubric; never a gate |
+| `code-review-hardening` | Compatibility shim for `agent-work-auditor` |
+| `universal-live-check` | Optional verification discovery |
+| `long-running-work-planning` | Optional durable checkpointing |
 | `project-guidelines-writer` | Generate repository guidelines |
-| `agent-work-auditor` | Audit agent-generated artifacts |
 
 ### Agents Injected
 
@@ -298,21 +327,21 @@ sds inject
 
 This reviews `AGENTS.md`, `CONVENTIONS.md`, `TESTING.md`, `ARCHITECTURE.md`, and `SECURITY.md`, creating missing files unless explicitly skipped. Existing `CONTRIBUTING.md` and `STYLEGUIDE.md` content is merged into `CONVENTIONS.md` at the section level, preserving the original wording of user-authored rules. Existing documents receive only justified, targeted updates; files that need no changes are not rewritten. Guidelines are ordinary Markdown without generator branding or ownership markers. Legacy managed-section delimiters are removed without regenerating their content.
 
-3. Start the spec flow:
+3. Start the flow with one command or one agent, then speak in ordinary language:
 
 - GitHub Copilot: `@spec-driven Add a rate limiter`
 - OpenCode: use the `Spec-Driven` agent
-- Cline: `/spec-driven`
-- Antigravity IDE: `/spec-driven`
-- Antigravity CLI (AGY): `/spec-driven`
-- MiniMax Code: `/skill:spec-driven`
+- Cline, Antigravity IDE, Antigravity CLI: `/spec-driven Add a rate limiter`
+- MiniMax Code: `/skill:spec-driven Add a rate limiter`
 - Codex: select the `spec-driven` skill with `/skills` or mention `$spec-driven`
 
-4. Approve the single brief or each full-lane planning phase, then move to implementation.
+You do not choose a lane or a phase. The model infers the next step from the request and `sds status`; `/spec-driven` with no request reports status and the next action.
+
+4. Approve the plan when asked, then let the implementation run. Destructive scope is approved with the plan; the agent does not ask again for every destructive command.
 
 ## Long-Running Work
 
-For complex long-running tasks, SDS injects `long-running-work-planning`. It keeps agents working through durable artifacts, task status updates, checkpoints, and verification.
+For complex long-running tasks, the optional `long-running-work-planning` skill adds durable checkpoints. The default workflow already keeps progress in `.state.json` and `tasks.md`.
 
 ## Package Layout
 
