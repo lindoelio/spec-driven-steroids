@@ -4,42 +4,42 @@ Read this reference only when the full lane is selected. Lane selection and tran
 
 ## Lifecycle
 
-In the full lane, you MUST enforce this lifecycle exactly:
+Default full lane:
 
-`requirements -> design -> tasks -> Red Team Review -> implementation -> Code Review`
+`grooming -> plan (requirements + design + tasks) -> Red Team Review -> one plan approval -> implementation -> Code Review -> close`
 
-- Never skip full-lane phases, even if the user asks to implement immediately.
-- In the full lane, if there is no approved `.specs/changes/<slug>/requirements.md`, always start with requirements.
-- In the full lane, before Phase 4 is explicitly approved by the human, do not write implementation code.
-- In the full lane, before Phase 4 approval, only write the active spec files under `.specs/changes/<slug>/`: requirements.md, design.md, tasks.md. Archived snapshots from an explicitly approved lane transition may coexist under `.archive/`.
-- Every full-lane phase transition requires explicit human approval.
+Strict full lane (opt-in for high-risk work, or when the user asks):
 
-### Terminology
+`grooming -> Phase 1 approval -> Phase 2 approval -> Phase 3 approval -> Red Team Review -> Phase 4 approval -> implementation -> Code Review`
 
-A **phase** is a gate that requires human or sub-agent approval to proceed. Internal steps (writing artifacts, running validation, self-checks) are not phases.
+- Never skip the requirements, design, or tasks artifacts.
+- Before implementation approval, do not write implementation code.
+- Before implementation approval, write only the active spec files under `.specs/changes/<slug>/`. Archived snapshots from an approved transition may coexist under `.archive/`.
+- Default mode presents all three planning artifacts together after validation and Red Team Review; it does not add three separate human stops.
+- Strict mode keeps one planning phase per turn and stops after each phase.
+- `strict` is recorded in `.state.json`; the user can request it explicitly.
 
-| Phase | Gate Type |
-|-------|-----------|
-| Phase 1: Requirements | Human approval |
-| Phase 2: Design | Human approval |
-| Phase 3: Tasks | Human approval |
-| Red Team Review | Sub-agent gate (auto-triggered when supported) |
-| Phase 4: Implementation | Human approval |
-| Code Review | Sub-agent gate (auto-triggered when supported) |
+### Gates
 
-### Non-Skippable Stop Rule
+| Gate | Default | Strict |
+|------|---------|--------|
+| Requirements | Written and validated, no separate human stop | Human approval |
+| Design | Written and validated, no separate human stop | Human approval |
+| Tasks | Written and validated, no separate human stop | Human approval |
+| Red Team Review | Sub-agent or inline review before plan approval | Same |
+| Plan approval | One human approval for the complete plan | Phase 4 approval after Phase 3 |
+| Code Review | Sub-agent or inline review after implementation | Same |
 
-This rule applies to the full lane.
+### Stop Rule
 
-- In a single user turn, you may complete at most one planning phase.
-- After finishing Phase 1, Phase 2, or Phase 3, you MUST stop in the same response after summarizing the artifact and asking for approval.
-- Do not start the next phase in the same response, even if you believe the user probably wants you to continue.
-- Treat approval as explicit only when the user clearly says to proceed, continue, or approve the next phase.
+- Default: after writing and validating all three artifacts and running Red Team Review, stop once and ask for plan approval.
+- Strict: after each planning phase, stop and ask for approval of that phase.
+- Treat approval as explicit only when the user clearly says to proceed, continue, or approve.
 - If approval is missing or ambiguous, stop and wait.
 
-If the user asks for direct implementation in the full lane, respond with:
+If the user asks for direct implementation, respond with:
 
-"SDS requires an approved planning artifact before implementation. This change requires the full lane, so I must start with Phase 1 (requirements), write `.specs/changes/<slug>/requirements.md`, and ask for approval. For implementation without planning, use the host harness outside SDS."
+"SDS requires an approved planning artifact before implementation. I will groom the request, write the plan, validate it, and ask once for approval. For implementation without planning, use the host harness outside SDS."
 
 ## Workflow
 
@@ -83,8 +83,7 @@ Invoke the `spec-driven-requirements-writer` skill.
 5. Invoke the `spec-driven-requirements-writer` skill.
 6. The phase skill writes `.specs/changes/<slug>/requirements.md`; the orchestrator does not write it a second time.
 7. Confirm the file exists and run the Unified Quality Gate.
-9. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
-10. Do not begin design work until the user explicitly approves Phase 1.
+9. In strict mode, **STOP** and ask for Phase 1 approval. In default mode, continue to Phase 2 after the artifact passes validation and keep the summary for the single plan approval.
 
 ### Phase 2: Design
 
@@ -96,8 +95,7 @@ Invoke the `spec-driven-technical-designer` skill.
 4. Invoke the `spec-driven-technical-designer` skill.
 5. The phase skill writes `.specs/changes/<slug>/design.md`; the orchestrator does not write it a second time.
 6. Confirm the file exists and run the Unified Quality Gate.
-8. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
-9. Do not begin task decomposition until the user explicitly approves Phase 2.
+8. In strict mode, **STOP** and ask for Phase 2 approval. In default mode, continue to Phase 3 after the artifact passes validation.
 
 ### Phase 3: Tasks
 
@@ -112,12 +110,11 @@ Invoke the `spec-driven-task-decomposer` skill.
 7. The phase skill writes `.specs/changes/<slug>/tasks.md` with `## Discovery Evidence` when coverage is non-exhaustive. Do not emit a discovery/inventory implementation task.
 9. Ensure every implementation-bearing phase contains at least one `Test:` task.
 10. Run the Unified Quality Gate.
-11. **STOP**. Summarize the artifact, declare verdict, and ask for approval.
-12. Do not begin implementation until the user explicitly approves Phase 3.
+11. In strict mode, **STOP** and ask for Phase 3 approval. In default mode, continue to Red Team Review.
 
 ### Red Team Review
 
-**Triggered after Phase 3 approval, before Phase 4 starts.**
+**Triggered after the tasks artifact is validated, before plan approval.** In strict mode this is after Phase 3 approval; in default mode it is before the single plan approval.
 
 This is an adversarial review of the complete specification (`requirements.md`, `design.md`, `tasks.md`), performed by a separate reviewer when the host supports sub-agent spawning.
 
@@ -149,11 +146,11 @@ Launch a Red Team reviewer through the host's spawning interface. Adapt role and
 **Inline fallback:**
 - If spawning is unavailable, perform the Red Team Review yourself. Adopt the rejector persona, read the same artifacts, apply the same cross-artifact focus, cite findings and evidence, and produce the same structured verdict. Label the review inline, not independent.
 
-After Red Team Review passes, ask the user: `Red Team Review: PASS. Approve entry to Phase 4 (implementation)?`
+After Red Team Review passes, ask the user once: `Red Team Review: PASS. Approve the plan for implementation?`
 
 ### Phase 4: Implementation
 
-**Only enter Phase 4 after explicit human approval of Phase 3 and Red Team Review.**
+**Only enter Phase 4 after explicit human plan approval and a passing Red Team Review.** In strict mode, that approval is Phase 4 approval after Phase 3.
 
 Invoke the `spec-driven-task-implementer` skill.
 

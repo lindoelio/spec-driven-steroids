@@ -133,9 +133,9 @@ Rules:
 - Every acceptance criterion from `requirements.md` must be covered by at least one test task.
 - Group closely related acceptance criteria into one test task when a single test flow naturally verifies them together.
 
-### Per-Phase Test Tasks
+### Per-Slice Test Tasks
 
-Test tasks may be placed in any phase to verify the work just completed. Any phase that contains one or more implementation tasks must include at least one `Test:` task. The dedicated `Acceptance Criteria Testing` phase remains the penultimate cross-cutting verification.
+Each behavior slice includes its own test. A phase that contains implementation work must contain a `Test:` task for that behavior, or a `Verify` command that exercises it. The final phase is `Final Verification`, which summarizes coverage and runs the full suite; it is not a duplicate acceptance-test phase.
 
 ## Testing Guidance
 
@@ -147,18 +147,19 @@ Choose test type in this order:
    - `integration` for cross-component or service-boundary behavior
    - `e2e` for user-visible end-to-end flows
 
-The `Acceptance Criteria Testing` phase must be the penultimate phase. The `Final Checkpoint` phase must be the last phase.
+The `Final Verification` phase must be the last phase. A separate `Acceptance Criteria Testing` phase is optional and only useful when a cross-cutting flow cannot be tested inside its slice.
 
 ## Phase Design Guidance
 
-Use phases to create a practical execution order. Good phase patterns include:
-- foundation or setup
-- core feature delivery
-- supporting integrations or error handling
-- acceptance criteria testing
-- final checkpoint
+Use vertical slices by default: one requirement or cohesive behavior per phase, with implementation, test, and verification together. Good phase patterns include:
+- foundation or setup only when shared contracts are genuinely needed
+- behavior slice: implementation + test + verify
+- another behavior slice
+- final verification
 
-Prefer 3-6 phases for most changes.
+Horizontal layers (all models, then all handlers, then all tests) create big-bang integration and duplicate tests. Avoid them unless the design requires a shared foundation first.
+
+Prefer 3-5 phases for most changes. Cap a full plan at 20 tasks and 5 phases; beyond that, warn and split into sibling specs or brief slices instead of producing an unreviewable plan.
 
 ## Sizing and Dependency Rules
 
@@ -217,11 +218,12 @@ Before returning the tasks, verify:
 - [ ] Document starts with `# Implementation Tasks`
 - [ ] `## Overview` is present
 - [ ] Phase headers use `## Phase N: Title`
-- [ ] `Acceptance Criteria Testing` is the penultimate phase
-- [ ] `Final Checkpoint` is the last phase
+- [ ] `Final Verification` is the last phase
+- [ ] Each behavior slice has a test task or a Verify command
+- [ ] The plan does not exceed 20 tasks or 5 phases without a split
 - [ ] Every task uses checkbox format
 - [ ] Every non-checkpoint task includes `Change:`, `Files:`, `Verify:`, and `_Implements:`
-- [ ] Each implementation-bearing phase contains at least one `Test:` task
+- [ ] Each implementation-bearing phase contains at least one `Test:` task or a Verify command exercising the behavior
 - [ ] Non-exhaustive Code Anatomy has complete Phase 3 Discovery Evidence and no discovery/inventory implementation task
 - [ ] Every `DES-*` from `design.md` is covered by implementation tasks
 - [ ] Every `REQ-*` acceptance criterion is covered by at least one test task

@@ -68,7 +68,7 @@ Use `sds status` and `sds next` as the durable source of lane, phase, approval, 
 - Before approval, do not edit implementation files. Write only the active lane's planning artifacts; archive prior artifacts only during an explicitly approved lane transition.
 - Resume the approved artifact and current working-tree state, not recollection. If approval cannot be established from the conversation or a trustworthy persisted record, ask instead of inferring it from the file's existence or task markers.
 - Material changes to behavior, scope, contracts, architecture, or risk require renewed review and approval. Implementation details within an approved scope may be amended under the active skill's protocol.
-- Full-lane phase transitions require explicit human approval. Their Non-Skippable Stop Rule is defined in `references/full-lane-phases.md`.
+- The full lane stops for one explicit plan approval by default. Strict mode keeps per-phase approvals. The Stop Rule is defined in `references/full-lane-phases.md`.
 
 ## Harness Capabilities
 

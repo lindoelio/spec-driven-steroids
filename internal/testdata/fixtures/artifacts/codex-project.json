@@ -353,8 +353,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "7a922fd72d60bbfb97bf025487916097058725ebeff979c30ca590022d2a0e09",
-      "bytes": 13887
+      "sha256": "124b7fcffd01b1c148b12f141a0d3f955b7a25a2f49d65593753c1ef5ac5d2e1",
+      "bytes": 14002
     },
     {
       "root": "skills",
@@ -365,8 +365,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "31270674a6795cb38430b4ec23e502ef65e5e3f81764357d80b6923e8bb059f6",
-      "bytes": 5651
+      "sha256": "b23d2c7ada445c9687629ce987ae2828614762d042a83ce1a8fe001d8789c853",
+      "bytes": 5676
     },
     {
       "root": "skills",
@@ -401,14 +401,14 @@
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/references/task-patterns.md",
-      "sha256": "1a51e47397aee2eaafcd3c1dc4684252a6af0e5eb900d1c0ee1853ac1548193a",
-      "bytes": 3943
+      "sha256": "633c149e53e1e196fece9353c2313e86e97d2da52ac927c3b07e616de57e1f6e",
+      "bytes": 3968
     },
     {
       "root": "skills",
       "path": "spec-driven-task-decomposer/SKILL.md",
-      "sha256": "c5ca2a397df4059b0545905bc402983dcd812c5065f895a64026ebcaf23c5981",
-      "bytes": 11407
+      "sha256": "3a46e364bab3e6570aa57b95272761055f8f782a34fa98f3a4d0edc97e9aa666",
+      "bytes": 12066
     },
     {
       "root": "skills",
