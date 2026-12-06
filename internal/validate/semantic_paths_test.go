@@ -163,3 +163,44 @@ func TestDeclaredExistingPathIsValidatedWithoutATask(t *testing.T) {
 		t.Fatalf("stale declared Existing path was accepted: %s", issueText(result))
 	}
 }
+
+func TestFullStrictRejectsStaleExistingTouchpoint(t *testing.T) {
+	root := t.TempDir()
+	requirements := "# Requirements Document\n\n### REQ-1: X\n\n#### Acceptance Criteria\n1.1 THE toolkit SHALL work.\n"
+	design := `### Required Touchpoints
+
+| File Path | Status | Evidence | Purpose | Implements |
+|-----------|--------|----------|---------|------------|
+| src/gone.ts | Existing | Read | X | DES-1 |
+| src/new.ts | New | Planned | X | DES-1 |
+| tests/x_test.go | New | Planned | X | DES-1 |
+
+_Implements: REQ-1.1_
+`
+	tasks := `## Phase 1: Work
+
+- [ ] 1.1 Do X
+  - Change: X
+  - Files: ` + "`src/new.ts`" + `
+  - Verify: ` + "`printf ok`" + `
+  - _Implements: DES-1, REQ-1.1_
+
+- [ ] 1.2 Test: X
+  - Change: X
+  - Files: ` + "`tests/x_test.go`" + `
+  - Verify: ` + "`printf ok`" + `
+  - Test type: unit
+  - _Implements: REQ-1.1_
+
+## Phase 2: Final Verification
+
+- [ ] 2.1 Verify
+  - Change: X
+  - _Implements: All requirements_
+`
+	result := Result{Valid: true}
+	applyFullSemantic(&result, root, "demo", requirements, design, tasks, map[string]string{})
+	if !strings.Contains(issueText(result), "src/gone.ts") {
+		t.Fatalf("stale design Existing path was accepted: %s", issueText(result))
+	}
+}

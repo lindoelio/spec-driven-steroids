@@ -77,6 +77,9 @@ func TestVerifyJSONFailureIsParseable(t *testing.T) {
 
 func TestVerifyTaskWorksInTheBriefLane(t *testing.T) {
 	root := verifyFixture(t)
+	if _, err := os.Stat(filepath.Join(root, ".specs", "changes", "demo", "tasks.md")); !os.IsNotExist(err) {
+		t.Fatal("the brief fixture unexpectedly has tasks.md")
+	}
 	output, code := runCapturing([]string{"verify", "demo", "--task", "1", "--target-dir", root})
 	if code != 0 {
 		t.Fatalf("exit code = %d: %s", code, output)
@@ -121,5 +124,36 @@ func TestShellArgsSelectsThePlatformShell(t *testing.T) {
 	}
 	if got := shellArgs("linux", "echo hi"); len(got) != 3 || got[0] != "sh" || got[1] != "-c" {
 		t.Fatalf("linux shell args = %v", got)
+	}
+}
+
+func TestVerifyTextModeStreamsTheCommand(t *testing.T) {
+	root := verifyFixture(t)
+	config := `{"verify":{"fast":"printf hello"}}`
+	if err := os.WriteFile(filepath.Join(root, ".sds", "config.json"), []byte(config), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, code := runCapturing([]string{"verify", "demo", "--fast", "--target-dir", root})
+	if code != 0 {
+		t.Fatalf("exit code = %d: %s", code, output)
+	}
+	for _, want := range []string{"Verify: printf hello", "hello"} {
+		if !strings.Contains(output, want) {
+			t.Fatalf("text output does not contain %q: %s", want, output)
+		}
+	}
+	if strings.Contains(output, `"passed"`) {
+		t.Fatalf("text mode emitted a JSON payload: %s", output)
+	}
+}
+
+func TestVerifyUnknownTaskFails(t *testing.T) {
+	root := verifyFixture(t)
+	output, code := runCapturing([]string{"verify", "demo", "--task", "9", "--target-dir", root})
+	if code != 1 {
+		t.Fatalf("exit code = %d, want 1: %s", code, output)
+	}
+	if !strings.Contains(output, "no backticked Verify command") {
+		t.Fatalf("unexpected error: %s", output)
 	}
 }

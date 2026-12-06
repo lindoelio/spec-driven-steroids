@@ -213,6 +213,8 @@ sds --version
 sds --help
 ```
 
+The guard compares the dirty working tree with the plan's `Files:` entries, so unrelated pre-existing changes do not block approval. When the plan declares no `Files`, it falls back to every changed path outside `.specs/` and `.sds/`.
+
 Remote templates are preferred by default. If a remote bundle or its intact cache lacks a required skill or planner reference, SDS falls back to the bundled templates. `sds templates info --json` reports the selected source and fallback reason.
 
 After upgrading, re-run `sds inject` for the intended platform and scope, or `sds repair --project` for a manifest-tracked project install. This installs the new planner skill together with its updated entry point. Review local customizations first: injection and repair can overwrite installed files. Existing installations do not change until refreshed.
