@@ -237,6 +237,8 @@ func ApprovalMatches(projectRoot string, value State) bool {
 }
 
 func normalizePlan(content string) string {
+	content = strings.ReplaceAll(content, "\r\n", "\n")
+	content = strings.ReplaceAll(content, "\r", "\n")
 	lines := strings.Split(content, "\n")
 	normalized := make([]string, 0, len(lines))
 	for _, line := range lines {

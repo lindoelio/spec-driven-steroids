@@ -93,3 +93,36 @@ func TestActiveSlugs(t *testing.T) {
 		t.Fatalf("unexpected slugs: %v", slugs)
 	}
 }
+
+func TestPlanHashIgnoresLineEndings(t *testing.T) {
+	root := t.TempDir()
+	write(t, root, "demo", "brief.md", "# Change Brief\r\n\r\n**Lane:** brief\r\n\r\n## Intent\r\nDemo.\r\n")
+	value := Infer(root, "demo")
+	crlf, err := PlanHash(root, value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, root, "demo", "brief.md", "# Change Brief\n\n**Lane:** brief\n\n## Intent\nDemo.\n")
+	lf, err := PlanHash(root, value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if crlf != lf {
+		t.Fatalf("line endings changed the plan hash: %s != %s", crlf, lf)
+	}
+}
+
+func TestApprovalSurvivesLineEndingChange(t *testing.T) {
+	root := t.TempDir()
+	write(t, root, "demo", "brief.md", "# Change Brief\r\n\r\n**Lane:** brief\r\n\r\n## Intent\r\nDemo.\r\n")
+	value := Infer(root, "demo")
+	hash, err := PlanHash(root, value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	value.Approvals["plan"] = Approval{At: "now", By: "user", Hash: hash}
+	write(t, root, "demo", "brief.md", "# Change Brief\n\n**Lane:** brief\n\n## Intent\nDemo.\n")
+	if !ApprovalMatches(root, value) {
+		t.Fatal("a line-ending conversion invalidated the approval")
+	}
+}
