@@ -367,14 +367,14 @@
     {
       "root": "skills",
       "path": "spec-driven-brief-planner/SKILL.md",
-      "sha256": "da4a971067482aa67f747d07fbe9d8e99edbdc21c3d8460786fec0638d3f1de1",
-      "bytes": 7829
+      "sha256": "1564b44083d0d65040739a1eb5ae884fda6507dd97d0f3f2c2b83f53f800c180",
+      "bytes": 7977
     },
     {
       "root": "skills",
       "path": "spec-driven-planner/references/full-lane-phases.md",
-      "sha256": "19cc32672574176a32dfbd0f060b8e3e00a3200c3724cc416973818e3a68ed74",
-      "bytes": 13709
+      "sha256": "120ea0b513cf1065a66bfeb63a2cf7488ae02b79fa7c0ce44cbba6c9f381bff4",
+      "bytes": 13970
     },
     {
       "root": "skills",
@@ -385,8 +385,8 @@
     {
       "root": "skills",
       "path": "spec-driven-planner/SKILL.md",
-      "sha256": "8a373c9b9b46b26f743f9293306dde8977e4219fc9b0d341be0d8a173b75feed",
-      "bytes": 3849
+      "sha256": "aa974e7c01e51f77adecf9265c453c024c81d2884a7f42ddbd865d6f173df1fc",
+      "bytes": 4621
     },
     {
       "root": "skills",

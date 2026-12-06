@@ -27,6 +27,14 @@ Commands:
   uninstall [options]           Remove manifest-tracked SDS files for a
                                 platform and scope
   templates [options] <action>  Inspect the resolved template source
+  status [options] [slug]       Show the lane, phase, approvals and next action
+                                of a change
+  next [options] [slug]         Print the next action of a change
+  approve [options] [slug]      Record a human approval for a change
+  guard [options] [slug]        Check that planning has not modified
+                                implementation files
+  abandon [options] [slug]      Mark a change abandoned without deleting its
+                                artifacts
   inject [options]              Inject platform-specific Spec-Driven configs
   clean [options]               Remove globally injected Spec-Driven Steroids
   package [options]             Render the portable Agent Plugin package and

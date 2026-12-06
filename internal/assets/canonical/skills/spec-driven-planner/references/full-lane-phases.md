@@ -45,6 +45,8 @@ If the user asks for direct implementation in the full lane, respond with:
 
 This section applies only to the full lane.
 
+At the start of every turn, call `sds status` and `sds next` for the active slug. Use the reported state instead of inferring the phase from the conversation. Record approvals with `sds approve`; run `sds guard --pre-approval` before requesting plan approval.
+
 At the start of each planning phase, load the `long-running-work-planning` skill when it is available before invoking the phase-specific skill. Use it to checkpoint progress, keep work aligned with durable artifacts, and make long-running phases resumable.
 
 ### Mandatory Context Preflight

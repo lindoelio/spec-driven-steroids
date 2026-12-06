@@ -27,6 +27,16 @@ This toolkit has no direct lane. Direct execution without a planning artifact be
 
 The `spec-driven-shared-protocol` skill supplies context-preflight, validation commands, and the Unified Quality Gate. Phase skills own their document formats and local quality checks. Do not copy their contracts into entry points.
 
+## Workflow State
+
+Use `sds status` and `sds next` as the durable source of lane, phase, approval, and resumption state. The small `.specs/changes/<slug>/.state.json` file records decisions that cannot be derived from the artifacts; it is not a workflow engine and does not replace model judgment.
+
+- Before selecting, resuming, or changing a lane, call `sds status`.
+- Record plan approval with `sds approve --phase plan` only after the user explicitly approves.
+- Before asking for plan approval, call `sds guard --pre-approval` and report any implementation changes.
+- Record final approval with `sds approve --phase implementation` after the review passes.
+- If the state file is missing, infer the lane from the artifacts and create state through the first command.
+
 ## Approval And Resumption
 
 - Every lane must write and validate its planning artifact, then stop for explicit human approval before implementation.

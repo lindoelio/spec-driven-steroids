@@ -27,7 +27,9 @@ Read the lane-selection reference in the `spec-driven-planner` skill before plan
 5. Write `.specs/changes/<slug>/brief.md` using the exact format below.
 6. Run `sds validate structure <slug>` and `sds validate brief .specs/changes/<slug>/brief.md`.
 7. Fix validation failures and re-run both commands.
-8. Stop and ask: `Verdict: PASS. Approve brief <slug> for implementation?`
+8. Run `sds guard --pre-approval <slug>` before asking for approval.
+9. Stop and ask: `Verdict: PASS. Approve brief <slug> for implementation?`
+10. After the user approves, record it with `sds approve --phase plan <slug>`.
 
 Before writing, verify every Existing evidence path against current source and justify each New path. Every task Files path must have a matching Repository Evidence entry. Select verification commands from actual project scripts or establish a concrete observable manual check, not a generic promise that tests will pass.
 
