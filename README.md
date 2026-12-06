@@ -173,9 +173,12 @@ sds approve --phase implementation <slug>
 # Check that planning did not modify implementation files
 sds guard --pre-approval <slug>
 
-# Run the fast, full or task-level verification
+# Run the fast, full or task-level verification (brief or full lane)
 sds verify <slug> --fast
 sds verify <slug> --task 2.1
+
+# Machine-readable verification result
+sds verify <slug> --fast --json
 
 # Clean globally injected steroids
 sds clean --global

@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -10,13 +12,23 @@ import (
 	"strings"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/cmdr"
-	"github.com/lindoelio/spec-driven-steroids/internal/config"
 	"github.com/lindoelio/spec-driven-steroids/internal/projectconfig"
 	"github.com/lindoelio/spec-driven-steroids/internal/state"
 )
 
-var verifyTaskPattern = regexp.MustCompile(`^- \[[^\]]\]\s+` + "`?" + `([0-9]+\.[0-9]+)` + "`?" + `\s+`)
+var verifyTaskPattern = regexp.MustCompile(`^- \[[^\]]\]\s+` + "`?" + `([0-9]+\.[0-9]+|[0-9]+)\.?` + "`?" + `\s+`)
 var verifyCommandPattern = regexp.MustCompile("`([^`]+)`")
+
+// verifyPayload is the machine-readable result of sds verify.
+type verifyPayload struct {
+	Slug     string `json:"slug"`
+	Task     string `json:"task"`
+	Command  string `json:"command"`
+	Passed   bool   `json:"passed"`
+	ExitCode int    `json:"exitCode"`
+	Output   string `json:"output,omitempty"`
+	Error    string `json:"error,omitempty"`
+}
 
 // NewVerifyCommand builds the verification command.
 func NewVerifyCommand() *cmdr.Command {
@@ -44,12 +56,11 @@ func runVerify(command *cmdr.Command) error {
 	if err != nil {
 		return err
 	}
-	_ = value
 
 	taskID := strings.TrimSpace(command.OptString("task"))
 	commandText := ""
 	if taskID != "" {
-		commandText, err = taskVerifyCommand(root, slug, taskID)
+		commandText, err = taskVerifyCommand(root, slug, value, taskID)
 		if err != nil {
 			return err
 		}
@@ -61,42 +72,80 @@ func runVerify(command *cmdr.Command) error {
 			commandText = configValue.Fast()
 		}
 		if commandText == "" {
-			commandText = inferVerification(root, command.OptBool("full"))
+			commandText = inferVerification(root)
 		}
 	}
 	if commandText == "" {
 		return fmt.Errorf("no verification command configured; add .sds/config.json or pass --task")
 	}
 
-	fmt.Fprintf(os.Stdout, "%s %s\n", bold("Verify:"), commandText)
-	process := exec.Command("sh", "-c", commandText)
+	args := shellArgsForCurrentOS(commandText)
+	process := exec.Command(args[0], args[1:]...)
 	process.Dir = root
-	process.Stdout = os.Stdout
-	process.Stderr = os.Stderr
+
+	asJSON := command.OptBool("json")
+	var output bytes.Buffer
+	if asJSON {
+		process.Stdout = &output
+		process.Stderr = &output
+	} else {
+		fmt.Fprintf(os.Stdout, "%s %s\n", bold("Verify:"), commandText)
+		process.Stdout = os.Stdout
+		process.Stderr = os.Stderr
+	}
+
 	runErr := process.Run()
 	passed := runErr == nil
+	exitCode := exitCodeOf(runErr)
 
-	if command.OptBool("json") {
-		payload := map[string]any{
-			"slug":    slug,
-			"task":    taskID,
-			"command": commandText,
-			"passed":  passed,
+	if asJSON {
+		payload := verifyPayload{
+			Slug:     slug,
+			Task:     taskID,
+			Command:  commandText,
+			Passed:   passed,
+			ExitCode: exitCode,
+			Output:   output.String(),
 		}
 		if runErr != nil {
-			payload["error"] = runErr.Error()
+			payload.Error = runErr.Error()
 		}
-		raw, _ := json.MarshalIndent(payload, "", "  ")
+		raw, marshalErr := json.MarshalIndent(payload, "", "  ")
+		if marshalErr != nil {
+			return marshalErr
+		}
 		fmt.Fprintln(os.Stdout, string(raw))
+	} else if runErr != nil {
+		fmt.Fprintln(os.Stderr, red(runErr.Error()))
 	}
+
 	if !passed {
 		setExitCode(1)
 	}
 	return nil
 }
 
-func taskVerifyCommand(root, slug, taskID string) (string, error) {
+func exitCodeOf(err error) int {
+	if err == nil {
+		return 0
+	}
+	var exitError *exec.ExitError
+	if errors.As(err, &exitError) {
+		return exitError.ExitCode()
+	}
+	return 1
+}
+
+func taskVerifyCommand(root, slug string, value state.State, taskID string) (string, error) {
 	path := filepath.Join(root, ".specs", "changes", slug, "tasks.md")
+	if value.Lane == state.LaneBrief {
+		path = filepath.Join(root, ".specs", "changes", slug, "brief.md")
+	} else if _, err := os.Stat(path); err != nil {
+		brief := filepath.Join(root, ".specs", "changes", slug, "brief.md")
+		if _, briefErr := os.Stat(brief); briefErr == nil {
+			path = brief
+		}
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return "", err
@@ -129,14 +178,11 @@ func taskVerifyCommand(root, slug, taskID string) (string, error) {
 	return "", fmt.Errorf("task %s has no backticked Verify command", taskID)
 }
 
-func inferVerification(root string, full bool) string {
+func inferVerification(root string) string {
 	if _, err := os.Stat(filepath.Join(root, "go.mod")); err == nil {
 		return "go test ./..."
 	}
 	if _, err := os.Stat(filepath.Join(root, "package.json")); err == nil {
-		if full {
-			return "pnpm test"
-		}
 		return "pnpm test"
 	}
 	if _, err := os.Stat(filepath.Join(root, "Makefile")); err == nil {
@@ -144,5 +190,3 @@ func inferVerification(root string, full bool) string {
 	}
 	return ""
 }
-
-var _ = config.Default
