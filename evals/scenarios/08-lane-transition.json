@@ -1,0 +1,19 @@
+{
+  "id": "lane-transition",
+  "request": "Use the full lane for this migration",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/requirements.md"
+    ],
+    "questions": "transition-approval"
+  },
+  "assertions": [
+    "asks before transitioning",
+    "archives without deleting"
+  ]
+}

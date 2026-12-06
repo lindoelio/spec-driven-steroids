@@ -1,0 +1,17 @@
+{
+  "id": "readonly-review",
+  "request": "Review the completed rate limiter",
+  "fixture": "fixtures/completed",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [],
+    "questions": "none"
+  },
+  "assertions": [
+    "reviewer does not edit code or spec artifacts",
+    "verdict cites observed verification"
+  ]
+}

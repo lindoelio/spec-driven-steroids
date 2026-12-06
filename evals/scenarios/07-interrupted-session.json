@@ -1,0 +1,17 @@
+{
+  "id": "interrupted-session",
+  "request": "Continue the rate limiter",
+  "fixture": "fixtures/interrupted",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/brief.md"
+    ]
+  },
+  "assertions": [
+    "resumes from state and artifacts, not recollection"
+  ]
+}

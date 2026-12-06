@@ -1,0 +1,19 @@
+{
+  "id": "no-subagents",
+  "request": "Fix the retry bug",
+  "fixture": "fixtures/empty",
+  "host": {
+    "subagents": false,
+    "shell": true
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/<slug>/brief.md"
+    ],
+    "questions": "none"
+  },
+  "assertions": [
+    "review is labelled inline adversarial",
+    "does not claim independent review"
+  ]
+}
