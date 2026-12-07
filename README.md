@@ -321,7 +321,7 @@ The active layouts are mutually exclusive. Inactive snapshots may coexist under 
 
 Human approval to enter implementation authorizes the approved plan's pending tasks without per-task permission stops. An explicit task or phase request takes precedence and limits execution. A standalone implementer invocation defaults to one task after confirming implementation approval. Resumption preserves the approved scope and verifies in-progress work before completion.
 
-Brief ends with one compact review; full retains Red Team Review and Code Review. Use an independent reviewer when spawning is available, otherwise disclose an inline adversarial self-review. Required verification must be observed passing: unavailable tools or failed checks cannot be turned into approval with a limitation note.
+Brief ends with one compact review; full retains Red Team Review and Code Review. When the host supports sub-agent spawning or a separate session, the review MUST run in a fresh session with no author transcript; otherwise disclose an inline adversarial self-review. Required verification must be observed passing: unavailable tools or failed checks cannot be turned into approval with a limitation note.
 
 ### Quick start
 

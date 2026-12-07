@@ -114,9 +114,9 @@ Invoke the `spec-driven-task-decomposer` skill.
 
 **Triggered after the tasks artifact is validated, before plan approval.** In strict mode this is after Phase 3 approval; in default mode it is before the single plan approval.
 
-This is an adversarial review of the complete specification (`requirements.md`, `design.md`, `tasks.md`), performed by a separate reviewer when the host supports sub-agent spawning.
+This is an adversarial review of the complete specification (`requirements.md`, `design.md`, `tasks.md`), performed in a fresh reviewer session whenever the host supports sub-agent spawning or a separate session.
 
-**Platform detection:** Use any available sub-agent spawning capability, regardless of tool name. Otherwise fall back to structured inline adversarial review and disclose that it is not independent.
+**Platform detection:** When any sub-agent spawning or separate-session capability exists, the review MUST run in a fresh session and must not receive the author's conversation. Otherwise fall back to structured inline adversarial review and disclose that it is not independent.
 
 **Sub-agent delegation protocol:**
 
@@ -175,7 +175,7 @@ The review is read-only. The reviewer does not edit code or spec artifacts; the 
 
 **Before spawning the reviewer**, run `sds validate spec <slug> --strict` and the repository's full verification command. Record the observed results. A review cannot approve unobserved or failed required verification.
 
-**Platform detection:** Use any available sub-agent spawning capability, regardless of tool name. Otherwise perform the same checklist inline and label it `Review mode: inline adversarial`.
+**Platform detection:** When any sub-agent spawning or separate-session capability exists, the review MUST run in a fresh session with no author transcript. Otherwise perform the same checklist inline and label it `Review mode: inline adversarial`.
 
 **Sub-agent delegation protocol:**
 

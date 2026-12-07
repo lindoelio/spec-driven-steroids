@@ -14,7 +14,7 @@ One review engine for the whole workflow. The reviewer switches to critic mode, 
 - **One finding schema and one verdict vocabulary.** Do not invent a second severity or verdict system.
 - **No scores.** A 1–5 score is not a gate. Use findings.
 - **No self-repair loop.** If a fix is needed, the implementer applies it; the reviewer re-reviews.
-- **Independent means a fresh context.** A subagent that shares the author's context is inline review; label it honestly.
+- **Fresh session when available.** If the host exposes sub-agent spawning or a separate session, the review MUST run there, with no author transcript. Inline review is only a fallback; label it `Review mode: inline adversarial`.
 
 ## Modes
 
@@ -112,7 +112,9 @@ If the caller asks the reviewer to fix a spec artifact, stop and return the find
 
 ## Independent Vs Inline
 
-Use a fresh reviewer context when the host exposes one. If not, perform the same checklist inline and label the result `Review mode: inline adversarial`. Never claim independence you do not have.
+When the host exposes sub-agent spawning or a separate session, the review MUST run in a fresh session. Pass only artifact paths, the diff, and observed evidence; do not pass the author's conversation, rationale, or draft findings.
+
+Inline review is only a fallback when no independent session exists. Perform the same checklist and label the result `Review mode: inline adversarial`. Never claim independence you do not have.
 
 ## Output
 

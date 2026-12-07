@@ -113,7 +113,7 @@ After explicit approval:
 
 ## Compact Review
 
-Run one compact review after implementation. Use an independent reviewer if any sub-agent spawning capability is available; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support. The review is read-only: the reviewer reports; the author fixes.
+Run one compact review after implementation. When any sub-agent spawning or separate-session capability exists, the review MUST run in a fresh reviewer session with no author transcript; otherwise perform a structured adversarial self-review inline. Do not rely on a tool literally named `Task` or on native agent support. The review is read-only: the reviewer reports; the author fixes.
 
 Give a separate reviewer this standalone context, or use it as the explicit inline checklist:
 

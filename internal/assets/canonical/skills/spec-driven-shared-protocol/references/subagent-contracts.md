@@ -16,6 +16,12 @@ Provide only what the subagent cannot discover cheaply:
 
 Do not paste the entire repository or every skill. The subagent can read the paths it needs.
 
+## Review Independence
+
+- A review runs in a fresh session whenever the host supports sub-agent spawning or a separate session.
+- Pass only artifact paths, the diff, and observed evidence. Never pass the author's transcript, rationale, or draft findings.
+- Inline review is a fallback. Label it `Review mode: inline adversarial`.
+
 ## Required Return
 
 - Changed files (implementation) or findings (review).

@@ -89,7 +89,7 @@ Use `sds status`, `sds next`, and `sds context` as the durable source of lane, p
 
 ## Harness Capabilities
 
-Discover the available capabilities, not a particular tool name. Use a separate reviewer when the host exposes any sub-agent spawning facility. Otherwise perform a structured adversarial review inline and label it honestly as a self-review, not an independent review.
+Discover the available capabilities, not a particular tool name. When the host exposes any sub-agent spawning or separate-session facility, the review MUST run in a fresh reviewer session with no author transcript. Otherwise perform a structured adversarial review inline and label it honestly as a self-review, not an independent review.
 
 Missing reviewer, memory, or shell tools must not cause skipped approval, invented evidence, or an automatic change to full. Report unavailable verification explicitly. Blocking checks remain blocking; a review limitation is not evidence of passing them.
 
