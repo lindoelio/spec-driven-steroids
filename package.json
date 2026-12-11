@@ -1,6 +1,6 @@
 {
     "name": "@lindoelio/sds-monorepo",
-    "version": "1.0.0-next.5",
+    "version": "1.0.0-next.6",
     "private": true,
     "description": "Inject spec-driven intelligence into your favorite AI Agents. Rigorous. Simple. Frictionless.",
     "repository": {
