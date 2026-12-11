@@ -29,19 +29,19 @@ besides the context the host environment already provides.
 
 | Platform | Scope | Injection Type |
 |----------|-------|-------------|
-| Antigravity IDE | global / project | Skills (`/spec-driven`) |
-| Antigravity CLI (AGY) | global / project | Skills (`/spec-driven`) |
-| Claude Code | project | Agents, commands, skills |
-| Cline | user / project | Skills (`/spec-driven`) |
-| Gemini CLI | global / project | Agents, commands, skills |
-| GitHub Copilot CLI | user / project | Agents, commands, skills |
-| GitHub Copilot for VS Code | global / project | Agents, prompts, skills |
-| GitHub Copilot for JetBrains | project | Agents, prompts, skills |
-| MiniMax Code | global / project | Skills (`/skill:spec-driven`) |
-| OpenCode | global / project | Agents, commands, skills |
-| OpenAI Codex | project | Agents, command skills, skills |
-| Qoder CLI / IDE | user / project | Agents, commands, skills |
-| Qwen Code | user / project | Agents, commands, skills |
+| Antigravity IDE | global / project | Skills |
+| Antigravity CLI (AGY) | global / project | Skills |
+| Claude Code | project | Skills |
+| Cline | user / project | Skills |
+| Gemini CLI | global / project | Skills |
+| GitHub Copilot CLI | user / project | Skills |
+| GitHub Copilot for VS Code | global / project | Skills |
+| GitHub Copilot for JetBrains | project | Skills |
+| MiniMax Code | global / project | Skills |
+| OpenCode | global / project | Skills |
+| OpenAI Codex | project | Skills |
+| Qoder CLI / IDE | user / project | Skills |
+| Qwen Code | user / project | Skills |
 
 MiniMax Code receives skills only. Project scope writes to `.minimax/skills`, the workspace directory its runtime reads with the highest priority. Global scope writes to `~/.agents/skills`, the shared Agent Skills directory. Cleanup removes only the SDS-owned skill directories and leaves other skills in that shared location untouched.
 
@@ -239,40 +239,34 @@ with an empty result.
 
 ## Skills Injected
 
-The CLI installs the core skills by default. `sds inject --all` adds the optional skills for one compatibility release.
-
-### Core Spec-Driven Skills
+The CLI installs one surface: eight skills with the `sds-` prefix. It writes no
+agents and no commands. Every skill is core; `sds inject --all` is accepted for
+compatibility and installs the same set.
 
 | Skill | Purpose | Phase |
-|-------|--------|-------|
-| `spec-driven-planner` | Own lane selection, approvals, transitions, and portable orchestration | Both lanes |
-| `spec-driven-brief-planner` | Write, approve, implement, and review a compact brief | Brief lane |
-| `spec-driven-requirements-writer` | Write EARS-format requirements | 1 |
-| `spec-driven-technical-designer` | Create technical design with Mermaid | 2 |
-| `spec-driven-task-decomposer` | Decompose into atomic tasks | 3 |
-| `spec-driven-task-implementer` | Execute tasks from tasks.md | 4 |
-| `spec-driven-shared-protocol` | Supply context, validation, and quality-gate protocols | Both lanes |
-| `agent-work-auditor` | Read-only spec, code, quality, and migration review | Planning and Code Review |
-| `project-guidelines-writer` | Generate the repository guideline documents used by `/inject-guidelines` | Repository setup |
+|-------|---------|-------|
+| `sds-planner` | Grooming, lane selection, state, approvals, and shared protocol references | Both lanes |
+| `sds-brief-planner` | Write, approve, implement, and review a compact brief | Brief lane |
+| `sds-requirements-writer` | Write EARS-format requirements | 1 |
+| `sds-technical-designer` | Create the technical design and Impact Map | 2 |
+| `sds-task-decomposer` | Decompose into atomic, evidence-backed tasks | 3 |
+| `sds-task-implementer` | Execute tasks and long-running checkpoints | 4 |
+| `sds-reviewer` | Read-only spec, code, quality, and migration review | Planning and Code Review |
+| `sds-guidelines-writer` | Generate the repository guideline documents | Repository setup |
 
-### Optional Skills
+Where the harness exposes skills as slash commands, the entries are
+`/sds-planner`, `/sds-brief-planner`, `/sds-requirements-writer`,
+`/sds-technical-designer`, `/sds-task-decomposer`, `/sds-task-implementer`,
+`/sds-reviewer`, and `/sds-guidelines-writer`. Where it does not, the host
+selects the skill by its description. The previous `/spec-driven` and
+`/inject-guidelines` commands are gone.
 
-These are demoted: the core workflow does not depend on them. `code-review-hardening` is a compatibility shim for `agent-work-auditor`; `quality-grading` is an optional rubric; `universal-live-check` is superseded by `sds verify`; `long-running-work-planning` is optional.
+### Migrating an older installation
 
-| Skill | Purpose |
-|-------|---------|
-| `quality-grading` | Optional craft rubric; never a gate |
-| `code-review-hardening` | Compatibility shim for `agent-work-auditor` |
-| `universal-live-check` | Optional verification discovery |
-| `long-running-work-planning` | Optional durable checkpointing |
-
-### Agents Injected
-
-| Agent | Purpose |
-|-------|---------|
-| `spec-driven` | Route to the authoritative planner skill, where native agents are supported |
-
-Skills own the workflow rules. Agents, commands, and entry skills are thin routers to `spec-driven-planner`; the skill wins if their instructions conflict. Native agents and sub-agent tools are not required.
+`sds inject` reconciles the install manifest: files an older release recorded
+but the new plan no longer writes are removed, and files the user edited are
+preserved and reported. Re-run `sds inject` for the intended platform and scope
+after upgrading.
 
 ## Spec Flow
 
@@ -333,27 +327,24 @@ sds inject
 
 2. Generate or review project guidance:
 
-```bash
-/inject-guidelines
+```text
+/sds-guidelines-writer
 ```
 
 This reviews `AGENTS.md`, `CONVENTIONS.md`, `TESTING.md`, `ARCHITECTURE.md`, and `SECURITY.md`, creating missing files unless explicitly skipped. Existing `CONTRIBUTING.md` and `STYLEGUIDE.md` content is merged into `CONVENTIONS.md` at the section level, preserving the original wording of user-authored rules. Existing documents receive only justified, targeted updates; files that need no changes are not rewritten. Guidelines are ordinary Markdown without generator branding or ownership markers. Legacy managed-section delimiters are removed without regenerating their content.
 
-3. Start the flow with one command or one agent, then speak in ordinary language:
+3. Start the flow with the planner skill, then speak in ordinary language:
 
-- GitHub Copilot: `@spec-driven Add a rate limiter`
-- OpenCode: use the `Spec-Driven` agent
-- Cline, Antigravity IDE, Antigravity CLI: `/spec-driven Add a rate limiter`
-- MiniMax Code: `/skill:spec-driven Add a rate limiter`
-- Codex: select the `spec-driven` skill with `/skills` or mention `$spec-driven`
+- Slash-command hosts: `/sds-planner Add a rate limiter`
+- Skill-selection hosts: select `sds-planner` and send `Add a rate limiter`
 
-You do not choose a lane or a phase. The model infers the next step from the request and `sds status`; `/spec-driven` with no request reports status and the next action.
+You do not choose a lane or a phase. The model infers the next step from the request and `sds status`; invoking `sds-planner` with no request reports status and the next action.
 
 4. Approve the plan when asked, then let the implementation run. Destructive scope is approved with the plan; the agent does not ask again for every destructive command.
 
 ## Long-Running Work
 
-For complex long-running tasks, the optional `long-running-work-planning` skill adds durable checkpoints. The default workflow already keeps progress in `.state.json` and `tasks.md`.
+For complex long-running tasks, `sds-task-implementer/references/long-running.md` adds durable checkpoints. The default workflow already keeps progress in `.state.json` and `tasks.md`.
 
 ## Package Layout
 

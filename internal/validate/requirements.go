@@ -9,7 +9,7 @@ import (
 )
 
 // SKILL_DOC_REQUIREMENTS points at the requirements writer skill.
-const SKILL_DOC_REQUIREMENTS = "skills/spec-driven-requirements-writer/SKILL.md"
+const SKILL_DOC_REQUIREMENTS = "skills/sds-requirements-writer/SKILL.md"
 
 var (
 	requirementsHeadingPattern = regexp.MustCompile(`(?i)^###\s+(?:Requirement\s+(\d+)\s*:|(REQ-(\d+))\b)`)

@@ -67,7 +67,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -84,7 +85,8 @@
         "skipScopes": [
           "global",
           "project"
-        ]
+        ],
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -97,7 +99,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -110,12 +113,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -272,7 +270,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -289,7 +288,8 @@
         "skipScopes": [
           "global",
           "project"
-        ]
+        ],
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -302,7 +302,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -315,12 +316,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -453,7 +449,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -467,7 +464,8 @@
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
         },
-        "commandAgent": "Spec-Driven"
+        "commandAgent": "Spec-Driven",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -480,7 +478,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -490,12 +489,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -615,7 +609,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -632,7 +627,8 @@
         "skipScopes": [
           "global",
           "project"
-        ]
+        ],
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -645,7 +641,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -655,12 +652,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -790,7 +782,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -814,7 +807,8 @@
             "to": "the user's request"
           }
         ],
-        "bodyWrapper": "skill-preamble"
+        "bodyWrapper": "skill-preamble",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -838,7 +832,8 @@
             "to": "the user's request"
           }
         ],
-        "bodyWrapper": "skill-preamble"
+        "bodyWrapper": "skill-preamble",
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -848,12 +843,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [
       {
         "action": "remove-codex-legacy-commands",
@@ -979,7 +969,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -992,7 +983,8 @@
         "frontmatter": {
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -1005,7 +997,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -1015,12 +1008,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -1202,7 +1190,8 @@
         "frontmatter": {
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -1216,7 +1205,8 @@
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
         },
-        "commandAgent": "Spec-Driven"
+        "commandAgent": "Spec-Driven",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -1229,7 +1219,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -1239,12 +1230,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -1392,7 +1378,8 @@
         "frontmatter": {
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -1406,7 +1393,8 @@
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
         },
-        "commandAgent": "Spec-Driven"
+        "commandAgent": "Spec-Driven",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -1419,7 +1407,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -1429,12 +1418,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -1554,7 +1538,8 @@
         "frontmatter": {
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -1568,7 +1553,8 @@
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
         },
-        "commandAgent": "Spec-Driven"
+        "commandAgent": "Spec-Driven",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -1581,7 +1567,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -1590,26 +1577,9 @@
         "targetVariant": "skills"
       }
     ],
-    "skipRules": [
-      {
-        "scope": "global",
-        "kinds": [
-          "inject-guidelines-command"
-        ]
-      }
-    ],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
-    "postInjectActions": [
-      {
-        "action": "flatten-vscode-prompts",
-        "scope": "global"
-      }
-    ],
+    "skipRules": [],
+    "collisionRules": [],
+    "postInjectActions": [],
     "legacyRoots": [
       {
         "scope": "global",
@@ -1795,7 +1765,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -1812,7 +1783,8 @@
         "skipScopes": [
           "global",
           "project"
-        ]
+        ],
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -1825,7 +1797,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -1838,12 +1811,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -1994,7 +1962,8 @@
         },
         "additionalFields": {
           "mode": "primary"
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -2011,7 +1980,8 @@
         "commandAgent": "Spec-Driven",
         "additionalFields": {
           "mode": "primary"
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -2028,7 +1998,8 @@
         "commandAgent": "build",
         "additionalFields": {
           "mode": "primary"
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -2038,12 +2009,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [
       {
         "action": "opencode-project-config",
@@ -2215,7 +2181,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -2228,7 +2195,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -2241,7 +2209,8 @@
         "frontmatter": {
           "name": "spec-driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -2251,12 +2220,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {
@@ -2422,7 +2386,8 @@
         "frontmatter": {
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "spec-driven-command",
@@ -2436,7 +2401,8 @@
           "name": "Spec-Driven",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
         },
-        "commandAgent": "Spec-Driven"
+        "commandAgent": "Spec-Driven",
+        "legacy": true
       },
       {
         "kind": "inject-guidelines-command",
@@ -2449,7 +2415,8 @@
         "frontmatter": {
           "name": "inject-guidelines",
           "description": "Use the spec-driven-planner skill when implementation must be planned and approved before code changes, in any supported harness."
-        }
+        },
+        "legacy": true
       },
       {
         "kind": "skills",
@@ -2459,12 +2426,7 @@
       }
     ],
     "skipRules": [],
-    "collisionRules": [
-      {
-        "first": "agent",
-        "skip": "spec-driven-command"
-      }
-    ],
+    "collisionRules": [],
     "postInjectActions": [],
     "legacyRoots": [
       {

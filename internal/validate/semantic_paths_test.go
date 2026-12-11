@@ -204,3 +204,18 @@ _Implements: REQ-1.1_
 		t.Fatalf("stale design Existing path was accepted: %s", issueText(result))
 	}
 }
+
+func TestBriefAssumptionsAreOptionalAndValidated(t *testing.T) {
+	base := "# Change Brief\n\n**Lane:** brief\n\n## Intent\nDemo.\n\n## Non-Goals\n- None.\n\n## Acceptance Criteria\n- REQ-1: Works.\n\n## Repository Evidence\n- New: `src/a.txt` - output.\n\n## Implementation Plan\n- [ ] 1. Write it\n  - Change: Write.\n  - Files: `src/a.txt`\n  - Verify: `printf ok`\n  - _Implements: REQ-1_\n\n## Final Verification\n- `printf ok`\n"
+	if result := VerifyBriefFile(base); !result.Valid {
+		t.Fatalf("a brief without Assumptions was rejected: %v", result.Errors)
+	}
+	withAssumptions := strings.Replace(base, "## Acceptance Criteria", "## Assumptions\n\n- The output is a plain file.\n\n## Acceptance Criteria", 1)
+	if result := VerifyBriefFile(withAssumptions); !result.Valid {
+		t.Fatalf("a brief with Assumptions was rejected: %v", result.Errors)
+	}
+	empty := strings.Replace(base, "## Acceptance Criteria", "## Assumptions\n\n## Acceptance Criteria", 1)
+	if result := VerifyBriefFile(empty); result.Valid {
+		t.Fatal("an empty Assumptions section was accepted")
+	}
+}

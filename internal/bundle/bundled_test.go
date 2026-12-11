@@ -30,7 +30,7 @@ func TestBundledFSCarriesTheRequiredSkills(t *testing.T) {
 		}
 	}
 
-	for _, file := range RequiredSkillFiles([]string{"spec-driven-planner"}) {
+	for _, file := range RequiredSkillFiles([]string{"sds-planner"}) {
 		if _, err := fs.ReadFile(tree, file); err != nil {
 			t.Fatalf("read %q: %v", file, err)
 		}
@@ -48,11 +48,10 @@ func TestBundledFSExposesTheRemoteBundleLayout(t *testing.T) {
 		t.Fatalf("root entries = %v, want the universal directory", entries)
 	}
 
-	if _, err := fs.Stat(tree, "universal/agents/spec-driven.agent.md"); err != nil {
-		t.Fatalf("stat agent: %v", err)
-	}
-	if _, err := fs.Stat(tree, "universal/commands/spec-driven.command.md"); err != nil {
-		t.Fatalf("stat command: %v", err)
+	for _, removed := range []string{"universal/agents", "universal/commands"} {
+		if _, err := fs.Stat(tree, removed); err == nil {
+			t.Errorf("the bundle still carries %s", removed)
+		}
 	}
 }
 
@@ -76,7 +75,7 @@ func TestExtractedBundleWritesTheCacheMarker(t *testing.T) {
 	if !strings.Contains(text, "\n  \"sha256\": \"") {
 		t.Fatalf("marker = %q, want the indented document of the previous release", text)
 	}
-	if !strings.Contains(text, "\"universal/agents/spec-driven.agent.md\": \"") {
+	if !strings.Contains(text, "\"universal/skills/sds-reviewer/SKILL.md\": \"") {
 		t.Fatalf("marker = %q, want the file digests", text)
 	}
 }

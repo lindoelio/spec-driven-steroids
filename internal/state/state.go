@@ -169,6 +169,12 @@ func Infer(projectRoot, slug string) State {
 	if fileExists(filepath.Join(dir, "brief.md")) {
 		value.Lane = LaneBrief
 	}
+	if !fileExists(filepath.Join(dir, "brief.md")) &&
+		!fileExists(filepath.Join(dir, "requirements.md")) &&
+		!fileExists(filepath.Join(dir, "design.md")) &&
+		!fileExists(filepath.Join(dir, "tasks.md")) {
+		value.Phase = PhaseGrooming
+	}
 	return value
 }
 

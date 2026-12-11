@@ -140,3 +140,20 @@ func TestGuardFlagsPlannedFilesInTheFullLane(t *testing.T) {
 		t.Fatalf("guard did not name the full-lane planned file: %s", output)
 	}
 }
+
+func TestGuardFallsBackDuringGrooming(t *testing.T) {
+	root := t.TempDir()
+	if err := exec.Command("git", "init", root).Run(); err != nil {
+		t.Fatalf("git init: %v", err)
+	}
+	if err := os.MkdirAll(filepath.Join(root, ".specs", "changes", "demo"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "unrelated.txt"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, code := runCapturing([]string{"guard", "demo", "--pre-approval", "--target-dir", root})
+	if code != 1 {
+		t.Fatalf("guard exited %d, want the conservative fallback: %s", code, output)
+	}
+}

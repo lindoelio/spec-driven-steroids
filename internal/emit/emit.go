@@ -59,7 +59,7 @@ type Plan struct {
 
 // CanonicalTree returns the canonical artifact tree.
 //
-// The tree holds thirteen skill directories, one agent and two commands.
+// The tree holds the shipped skill directories and nothing else.
 func CanonicalTree() ([]File, error) {
 	return CanonicalTreeFrom(assets.CanonicalFS())
 }
@@ -178,6 +178,9 @@ func Build(desc *descriptor.Descriptor, options Options) (*Plan, error) {
 	// rule compares the path of one kind with the path of another.
 	rulePaths := map[string]string{}
 	for _, rule := range desc.Artifacts {
+		if rule.Legacy {
+			continue
+		}
 		if contains(rule.SkipScopes, options.Scope) || desc.Skips(rule.Kind, options.Scope) {
 			continue
 		}
@@ -196,6 +199,9 @@ func Build(desc *descriptor.Descriptor, options Options) (*Plan, error) {
 	}
 
 	for _, rule := range desc.Artifacts {
+		if rule.Legacy {
+			continue
+		}
 		if contains(rule.SkipScopes, options.Scope) {
 			continue
 		}

@@ -119,9 +119,9 @@ func TestFormatErrorRendersTheOracleLayout(t *testing.T) {
 		Set("errorType", "Format Error").
 		Set("context", "No REQ-X IDs found").
 		Set("suggestedFix", "Number each requirement with REQ-1, REQ-2, etc.").
-		Set("skillDocLink", "skills/spec-driven-requirements-writer/SKILL.md")
+		Set("skillDocLink", "skills/sds-requirements-writer/SKILL.md")
 
-	want := "[Format Error] → No REQ-X IDs found → Number each requirement with REQ-1, REQ-2, etc.\n   See: skills/spec-driven-requirements-writer/SKILL.md"
+	want := "[Format Error] → No REQ-X IDs found → Number each requirement with REQ-1, REQ-2, etc.\n   See: skills/sds-requirements-writer/SKILL.md"
 	if got := shared.FormatError(issue); got != want {
 		t.Fatalf("format error =\n%q\nwant\n%q", got, want)
 	}

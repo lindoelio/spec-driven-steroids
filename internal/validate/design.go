@@ -9,7 +9,7 @@ import (
 )
 
 // SKILL_DOC_DESIGN points at the technical designer skill.
-const SKILL_DOC_DESIGN = "skills/spec-driven-technical-designer/SKILL.md"
+const SKILL_DOC_DESIGN = "skills/sds-technical-designer/SKILL.md"
 
 // codeAnatomyRequiredSubsections are the subsections the Code Anatomy section
 // has to declare.

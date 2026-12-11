@@ -126,3 +126,23 @@ func TestApprovalSurvivesLineEndingChange(t *testing.T) {
 		t.Fatal("a line-ending conversion invalidated the approval")
 	}
 }
+
+func TestInferStartsInGroomingWithoutArtifacts(t *testing.T) {
+	root := t.TempDir()
+	value := Infer(root, "demo")
+	if value.Phase != PhaseGrooming {
+		t.Fatalf("phase = %q, want grooming", value.Phase)
+	}
+	if value.Lane != LaneFull {
+		t.Fatalf("lane = %q, want full", value.Lane)
+	}
+}
+
+func TestInferMovesToPlanningWithTheFirstArtifact(t *testing.T) {
+	root := t.TempDir()
+	write(t, root, "demo", "requirements.md", "# Requirements Document\n")
+	value := Infer(root, "demo")
+	if value.Phase != PhasePlanning {
+		t.Fatalf("phase = %q, want planning", value.Phase)
+	}
+}

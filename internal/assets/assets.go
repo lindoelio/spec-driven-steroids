@@ -12,8 +12,8 @@ import (
 	"io/fs"
 )
 
-// Canonical holds the live canonical artifact tree: thirteen skill
-// directories, one agent and two commands.
+// Canonical holds the live canonical artifact tree: the eight shipped skill
+// directories and nothing else.
 //
 //go:embed canonical
 var canonical embed.FS
@@ -24,7 +24,7 @@ var canonical embed.FS
 var legacy embed.FS
 
 // CanonicalFS returns the canonical artifact tree rooted at the tree itself,
-// so that "skills/spec-driven-planner/SKILL.md" resolves directly.
+// so that "skills/sds-planner/SKILL.md" resolves directly.
 func CanonicalFS() fs.FS { return mustSub(canonical, "canonical") }
 
 // LegacyFS returns the pre-change canonical tree rooted at the tree itself.

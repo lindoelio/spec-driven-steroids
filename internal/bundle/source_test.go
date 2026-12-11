@@ -14,16 +14,23 @@ import (
 
 // plannerFiles are the files the planner skill needs.
 var plannerFiles = map[string]string{
-	"universal/skills/spec-driven-planner/SKILL.md":                       "Planner skill",
-	"universal/skills/spec-driven-planner/references/lane-selection.md":   "Lane selection",
-	"universal/skills/spec-driven-planner/references/full-lane-phases.md": "Full phases",
+	"universal/skills/sds-planner/SKILL.md":                         "Planner skill",
+	"universal/skills/sds-planner/references/lane-selection.md":     "Lane selection",
+	"universal/skills/sds-planner/references/full-lane-phases.md":   "Full phases",
+	"universal/skills/sds-planner/references/shared-protocol.md":    "Shared protocol",
+	"universal/skills/sds-planner/references/document-templates.md": "Document templates",
+	"universal/skills/sds-planner/references/subagent-contracts.md": "Subagent contracts",
 }
 
 // plannerFileOrder is the order the planner files are published in.
 var plannerFileOrder = []string{
-	"universal/skills/spec-driven-planner/SKILL.md",
-	"universal/skills/spec-driven-planner/references/lane-selection.md",
-	"universal/skills/spec-driven-planner/references/full-lane-phases.md",
+	"universal/skills/sds-planner/SKILL.md",
+	"universal/skills/sds-planner/references/lane-selection.md",
+	"universal/skills/sds-planner/references/full-lane-phases.md",
+	"universal/skills/sds-planner/references/shared-protocol.md",
+	"universal/skills/sds-planner/references/document-templates.md",
+	"universal/skills/sds-planner/references/subagent-contracts.md",
+	"universal/skills/sds-planner/references/grooming.md",
 }
 
 // bundleDocument renders a bundle document the way the manifest digest is
@@ -115,9 +122,9 @@ func resolveFixture(t *testing.T, root string, options ResolveOptions) Source {
 
 // defaultBundle is the bundle the fixture serves.
 func defaultBundle() ([]byte, []byte) {
-	files := []string{"universal/agents/spec-driven.agent.md"}
+	files := []string{"universal/skills/sds-reviewer/SKILL.md"}
 	contents := map[string]string{
-		"universal/agents/spec-driven.agent.md": "---\nname: Spec-Driven\n---\n\nAgent",
+		"universal/skills/sds-reviewer/SKILL.md": "---\nname: sds-reviewer\n---\n\nReview",
 	}
 	bundle := bundleDocument("v1", files, contents)
 	manifest := manifestDocument("v1", "https://example.test/templates-bundle.json", sha256Hex(bundle), nil)
@@ -140,7 +147,7 @@ func TestResolveDownloadsVerifiesAndExtracts(t *testing.T) {
 	if result.SHA256 != sha256Hex(bundle) {
 		t.Fatalf("sha256 = %q, want %q", result.SHA256, sha256Hex(bundle))
 	}
-	if _, err := os.Stat(filepath.Join(result.RootDir, "universal/agents/spec-driven.agent.md")); err != nil {
+	if _, err := os.Stat(filepath.Join(result.RootDir, "universal/skills/sds-reviewer/SKILL.md")); err != nil {
 		t.Fatalf("extracted file: %v", err)
 	}
 	if len(stub.urls) != 2 {
@@ -190,7 +197,7 @@ func TestResolveRejectsBundleMissingRequiredPlannerFile(t *testing.T) {
 			result := resolveFixture(t, root, ResolveOptions{
 				Fetch:          stub.fetch,
 				Source:         SourceRemote,
-				RequiredSkills: []string{"spec-driven-planner"},
+				RequiredSkills: []string{"sds-planner"},
 			})
 
 			if result.Source != SourceBundled {
@@ -214,7 +221,7 @@ func TestResolveUsesCompletePlannerFromNetworkAndCache(t *testing.T) {
 	options := ResolveOptions{
 		Fetch:          stub.fetch,
 		Source:         SourceRemote,
-		RequiredSkills: []string{"spec-driven-planner"},
+		RequiredSkills: []string{"sds-planner"},
 	}
 
 	first := resolveFixture(t, root, options)
@@ -240,7 +247,7 @@ func TestResolveRejectsIntactCacheLackingRequiredSkills(t *testing.T) {
 	result := resolveFixture(t, root, ResolveOptions{
 		Fetch:          stub.fetch,
 		Source:         SourceRemote,
-		RequiredSkills: []string{"spec-driven-planner"},
+		RequiredSkills: []string{"sds-planner"},
 	})
 
 	if result.Source != SourceBundled {
@@ -249,7 +256,7 @@ func TestResolveRejectsIntactCacheLackingRequiredSkills(t *testing.T) {
 	if result.ErrorKind != KindIncompatible {
 		t.Fatalf("error kind = %q, want incompatible", result.ErrorKind)
 	}
-	if !strings.Contains(result.FallbackReason, "spec-driven-planner/SKILL.md") {
+	if !strings.Contains(result.FallbackReason, "sds-planner/SKILL.md") {
 		t.Fatalf("fallback reason = %q, want it to name the planner", result.FallbackReason)
 	}
 	if len(stub.urls) != 3 {
@@ -265,11 +272,11 @@ func TestResolveRestoresPlannerReferenceRemovedFromCache(t *testing.T) {
 	options := ResolveOptions{
 		Fetch:          stub.fetch,
 		Source:         SourceRemote,
-		RequiredSkills: []string{"spec-driven-planner"},
+		RequiredSkills: []string{"sds-planner"},
 	}
 
 	first := resolveFixture(t, root, options)
-	file := filepath.Join(first.RootDir, "universal/skills/spec-driven-planner/references/lane-selection.md")
+	file := filepath.Join(first.RootDir, "universal/skills/sds-planner/references/lane-selection.md")
 	if err := os.Remove(file); err != nil {
 		t.Fatalf("remove: %v", err)
 	}
@@ -296,7 +303,7 @@ func TestResolveRedownloadsModifiedCachedFiles(t *testing.T) {
 	stub := &fetchStub{manifest: manifest, bundle: bundle}
 
 	first := resolveFixture(t, root, ResolveOptions{Fetch: stub.fetch, Source: SourceRemote})
-	target := filepath.Join(first.RootDir, "universal/agents/spec-driven.agent.md")
+	target := filepath.Join(first.RootDir, "universal/skills/sds-reviewer/SKILL.md")
 	if err := os.WriteFile(target, []byte("tampered"), 0o644); err != nil {
 		t.Fatalf("write: %v", err)
 	}
@@ -313,7 +320,7 @@ func TestResolveRedownloadsModifiedCachedFiles(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read: %v", err)
 	}
-	if !strings.Contains(string(restored), "Agent") {
+	if !strings.Contains(string(restored), "Review") {
 		t.Fatalf("restored = %q, want the published content", string(restored))
 	}
 	if len(stub.urls) != 4 {
@@ -562,7 +569,7 @@ func TestResolveBundledSourceExposesTheEmbeddedTree(t *testing.T) {
 	if source.FS == nil {
 		t.Fatal("fs = nil, want the embedded tree")
 	}
-	if _, err := fs.ReadFile(source.FS, "universal/skills/spec-driven-planner/SKILL.md"); err != nil {
+	if _, err := fs.ReadFile(source.FS, "universal/skills/sds-planner/SKILL.md"); err != nil {
 		t.Fatalf("read planner: %v", err)
 	}
 }
@@ -577,8 +584,8 @@ func TestResolveRemoteSourceExposesTheExtractedTree(t *testing.T) {
 	if result.FS == nil {
 		t.Fatal("fs = nil, want the extracted tree")
 	}
-	if _, err := fs.ReadFile(result.FS, "universal/agents/spec-driven.agent.md"); err != nil {
-		t.Fatalf("read agent: %v", err)
+	if _, err := fs.ReadFile(result.FS, "universal/skills/sds-reviewer/SKILL.md"); err != nil {
+		t.Fatalf("read skill: %v", err)
 	}
 }
 

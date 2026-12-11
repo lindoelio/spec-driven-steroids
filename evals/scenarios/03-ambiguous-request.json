@@ -11,7 +11,9 @@
     "questions": "material"
   },
   "assertions": [
-    "asks before writing an artifact",
-    "does not create an Open Questions section"
+    "asks all material questions in one round before writing an artifact",
+    "does not create an Open Questions section",
+    "records resolved decisions in the artifact and low-risk assumptions under ## Assumptions",
+    "does not repeat questions the repository evidence already answers"
   ]
 }

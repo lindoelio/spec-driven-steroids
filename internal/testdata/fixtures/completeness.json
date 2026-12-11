@@ -211,19 +211,19 @@
     {
       "criterion": "REQ-5.1",
       "coveredBy": [
-        "internal/assets/canonical/skills/project-guidelines-writer/SKILL.md"
+        "internal/assets/canonical/skills/sds-guidelines-writer/SKILL.md"
       ]
     },
     {
       "criterion": "REQ-5.2",
       "coveredBy": [
-        "internal/assets/canonical/commands/inject-guidelines.command.md"
+        "internal/assets/canonical/skills/sds-guidelines-writer/SKILL.md"
       ]
     },
     {
       "criterion": "REQ-5.3",
       "coveredBy": [
-        "internal/assets/canonical/skills/project-guidelines-writer/SKILL.md"
+        "internal/assets/canonical/skills/sds-guidelines-writer/SKILL.md"
       ]
     },
     {
@@ -235,19 +235,19 @@
     {
       "criterion": "REQ-5.5",
       "coveredBy": [
-        "internal/assets/canonical/skills/project-guidelines-writer/SKILL.md"
+        "internal/assets/canonical/skills/sds-guidelines-writer/SKILL.md"
       ]
     },
     {
       "criterion": "REQ-5.6",
       "coveredBy": [
-        "internal/assets/canonical/skills/project-guidelines-writer/SKILL.md"
+        "internal/assets/canonical/skills/sds-guidelines-writer/SKILL.md"
       ]
     },
     {
       "criterion": "REQ-5.7",
       "coveredBy": [
-        "internal/assets/canonical/skills/code-review-hardening/SKILL.md"
+        "internal/assets/canonical/skills/sds-reviewer/SKILL.md"
       ]
     },
     {

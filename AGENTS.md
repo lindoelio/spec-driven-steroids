@@ -5,7 +5,7 @@
 Spec-Driven Steroids is a Go CLI and template bundle for AI coding tools. The public package is `spec-driven-steroids`, with `sds` as its short command name. It installs prompts and skills; the host AI tool interprets those instructions.
 
 - Runtime: Go 1.27 module at the repository root; `cmd/sds` is the entry point and `internal/` holds one package per subsystem
-- Artifacts: `.agents/` at project scope and `~/.agents/` at user scope, with the same `skills/`, `agents/`, and `commands/` layout in both
+- Artifacts: `.agents/` at project scope and `~/.agents/` at user scope, with the same `skills/` layout in both; the bundle ships skills only
 - Workspace: pnpm 10.29.2; Node.js >=20.19.0 for the landing page and the release scripts
 - Tests: `go test ./...` for the Go module
 - Build: `go build ./...` for the CLI; Vite 7 for the landing page

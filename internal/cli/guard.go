@@ -28,6 +28,11 @@ func plannedFiles(root, slug string, value state.State) ([]string, error) {
 	}
 	raw, err := os.ReadFile(filepath.Join(root, ".specs", "changes", slug, name))
 	if err != nil {
+		if os.IsNotExist(err) {
+			// Grooming runs before any artifact exists; the guard then falls
+			// back to every changed path outside the planning directories.
+			return nil, nil
+		}
 		return nil, err
 	}
 	var files []string

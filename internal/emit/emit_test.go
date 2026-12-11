@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/lindoelio/spec-driven-steroids/internal/descriptor"
-	"github.com/lindoelio/spec-driven-steroids/internal/serialize"
 )
 
 func testOptions(t *testing.T, scope string) (Options, *descriptor.Registry) {
@@ -33,7 +32,7 @@ func testOptions(t *testing.T, scope string) (Options, *descriptor.Registry) {
 	}, registry
 }
 
-func TestTheCanonicalTreeHoldsFourteenSkillsOneAgentAndTwoCommands(t *testing.T) {
+func TestTheCanonicalTreeHoldsOnlyTheShippedSkills(t *testing.T) {
 	files, err := CanonicalTree()
 	if err != nil {
 		t.Fatalf("read the canonical tree: %v", err)
@@ -56,14 +55,19 @@ func TestTheCanonicalTreeHoldsFourteenSkillsOneAgentAndTwoCommands(t *testing.T)
 		}
 	}
 
-	if len(skills) != 13 {
-		t.Errorf("the canonical tree holds %d skills, want 13: %v", len(skills), skills)
+	if len(skills) != 8 {
+		t.Errorf("the canonical tree holds %d skills, want 8: %v", len(skills), skills)
 	}
-	if agents != 1 {
-		t.Errorf("the canonical tree holds %d agents, want 1", agents)
+	if agents != 0 {
+		t.Errorf("the canonical tree holds %d agents, want 0", agents)
 	}
-	if commands != 2 {
-		t.Errorf("the canonical tree holds %d commands, want 2", commands)
+	if commands != 0 {
+		t.Errorf("the canonical tree holds %d commands, want 0", commands)
+	}
+	for skill := range skills {
+		if !strings.HasPrefix(skill, "sds-") {
+			t.Errorf("skill %q does not carry the sds- prefix", skill)
+		}
 	}
 }
 
@@ -95,14 +99,8 @@ func TestANativePlatformReceivesOnlyItsDerivedSkills(t *testing.T) {
 	}
 	sort.Strings(derived)
 
-	expected := []string{"skills/inject-guidelines/SKILL.md", "skills/spec-driven/SKILL.md"}
-	if len(derived) != len(expected) {
-		t.Fatalf("the native platform received %d platform-side artifact(s) %v, want %v", len(derived), derived, expected)
-	}
-	for index, path := range expected {
-		if derived[index] != path {
-			t.Errorf("the native platform received %q, want %q", derived[index], path)
-		}
+	if len(derived) != 0 {
+		t.Fatalf("the native platform received platform-side artifacts %v, want none", derived)
 	}
 }
 
@@ -147,49 +145,23 @@ func TestACopiedArtifactIsByteIdenticalToTheCanonical(t *testing.T) {
 	}
 }
 
-func TestADerivedArtifactEqualsTheCanonicalBodyWithTheDeclaredSubstitutions(t *testing.T) {
+func TestALegacyRuleIsNotEmitted(t *testing.T) {
 	options, registry := testOptions(t, "project")
 	desc, _ := registry.Get("codex")
+
+	rule, ok := desc.Rule(descriptor.KindSpecDrivenCommand)
+	if !ok || !rule.Legacy {
+		t.Fatal("the command rule is not marked legacy")
+	}
 
 	plan, err := Build(desc, options)
 	if err != nil {
 		t.Fatalf("build the plan: %v", err)
 	}
-
-	rule, ok := desc.Rule(descriptor.KindSpecDrivenCommand)
-	if !ok {
-		t.Fatal("the platform declares no command rule")
-	}
-
-	var derived *Artifact
-	for i := range plan.Platform {
-		if plan.Platform[i].Kind == descriptor.KindSpecDrivenCommand {
-			derived = &plan.Platform[i]
+	for _, artifact := range plan.Platform {
+		if artifact.Kind == descriptor.KindSpecDrivenCommand {
+			t.Fatal("a legacy rule was emitted")
 		}
-	}
-	if derived == nil {
-		t.Fatal("the platform received no derived command")
-	}
-
-	source := ""
-	for _, file := range plan.Canonical {
-		if file.RelPath == rule.Source {
-			source = string(file.Content)
-		}
-	}
-	parsed := serialize.ParseSource(source)
-
-	body := parsed.Body
-	for _, substitution := range rule.Substitutions {
-		body = strings.ReplaceAll(body, substitution.From, substitution.To)
-	}
-	body = strings.TrimSpace(body)
-
-	if !strings.Contains(string(derived.Content), body) {
-		t.Errorf("the derived artifact does not carry the substituted body:\n%s", derived.Content)
-	}
-	if strings.Contains(string(derived.Content), "{{args}}") {
-		t.Error("the derived artifact kept the argument placeholder")
 	}
 }
 
@@ -317,15 +289,15 @@ func TestTheCollisionRuleSkipsTheKindItNames(t *testing.T) {
 func TestFilterCanonicalSkills(t *testing.T) {
 	files := []File{
 		{RelPath: "agents/spec-driven.agent.md"},
-		{RelPath: "skills/spec-driven-planner/SKILL.md"},
-		{RelPath: "skills/quality-grading/SKILL.md"},
+		{RelPath: "skills/sds-planner/SKILL.md"},
+		{RelPath: "skills/legacy-skill/SKILL.md"},
 	}
-	filtered := filterCanonicalSkills(files, []string{"spec-driven-planner"})
+	filtered := filterCanonicalSkills(files, []string{"sds-planner"})
 	if len(filtered) != 2 {
 		t.Fatalf("filtered = %d, want 2", len(filtered))
 	}
 	for _, file := range filtered {
-		if strings.Contains(file.RelPath, "quality-grading") {
+		if strings.Contains(file.RelPath, "legacy-skill") {
 			t.Fatal("the optional skill was not filtered")
 		}
 	}

@@ -1,100 +1,76 @@
 package bundle
 
+import (
+	"io/fs"
+	"strings"
+
+	"github.com/lindoelio/spec-driven-steroids/internal/assets"
+)
+
 // The skill registry names the skills the canonical tree carries and the
 // files a bundle must provide for them.
 
 // coreSkillDirs are the skills the workflow depends on. They are the default
-// install set.
+// install set and the only shipped set.
 var coreSkillDirs = []string{
-	"spec-driven-planner",
-	"spec-driven-brief-planner",
-	"spec-driven-requirements-writer",
-	"spec-driven-technical-designer",
-	"spec-driven-task-decomposer",
-	"spec-driven-task-implementer",
-	"spec-driven-shared-protocol",
-	"agent-work-auditor",
-	"project-guidelines-writer",
+	"sds-planner",
+	"sds-brief-planner",
+	"sds-requirements-writer",
+	"sds-technical-designer",
+	"sds-task-decomposer",
+	"sds-task-implementer",
+	"sds-reviewer",
+	"sds-guidelines-writer",
 }
 
-// optionalSkillDirs are demoted skills kept for compatibility and explicit
-// opt-in. The core workflow does not depend on them.
-var optionalSkillDirs = []string{
-	"long-running-work-planning",
-	"code-review-hardening",
-	"quality-grading",
-	"universal-live-check",
-}
-
-// steroidSkillDirs are the thirteen skill directories the canonical tree
-// carries. RequiredSkills keeps returning all of them for one compatibility
-// release; CoreSkills is the default install set and OptionalSkills is the
-// demoted set.
-var steroidSkillDirs = []string{
-	"spec-driven-planner",
-	"spec-driven-technical-designer",
-	"spec-driven-task-implementer",
-	"spec-driven-requirements-writer",
-	"spec-driven-task-decomposer",
-	"spec-driven-brief-planner",
-	"spec-driven-shared-protocol",
-	"long-running-work-planning",
-	"project-guidelines-writer",
-	"agent-work-auditor",
-	"code-review-hardening",
-	"quality-grading",
-	"universal-live-check",
-}
-
-// plannerSkill is the skill that carries normative references beside its
-// entry point.
-const plannerSkill = "spec-driven-planner"
-
-// RequiredSkills returns the thirteen skill directory names. It remains the
-// full set for one compatibility release; new installs use CoreSkills.
+// RequiredSkills returns the shipped skill directory names.
 func RequiredSkills() []string {
-	skills := make([]string, len(steroidSkillDirs))
-	copy(skills, steroidSkillDirs)
-	return skills
-}
-
-// RequiredSkillFiles returns the required skill file paths for the given
-// skills.
-//
-// Every skill contributes its entry point. The planner contributes its two
-// normative references as well, because the workflow depends on them.
-func RequiredSkillFiles(skills []string) []string {
-	files := make([]string, 0, len(skills)+2)
-	for _, skill := range skills {
-		files = append(files, "universal/skills/"+skill+"/SKILL.md")
-	}
-	for _, skill := range skills {
-		if skill == plannerSkill {
-			files = append(files,
-				"universal/skills/"+plannerSkill+"/references/lane-selection.md",
-				"universal/skills/"+plannerSkill+"/references/full-lane-phases.md",
-			)
-			break
-		}
-	}
-	return files
-}
-
-// CoreSkills returns the default install set.
-func CoreSkills() []string {
 	skills := make([]string, len(coreSkillDirs))
 	copy(skills, coreSkillDirs)
 	return skills
 }
 
-// OptionalSkills returns the demoted skills that require explicit opt-in.
-func OptionalSkills() []string {
-	skills := make([]string, len(optionalSkillDirs))
-	copy(skills, optionalSkillDirs)
-	return skills
+// RequiredSkillFiles returns every file the given skills must provide.
+//
+// A skill contributes its entry point and every reference beside it, because
+// the workflow depends on those references and a remote bundle that omits one
+// must not be treated as complete.
+func RequiredSkillFiles(skills []string) []string {
+	if len(skills) == 0 {
+		return nil
+	}
+	allowed := map[string]bool{}
+	for _, skill := range skills {
+		allowed[skill] = true
+	}
+	var files []string
+	_ = fs.WalkDir(assets.CanonicalFS(), ".", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		relative := strings.TrimPrefix(path, "./")
+		parts := strings.SplitN(relative, "/", 3)
+		if len(parts) != 3 || parts[0] != "skills" || !allowed[parts[1]] {
+			return nil
+		}
+		files = append(files, "universal/"+relative)
+		return nil
+	})
+	return files
 }
 
-// AllSkills returns the core and optional skills together.
+// CoreSkills returns the default install set.
+func CoreSkills() []string {
+	return RequiredSkills()
+}
+
+// OptionalSkills returns the demoted skills. The inventory no longer carries
+// any: every shipped skill is core.
+func OptionalSkills() []string {
+	return nil
+}
+
+// AllSkills returns every shipped skill.
 func AllSkills() []string {
-	return append(CoreSkills(), OptionalSkills()...)
+	return RequiredSkills()
 }

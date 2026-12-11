@@ -9,7 +9,7 @@ import (
 )
 
 // SKILL_DOC_TASKS points at the task decomposer skill.
-const SKILL_DOC_TASKS = "skills/spec-driven-task-decomposer/SKILL.md"
+const SKILL_DOC_TASKS = "skills/sds-task-decomposer/SKILL.md"
 
 var (
 	phaseHeaderPattern      = regexp.MustCompile(`(?mi)^##\s*Phase\s+\d+\s*:[^\n]*`)

@@ -85,9 +85,9 @@ func TestTheInjectedArtifactsAreRegularFilesInsideTheDeclaredRoots(t *testing.T)
 	}
 }
 
-// TestTheDefaultInstallShipsTheGuidelinesCommandWithItsSkill guards the
-// dependency between the command and the skill it loads.
-func TestTheDefaultInstallShipsTheGuidelinesCommandWithItsSkill(t *testing.T) {
+// TestTheDefaultInstallShipsOnlyTheSkillTree guards the new surface: the
+// default install ships the eight sds-* skills and no commands or agents.
+func TestTheDefaultInstallShipsOnlyTheSkillTree(t *testing.T) {
 	project := t.TempDir()
 	state := t.TempDir()
 
@@ -113,12 +113,21 @@ func TestTheDefaultInstallShipsTheGuidelinesCommandWithItsSkill(t *testing.T) {
 		t.Fatalf("parse: %v", err)
 	}
 
-	command := filepath.Join(project, ".claude", "commands", "inject-guidelines.md")
-	if _, err := os.Stat(command); err != nil {
-		t.Fatalf("the default install does not ship the guidelines command: %v", err)
+	entries, err := os.ReadDir(filepath.Join(project, ".claude", "skills"))
+	if err != nil {
+		t.Fatalf("read the installed skills: %v", err)
 	}
-	skill := filepath.Join(project, ".claude", "skills", "project-guidelines-writer", "SKILL.md")
-	if _, err := os.Stat(skill); err != nil {
-		t.Fatalf("the default install does not ship the guidelines skill: %v", err)
+	if len(entries) != 8 {
+		t.Fatalf("the default install shipped %d skills, want 8", len(entries))
+	}
+	for _, entry := range entries {
+		if !strings.HasPrefix(entry.Name(), "sds-") {
+			t.Errorf("the default install shipped %q, want an sds-* skill", entry.Name())
+		}
+	}
+	for _, removed := range []string{"commands", "agents"} {
+		if _, err := os.Stat(filepath.Join(project, ".claude", removed)); err == nil {
+			t.Errorf("the default install still writes .claude/%s", removed)
+		}
 	}
 }

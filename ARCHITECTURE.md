@@ -70,7 +70,7 @@ The canonical tree lives under `internal/assets/canonical/` and is the single so
 
 Installed artifacts are copies, not live links to source templates. Editing a repository template does not update an existing global installation until that installation is refreshed.
 
-The `spec-driven-planner` skill owns lane selection and orchestration. Its normative references separate lane selection/transitions from full-lane phases so brief execution need not load the full lifecycle. Agents, commands, and generated entry skills only route to it; skill instructions take precedence over wrappers. Phase skills own their artifact and execution contracts, and shared protocol references supply common validation and context rules. This works without native agents; missing spawning support uses sequential execution and disclosed inline adversarial review, not weaker approval or verification.
+The `sds-planner` skill owns grooming, lane selection, and orchestration. Its normative references carry grooming, lane selection/transitions, full-lane phases, shared protocol, document templates, and subagent contracts. The bundle ships skills only: there are no agents or commands. Phase skills own their artifact and execution contracts. This works without native agents; missing spawning support uses sequential execution and disclosed inline adversarial review, not weaker approval or verification.
 
 ## Validation and host execution
 
@@ -80,7 +80,7 @@ Validation is structural, not a proof that a design meets product needs or that 
 
 Brief evidence-path coverage and minimum verification-signal checks emit compatibility warnings, not errors. Empty and mixed active lanes are errors; `.archive/` snapshots are inactive. Approval, slicing, recovery adequacy, and scope are host-interpreted contracts, not state inferred or enforced by these structural checks.
 
-The optional planning workflow has a brief lane and a full lane. Their artifacts and approval behavior are described in [README.md](README.md#spec-flow). Those approvals are instructions interpreted by the host agent, not an execution sandbox implemented by the CLI. Likewise, `/inject-guidelines` supplies instructions for document generation; it is not a standalone Markdown generator inside the CLI runtime.
+The optional planning workflow has a brief lane and a full lane. Their artifacts and approval behavior are described in [README.md](README.md#spec-flow). Those approvals are instructions interpreted by the host agent, not an execution sandbox implemented by the CLI. Likewise, `sds-guidelines-writer` supplies instructions for document generation; it is not a standalone Markdown generator inside the CLI runtime.
 
 ## Persistent state
 

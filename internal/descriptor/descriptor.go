@@ -114,6 +114,9 @@ type ArtifactRule struct {
 	// root is the artifact root in one scope reads the root directly there
 	// and receives a platform-side artifact in another.
 	ScopeModes map[string]string `json:"scopeModes,omitempty"`
+	// Legacy marks a rule that is no longer emitted. The rule is kept so
+	// cleanup can recognise and remove what an older release wrote.
+	Legacy bool `json:"legacy,omitempty"`
 }
 
 // ModeFor returns the emission mode of the rule in a scope.

@@ -11,7 +11,7 @@ import (
 )
 
 // SKILL_DOC_BRIEF points at the brief planner skill.
-const SKILL_DOC_BRIEF = "skills/spec-driven-brief-planner/SKILL.md"
+const SKILL_DOC_BRIEF = "skills/sds-brief-planner/SKILL.md"
 
 // RequiredBriefSections are the sections every brief has to declare.
 var RequiredBriefSections = []string{
@@ -125,6 +125,7 @@ func VerifyBriefFile(content string) Result {
 		allowedSections.add(sectionName)
 	}
 	allowedSections.add("Risks")
+	allowedSections.add("Assumptions")
 
 	for index, line := range splitLines(content) {
 		heading := briefHeadingPattern.FindStringSubmatch(line)
@@ -144,6 +145,13 @@ func VerifyBriefFile(content string) Result {
 		}
 		if section.index > previousSectionIndex {
 			previousSectionIndex = section.index
+		}
+	}
+
+	if assumptionsSection := extractBriefSection(content, "Assumptions"); assumptionsSection != nil {
+		assumptions := strings.TrimSpace(assumptionsSection.content)
+		if assumptions == "" || hasProsePlaceholder(assumptions) {
+			addBriefError(&errors, "Placeholder Error", "Assumptions must contain resolved, low-risk assumptions", "Remove the empty or placeholder Assumptions section, or list the accepted assumptions", assumptionsSection.headingLine+1)
 		}
 	}
 

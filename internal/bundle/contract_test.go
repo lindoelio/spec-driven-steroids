@@ -149,7 +149,7 @@ func TestParseBundleAcceptsAValidBundle(t *testing.T) {
 		"version": "v1",
 		"files": {
 			"universal/agents/spec-driven.agent.md": "Agent",
-			"universal/skills/spec-driven-planner/SKILL.md": "Planner"
+			"universal/skills/sds-planner/SKILL.md": "Planner"
 		}
 	}`))
 	if err != nil {

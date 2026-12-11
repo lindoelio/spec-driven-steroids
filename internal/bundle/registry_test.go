@@ -8,49 +8,48 @@ import (
 func TestRequiredSkills(t *testing.T) {
 	skills := RequiredSkills()
 
-	if len(skills) != 13 {
-		t.Fatalf("skills = %d, want 13", len(skills))
+	if len(skills) != 8 {
+		t.Fatalf("skills = %d, want 8", len(skills))
 	}
-	if skills[0] != "spec-driven-planner" {
-		t.Fatalf("first skill = %q, want spec-driven-planner", skills[0])
+	if skills[0] != "sds-planner" {
+		t.Fatalf("first skill = %q, want sds-planner", skills[0])
 	}
-	if skills[len(skills)-1] != "universal-live-check" {
-		t.Fatalf("last skill = %q, want universal-live-check", skills[len(skills)-1])
+	if skills[len(skills)-1] != "sds-guidelines-writer" {
+		t.Fatalf("last skill = %q, want sds-guidelines-writer", skills[len(skills)-1])
+	}
+	for _, skill := range skills {
+		if !strings.HasPrefix(skill, "sds-") {
+			t.Errorf("skill %q does not carry the sds- prefix", skill)
+		}
 	}
 
 	skills[0] = "mutated"
-	if RequiredSkills()[0] != "spec-driven-planner" {
+	if RequiredSkills()[0] != "sds-planner" {
 		t.Fatal("the returned list is shared, want a copy")
 	}
 }
 
 func TestRequiredSkillFiles(t *testing.T) {
-	files := RequiredSkillFiles([]string{"spec-driven-planner", "quality-grading"})
+	files := RequiredSkillFiles([]string{"sds-planner", "sds-reviewer"})
+	joined := strings.Join(files, "\n")
 
 	expected := []string{
-		"universal/skills/spec-driven-planner/SKILL.md",
-		"universal/skills/quality-grading/SKILL.md",
-		"universal/skills/spec-driven-planner/references/lane-selection.md",
-		"universal/skills/spec-driven-planner/references/full-lane-phases.md",
+		"universal/skills/sds-planner/SKILL.md",
+		"universal/skills/sds-planner/references/lane-selection.md",
+		"universal/skills/sds-planner/references/full-lane-phases.md",
+		"universal/skills/sds-planner/references/shared-protocol.md",
+		"universal/skills/sds-planner/references/document-templates.md",
+		"universal/skills/sds-planner/references/subagent-contracts.md",
+		"universal/skills/sds-reviewer/SKILL.md",
+		"universal/skills/sds-reviewer/references/code-review.md",
 	}
-	if len(files) != len(expected) {
-		t.Fatalf("files = %v, want %v", files, expected)
-	}
-	for index, file := range expected {
-		if files[index] != file {
-			t.Fatalf("file %d = %q, want %q", index, files[index], file)
+	for _, file := range expected {
+		if !strings.Contains(joined, file) {
+			t.Errorf("files are missing %q:\n%s", file, joined)
 		}
 	}
-}
-
-func TestRequiredSkillFilesWithoutThePlanner(t *testing.T) {
-	files := RequiredSkillFiles([]string{"quality-grading"})
-
-	if len(files) != 1 {
-		t.Fatalf("files = %v, want one entry point", files)
-	}
-	if strings.Contains(strings.Join(files, " "), "references") {
-		t.Fatalf("files = %v, want no planner references", files)
+	if strings.Contains(joined, "sds-task-implementer") {
+		t.Errorf("files include a skill that was not requested:\n%s", joined)
 	}
 }
 
@@ -61,18 +60,13 @@ func TestRequiredSkillFilesWithoutSkills(t *testing.T) {
 }
 
 func TestCoreAndOptionalSkills(t *testing.T) {
-	if got := len(CoreSkills()); got != 9 {
-		t.Fatalf("core skills = %d, want 9", got)
+	if got := len(CoreSkills()); got != 8 {
+		t.Fatalf("core skills = %d, want 8", got)
 	}
-	if got := len(OptionalSkills()); got != 4 {
-		t.Fatalf("optional skills = %d, want 4", got)
+	if got := len(OptionalSkills()); got != 0 {
+		t.Fatalf("optional skills = %d, want 0", got)
 	}
-	if got := len(AllSkills()); got != 13 {
-		t.Fatalf("all skills = %d, want 13", got)
-	}
-	for _, skill := range CoreSkills() {
-		if !contains(RequiredSkills(), skill) {
-			t.Errorf("core skill %s is not in the required set", skill)
-		}
+	if got := len(AllSkills()); got != 8 {
+		t.Fatalf("all skills = %d, want 8", got)
 	}
 }

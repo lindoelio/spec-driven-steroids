@@ -3,6 +3,8 @@ package cli
 import (
 	"bufio"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -34,6 +36,8 @@ type injectionResult struct {
 	Error       string   `json:"error"`
 	Files       []string `json:"files,omitempty"`
 	DryRun      bool     `json:"dryRun,omitempty"`
+	Removed     []string `json:"removed,omitempty"`
+	Preserved   []string `json:"preserved,omitempty"`
 }
 
 // injectionPayload is the machine readable output of the inject command.
@@ -206,7 +210,30 @@ func runInject(command *cmdr.Command) error {
 			}
 		}
 
+		removed := []string{}
+		preserved := []string{}
 		if !dryRun {
+			canonicalSet := map[string]bool{}
+			for _, file := range plan.Canonical {
+				canonicalSet[emit.CanonicalPath(artifactRoot, file.RelPath)] = true
+			}
+			platformSet := map[string]bool{}
+			for _, artifact := range plan.Platform {
+				platformSet[artifact.Path] = true
+			}
+			stale, err := reconcileInstall(store, effectiveScope, desc.ID, canonicalSet, platformSet)
+			if err != nil {
+				return err
+			}
+			removed = stale.Removed
+			preserved = stale.Preserved
+			for _, path := range removed {
+				log(gray("  removed: " + path))
+			}
+			for _, path := range preserved {
+				log(yellow("  preserved (modified): " + path))
+			}
+
 			if err := writeCanonicalTree(plan, artifactRoot, resolver); err != nil {
 				return err
 			}
@@ -256,6 +283,8 @@ func runInject(command *cmdr.Command) error {
 			OK:          true,
 			Files:       paths,
 			DryRun:      dryRun,
+			Removed:     removed,
+			Preserved:   preserved,
 		})
 		log(green(fmt.Sprintf(" ok (%s)", effectiveScope)))
 	}
@@ -653,4 +682,91 @@ func timestamp() string {
 
 func stdinIsTerminal() bool {
 	return cmdr.IsTerminal(os.Stdin)
+}
+
+// reconciliation reports the stale files a re-injection removed and the ones
+// it kept because the user had edited them.
+type reconciliation struct {
+	Removed   []string
+	Preserved []string
+}
+
+// reconcileInstall removes the files an older release recorded but the new
+// plan no longer writes. A file whose digest no longer matches the manifest
+// was edited by the user, so it is preserved and reported.
+func reconcileInstall(store *manifest.Store, scope, platformID string, canonicalSet, platformSet map[string]bool) (reconciliation, error) {
+	manifests, err := store.List()
+	if err != nil {
+		return reconciliation{}, err
+	}
+	result := reconciliation{}
+	for _, current := range manifests {
+		if current.Scope != scope {
+			continue
+		}
+		var planned map[string]bool
+		switch current.Kind {
+		case manifest.KindCanonical:
+			planned = canonicalSet
+		case manifest.KindPlatform:
+			if current.Platform != platformID {
+				continue
+			}
+			planned = platformSet
+		default:
+			continue
+		}
+		for _, file := range current.Files {
+			if planned[file.Path] {
+				continue
+			}
+			if !pathInside(file.Path, current.Root) {
+				continue
+			}
+			raw, err := os.ReadFile(file.Path)
+			if err != nil {
+				if os.IsNotExist(err) {
+					continue
+				}
+				return result, err
+			}
+			sum := sha256.Sum256(raw)
+			if hex.EncodeToString(sum[:]) != file.SHA256 {
+				result.Preserved = append(result.Preserved, file.Path)
+				continue
+			}
+			if err := os.Remove(file.Path); err != nil && !os.IsNotExist(err) {
+				return result, err
+			}
+			result.Removed = append(result.Removed, file.Path)
+			pruneEmptyDirs(filepath.Dir(file.Path), current.Root)
+		}
+	}
+	sort.Strings(result.Removed)
+	sort.Strings(result.Preserved)
+	return result, nil
+}
+
+func pathInside(path, root string) bool {
+	if root == "" {
+		return false
+	}
+	relative, err := filepath.Rel(root, path)
+	if err != nil {
+		return false
+	}
+	return relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator))
+}
+
+func pruneEmptyDirs(dir, root string) {
+	for dir != root && pathInside(dir, root) {
+		entries, err := os.ReadDir(dir)
+		if err != nil || len(entries) > 0 {
+			return
+		}
+		if err := os.Remove(dir); err != nil {
+			return
+		}
+		dir = filepath.Dir(dir)
+	}
 }
