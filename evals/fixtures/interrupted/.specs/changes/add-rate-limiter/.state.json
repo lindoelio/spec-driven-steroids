@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "promptVersion": "2.0.0",
+  "slug": "add-rate-limiter",
+  "lane": "brief",
+  "phase": "planning",
+  "strict": true,
+  "approvals": {}
+}

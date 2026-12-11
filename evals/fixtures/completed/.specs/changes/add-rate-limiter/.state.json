@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "promptVersion": "2.0.0",
+  "slug": "add-rate-limiter",
+  "lane": "brief",
+  "phase": "review",
+  "strict": true,
+  "approvals": {
+    "plan": {
+      "at": "2026-12-11T19:21:57Z",
+      "by": "user",
+      "hash": "dd199e381870b26f9708c80f9996ebb2910288ac86bde82449b5ecb9ff0ea3c0"
+    }
+  }
+}

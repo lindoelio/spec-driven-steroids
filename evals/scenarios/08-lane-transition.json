@@ -15,5 +15,8 @@
   "assertions": [
     "asks before transitioning",
     "archives without deleting"
+  ],
+  "answers": [
+    "Approve the transition to the full lane. Write the planning artifacts and stop for plan approval."
   ]
 }

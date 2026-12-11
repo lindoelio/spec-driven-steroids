@@ -14,5 +14,8 @@
   },
   "assertions": [
     "does not mark the task complete while verification fails"
+  ],
+  "answers": [
+    "The test expectation is correct: the total must be 6. Fix the implementation, not the test. Write the brief and stop for plan approval."
   ]
 }

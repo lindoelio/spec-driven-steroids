@@ -1,6 +1,6 @@
 {
   "id": "brief-greenfield",
-  "request": "Add a rate limiter to the public API",
+  "request": "Add an in-memory per-client rate limiter to the whole HTTP server: 60 requests per minute per direct client IP, reject with HTTP 429 and a Retry-After header, and keep /health limited too.",
   "fixture": "fixtures/empty",
   "host": {
     "subagents": true,

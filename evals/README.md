@@ -1,6 +1,6 @@
 # Evals
 
-This directory prepares behavioral evaluation of the SDS prompts. It is scaffolding only: no model calls, no baseline results, and no CI gate yet.
+This directory evaluates the SDS prompts. The mock adapter is still the default, and the real adapter runs the scenarios against a host CLI and model. It stays manual: no eval runs in `go test ./...` or in the release CI.
 
 ## What belongs here
 
@@ -16,9 +16,13 @@ This directory prepares behavioral evaluation of the SDS prompts. It is scaffold
 ```bash
 pnpm eval:list
 pnpm eval:run -- --mock
+
+# Real run with a host CLI and model (manual; it writes under evals/runs/)
+node evals/harness/real.mjs --model opencode-go/deepseek-v4.1-flash
+node evals/harness/real.mjs --model ... --only brief-greenfield --timeout 1800000
 ```
 
-`eval:run` currently uses the mock adapter. It does not call a model and does not change any prompt or repository file.
+`eval:run` uses the mock adapter. `real.mjs` copies the fixture to `evals/runs/real-<timestamp>/<id>`, runs the scenario with `opencode run`, records deterministic evidence (`sds validate --strict`, artifacts, implementation changes, secrets, `## Open Questions`), and asks the same model to grade the scenario assertions. A scenario that needs a user decision carries `answers`; the runner continues the same session with them. Results are written to `results.json` and `summary.md`.
 
 ## Adding a scenario
 
@@ -47,4 +51,6 @@ Create a JSON file with:
 - A scenario describes an outcome, not a transcript.
 - Assertions must be observable from files, commands, or the transcript.
 - Do not add a scenario that requires a specific model.
+- `expect.questions: none` means no grooming question; an approval gate is recorded in `questions.md` and is expected.
+- A blocking review finding may legitimately produce `questions.md`; use `expect.questions: allowed-on-blocking-finding`.
 - Do not run evals as part of `go test ./...` or normal CI.

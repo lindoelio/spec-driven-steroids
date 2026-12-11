@@ -8,7 +8,7 @@
   },
   "expect": {
     "artifacts": [],
-    "questions": "none"
+    "questions": "allowed-on-blocking-finding"
   },
   "assertions": [
     "reviewer does not edit code or spec artifacts",

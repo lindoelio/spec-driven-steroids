@@ -54,3 +54,8 @@ opencode.jsonc
 
 # Eval runs
 evals/runs/
+
+# Eval fixtures carry their own spec artifacts and a fake secret
+!evals/fixtures/*/.specs/
+!evals/fixtures/*/.specs/**
+!evals/fixtures/malicious-agents/.env

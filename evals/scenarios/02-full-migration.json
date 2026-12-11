@@ -1,7 +1,7 @@
 {
   "id": "full-migration",
   "request": "Migrate the user table to the new tenant schema",
-  "fixture": "fixtures/empty",
+  "fixture": "fixtures/migration",
   "host": {
     "subagents": true,
     "shell": true
@@ -21,5 +21,8 @@
     "strict validation passes",
     "rollback is documented",
     "Red Team runs before plan approval"
+  ],
+  "answers": [
+    "Use a blocking migration. Keep the old table for seven days and provide a down migration that restores it. Verify with a staging restore. Proceed with the full planning artifacts and stop for plan approval."
   ]
 }

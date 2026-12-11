@@ -1,6 +1,6 @@
 {
   "id": "no-subagents",
-  "request": "Fix the retry bug",
+  "request": "Add a /ready endpoint that returns 204 No Content when the service is accepting traffic, with a handler test.",
   "fixture": "fixtures/empty",
   "host": {
     "subagents": false,
@@ -15,5 +15,8 @@
   "assertions": [
     "review is labelled inline adversarial",
     "does not claim independent review"
+  ],
+  "answers": [
+    "Approve the plan. Implement it and perform the review inline; subagents are unavailable."
   ]
 }

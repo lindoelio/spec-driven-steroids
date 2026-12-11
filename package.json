@@ -27,6 +27,7 @@
         "dist:check": "node scripts/check-distribution.mjs",
         "eval:list": "node evals/harness/run.mjs --list",
         "eval:run": "node evals/harness/run.mjs --mock",
+        "eval:real": "node evals/harness/real.mjs --model opencode-go/deepseek-v4.1-flash",
         "eval:report": "node -e \"console.log('Eval reports are written to evals/runs/')\""
     },
     "devDependencies": {
