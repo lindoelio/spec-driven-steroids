@@ -152,3 +152,50 @@ func payloadHas(payload injectionPayload, field, path string) bool {
 	}
 	return false
 }
+
+// TestInjectDoesNotRemoveAnotherProjectsInstall guards the reconciliation
+// scope: every project has its own manifest in the shared config store, and
+// injecting one project must not touch another one.
+func TestInjectDoesNotRemoveAnotherProjectsInstall(t *testing.T) {
+	state := t.TempDir()
+	projectA := t.TempDir()
+	projectB := t.TempDir()
+
+	previous, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("resolve the working directory: %v", err)
+	}
+	t.Cleanup(func() {
+		if err := os.Chdir(previous); err != nil {
+			t.Fatalf("restore the working directory: %v", err)
+		}
+	})
+	t.Setenv("SDS_CONFIG_DIR", state)
+
+	if err := os.Chdir(projectA); err != nil {
+		t.Fatalf("enter project A: %v", err)
+	}
+	runInjectForTest(t)
+	aCanonical := filepath.Join(projectA, ".agents", "skills", "sds-planner", "SKILL.md")
+	aPlatform := filepath.Join(projectA, ".claude", "skills", "sds-planner", "SKILL.md")
+	for _, path := range []string{aCanonical, aPlatform} {
+		if _, err := os.Stat(path); err != nil {
+			t.Fatalf("project A was not installed at %s: %v", path, err)
+		}
+	}
+
+	if err := os.Chdir(projectB); err != nil {
+		t.Fatalf("enter project B: %v", err)
+	}
+	runInjectForTest(t)
+
+	for _, path := range []string{aCanonical, aPlatform} {
+		if _, err := os.Stat(path); err != nil {
+			t.Fatalf("injecting project B removed project A's file %s: %v", path, err)
+		}
+	}
+	bCanonical := filepath.Join(projectB, ".agents", "skills", "sds-planner", "SKILL.md")
+	if _, err := os.Stat(bCanonical); err != nil {
+		t.Fatalf("project B was not installed: %v", err)
+	}
+}

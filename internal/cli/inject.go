@@ -221,7 +221,7 @@ func runInject(command *cmdr.Command) error {
 			for _, artifact := range plan.Platform {
 				platformSet[artifact.Path] = true
 			}
-			stale, err := reconcileInstall(store, effectiveScope, desc.ID, canonicalSet, platformSet)
+			stale, err := reconcileInstall(store, effectiveScope, desc.ID, artifactRoot, platformRootOf(registry, desc, effectiveScope, env), canonicalSet, platformSet)
 			if err != nil {
 				return err
 			}
@@ -694,7 +694,7 @@ type reconciliation struct {
 // reconcileInstall removes the files an older release recorded but the new
 // plan no longer writes. A file whose digest no longer matches the manifest
 // was edited by the user, so it is preserved and reported.
-func reconcileInstall(store *manifest.Store, scope, platformID string, canonicalSet, platformSet map[string]bool) (reconciliation, error) {
+func reconcileInstall(store *manifest.Store, scope, platformID, canonicalRoot, platformRoot string, canonicalSet, platformSet map[string]bool) (reconciliation, error) {
 	manifests, err := store.List()
 	if err != nil {
 		return reconciliation{}, err
@@ -707,9 +707,12 @@ func reconcileInstall(store *manifest.Store, scope, platformID string, canonical
 		var planned map[string]bool
 		switch current.Kind {
 		case manifest.KindCanonical:
+			if !samePath(current.Root, canonicalRoot) {
+				continue
+			}
 			planned = canonicalSet
 		case manifest.KindPlatform:
-			if current.Platform != platformID {
+			if current.Platform != platformID || !samePath(current.Root, platformRoot) {
 				continue
 			}
 			planned = platformSet
@@ -745,6 +748,26 @@ func reconcileInstall(store *manifest.Store, scope, platformID string, canonical
 	sort.Strings(result.Removed)
 	sort.Strings(result.Preserved)
 	return result, nil
+}
+
+// samePath reports whether two paths name the same directory. The
+// comparison resolves symbolic links, because the working directory and the
+// manifest can carry different spellings of the same path on macOS.
+func samePath(a, b string) bool {
+	if a == "" || b == "" {
+		return false
+	}
+	if filepath.Clean(a) == filepath.Clean(b) {
+		return true
+	}
+	resolvedA, errA := filepath.EvalSymlinks(a)
+	resolvedB, errB := filepath.EvalSymlinks(b)
+	if errA == nil && errB == nil && resolvedA == resolvedB {
+		return true
+	}
+	infoA, errA := os.Stat(a)
+	infoB, errB := os.Stat(b)
+	return errA == nil && errB == nil && os.SameFile(infoA, infoB)
 }
 
 func pathInside(path, root string) bool {
