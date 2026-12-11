@@ -101,9 +101,10 @@ func CleanScope(store *manifest.Store, registry *descriptor.Registry, env descri
 	for _, target := range targets {
 		result.Manifests++
 		cleaned, err := manifest.Clean(target, manifest.CleanOptions{
-			Force:  options.Force,
-			DryRun: options.DryRun,
-			Others: others,
+			Force:   options.Force,
+			DryRun:  options.DryRun,
+			Others:  others,
+			Protect: options.Protect,
 		})
 		if err != nil {
 			return result, err
@@ -143,9 +144,10 @@ func CleanScope(store *manifest.Store, registry *descriptor.Registry, env descri
 			subset := *canonical
 			subset.Files = removable
 			cleaned, err := manifest.Clean(&subset, manifest.CleanOptions{
-				Force:  options.Force,
-				DryRun: options.DryRun,
-				Others: canonicalOthers,
+				Force:   options.Force,
+				DryRun:  options.DryRun,
+				Others:  canonicalOthers,
+				Protect: options.Protect,
 			})
 			if err != nil {
 				return result, err

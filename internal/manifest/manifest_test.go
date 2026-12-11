@@ -271,3 +271,47 @@ func TestTheStoreLockIsReleasedWhenTheOperationFails(t *testing.T) {
 		t.Errorf("the lock file survived the failed operation: %v", err)
 	}
 }
+
+func TestCleanNeverRemovesAProtectedPath(t *testing.T) {
+	root := t.TempDir()
+	target := filepath.Join(root, "sds")
+	if err := os.WriteFile(target, []byte("binary"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	digest, err := HashFile(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	current := &Manifest{Root: root, Files: []InstalledFile{{Path: target, SHA256: digest}}}
+
+	result, err := Clean(current, CleanOptions{Protect: []string{target}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(target); err != nil {
+		t.Fatalf("the protected binary was removed: %v", err)
+	}
+	if len(result.Retained) != 1 || result.Retained[0] != target {
+		t.Fatalf("retained = %v, want the protected path", result.Retained)
+	}
+	if len(result.Removed) != 0 {
+		t.Fatalf("removed = %v, want none", result.Removed)
+	}
+}
+
+func TestProtectedPathsIncludesTheRunningExecutable(t *testing.T) {
+	executable, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, path := range protectedPaths() {
+		if sameFilePath(path, executable) {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("protected paths do not include the running executable %s: %v", executable, protectedPaths())
+	}
+}

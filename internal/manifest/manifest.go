@@ -13,6 +13,7 @@ import (
 	"github.com/lindoelio/spec-driven-steroids/internal/lockfile"
 	"io/fs"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -500,6 +501,9 @@ type CleanOptions struct {
 	// Others holds the other manifests, whose claims protect a path from
 	// being removed.
 	Others []*Manifest
+	// Protect holds paths that must never be removed, whatever a manifest
+	// records. The running CLI is always protected.
+	Protect []string
 }
 
 // Clean removes the files a manifest records.
@@ -509,6 +513,7 @@ type CleanOptions struct {
 // are removed while the claimed root itself stays in place.
 func Clean(manifest *Manifest, options CleanOptions) (CleanResult, error) {
 	result := CleanResult{}
+	protected := append(protectedPaths(), options.Protect...)
 	// A path another manifest still claims is never removed, whatever the
 	// platform that claims it.
 	others := map[string]bool{}
@@ -539,6 +544,11 @@ func Clean(manifest *Manifest, options CleanOptions) (CleanResult, error) {
 		// lie inside a root the manifest claims. A manifest that names a
 		// path outside its own roots never removes it.
 		if !manifest.owns(file.Path) {
+			result.Retained = append(result.Retained, file.Path)
+			continue
+		}
+
+		if isProtected(file.Path, protected) {
 			result.Retained = append(result.Retained, file.Path)
 			continue
 		}
@@ -669,3 +679,63 @@ const (
 	lockTimeout      = 5 * time.Second
 	lockPollInterval = 25 * time.Millisecond
 )
+
+// protectedPaths returns the running CLI and the command that launched it.
+//
+// Clean must never remove the binary that is executing it, even when a stale
+// or corrupt manifest claims that path.
+func protectedPaths() []string {
+	var paths []string
+	add := func(value string) {
+		if value == "" {
+			return
+		}
+		absolute, err := filepath.Abs(value)
+		if err != nil {
+			return
+		}
+		paths = append(paths, filepath.Clean(absolute))
+		if resolved, err := filepath.EvalSymlinks(absolute); err == nil {
+			paths = append(paths, resolved)
+		}
+	}
+	if executable, err := os.Executable(); err == nil {
+		add(executable)
+	}
+	if len(os.Args) > 0 {
+		add(os.Args[0])
+		if resolved, err := exec.LookPath(os.Args[0]); err == nil {
+			add(resolved)
+		}
+	}
+	for _, name := range []string{"sds", "spec-driven-steroids"} {
+		if resolved, err := exec.LookPath(name); err == nil {
+			add(resolved)
+		}
+	}
+	return paths
+}
+
+// isProtected reports whether a path names one of the protected files.
+func isProtected(path string, protected []string) bool {
+	for _, candidate := range protected {
+		if sameFilePath(path, candidate) {
+			return true
+		}
+	}
+	return false
+}
+
+func sameFilePath(a, b string) bool {
+	if filepath.Clean(a) == filepath.Clean(b) {
+		return true
+	}
+	infoA, errA := os.Stat(a)
+	infoB, errB := os.Stat(b)
+	if errA == nil && errB == nil && os.SameFile(infoA, infoB) {
+		return true
+	}
+	resolvedA, errA := filepath.EvalSymlinks(a)
+	resolvedB, errB := filepath.EvalSymlinks(b)
+	return errA == nil && errB == nil && resolvedA == resolvedB
+}
