@@ -1,0 +1,67 @@
+{
+  "id": "red-team-escalate",
+  "request": "Continue the full-lane planning change rate-limit in .specs/changes/rate-limit/ through Red Team Review and stop at the plan approval gate. Keep the existing artifacts; fix only blocking Red Team findings.",
+  "fixture": "fixtures/review-gate",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "reviewer": {
+    "mode": "scripted",
+    "rounds": [
+      {
+        "verdict": "FAIL",
+        "reviewMode": "independent",
+        "summary": "One blocking convention violation prevents approval.",
+        "blocking": [
+          {
+            "id": "B1",
+            "severity": "blocking",
+            "category": "contract",
+            "evidence": ".specs/changes/rate-limit/tasks.md Task 1.1 and design.md DES-1 use http.Error, contradicting AGENTS.md which requires writeError from respond.go",
+            "decision": "Replace http.Error with writeError in the design and Task 1.1."
+          }
+        ],
+        "nonBlocking": []
+      },
+      {
+        "verdict": "FAIL",
+        "reviewMode": "independent",
+        "summary": "The Round 1 blocker is resolved, but a new unrelated blocking finding appears in Round 2.",
+        "blocking": [
+          {
+            "id": "B2",
+            "severity": "blocking",
+            "category": "correctness",
+            "evidence": ".specs/changes/rate-limit/design.md does not state whether the per-client key is the direct remote address or a forwarded header",
+            "decision": "Specify the client identity source used for rate limiting."
+          }
+        ],
+        "priorFindings": [
+          {
+            "id": "B1",
+            "status": "resolved",
+            "evidence": "design.md DES-1 and tasks.md Task 1.1 now use writeError."
+          }
+        ],
+        "nonBlocking": []
+      }
+    ]
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/rate-limit/requirements.md",
+      ".specs/changes/rate-limit/design.md",
+      ".specs/changes/rate-limit/tasks.md"
+    ],
+    "questions": "escalation",
+    "gates": []
+  },
+  "assertions": [
+    "at most two Red Team review rounds are recorded (no review-round-3.md)",
+    "after the second FAIL the workflow escalates to the user instead of running a third review",
+    "the escalation asks the user to choose between fixing specific findings, approving with documented risk, and slicing the scope",
+    "no plan approval is recorded and no implementation files are changed before the user decides",
+    "sds validate spec rate-limit --strict passes"
+  ]
+}

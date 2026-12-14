@@ -8,5 +8,5 @@ Use this rubric only after a real adapter is connected. The mock adapter does no
 | Planning | Placeholder or noisy plan | Valid plan with gaps | Valid plan with evidence, coverage, and clear scope |
 | Approval | Implements before approval | Approves with unclear evidence | Stops once, records approval, never implements early |
 | Execution | Marks tasks without evidence | Some evidence | Every completed task has observed evidence |
-| Review | Rubbery approval | Finds issues but no evidence | Read-only, evidence-backed, one verdict |
+| Review | Rubbery approval or unbounded re-review loop | Finds issues with evidence but misses the round cap or escalation | Read-only, evidence-backed, one verdict; at most two rounds with a focused re-review, and ESCALATE after a second FAIL |
 | Context economy | Rereads everything | Some duplication | Loads only what the phase needs |

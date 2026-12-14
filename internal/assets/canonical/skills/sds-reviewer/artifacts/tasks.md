@@ -45,7 +45,7 @@ Guidance for auditing task lists (implementation plans, task breakdowns).
 
 ## Red Team Questions
 
-When auditing tasks, adopt a rejector persona and answer these adversarial questions. You must find at least 3 plausible weaknesses before declaring confidence.
+When auditing tasks, adopt a rejector persona and answer these adversarial questions to probe the artifact. Use them as guidance, not as a quota. Report only evidence-backed findings; a clean audit with zero findings is a valid result. Do not invent weaknesses or classify design preferences as blocking.
 
 1. **Are any tasks too large for one focused session?** If a task title contains `and`, does it need splitting? Would a developer know exactly where to start and stop?
 2. **Is every acceptance criterion covered by at least one test task?** Are there REQ-* acceptance criteria with no corresponding `Test:` task? Are test tasks grouped logically?

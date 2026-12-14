@@ -6,11 +6,11 @@ Read this reference only when the full lane is selected. Lane selection and tran
 
 Default full lane:
 
-`grooming -> plan (requirements + design + tasks) -> Red Team Review -> one plan approval -> implementation -> Code Review -> close`
+`grooming -> plan (requirements + design + tasks) -> Red Team Review (max 2 rounds) -> one plan approval -> implementation -> Code Review -> close`
 
 Strict full lane (opt-in for high-risk work, or when the user asks):
 
-`grooming -> Phase 1 approval -> Phase 2 approval -> Phase 3 approval -> Red Team Review -> Phase 4 approval -> implementation -> Code Review`
+`grooming -> Phase 1 approval -> Phase 2 approval -> Phase 3 approval -> Red Team Review (max 2 rounds) -> Phase 4 approval -> implementation -> Code Review`
 
 - Never skip the requirements, design, or tasks artifacts.
 - Before implementation approval, do not write implementation code.
@@ -26,7 +26,7 @@ Strict full lane (opt-in for high-risk work, or when the user asks):
 | Requirements | Written and validated, no separate human stop | Human approval |
 | Design | Written and validated, no separate human stop | Human approval |
 | Tasks | Written and validated, no separate human stop | Human approval |
-| Red Team Review | Sub-agent or inline review before plan approval | Same |
+| Red Team Review | Up to two rounds (full audit, then focused re-review); `ESCALATE` on a second FAIL before plan approval | Same |
 | Plan approval | One human approval for the complete plan | Phase 4 approval after Phase 3 |
 | Code Review | Sub-agent or inline review after implementation | Same |
 
@@ -113,41 +113,73 @@ Invoke the `sds-task-decomposer` skill.
 
 **Triggered after the tasks artifact is validated, before plan approval.** In strict mode this is after Phase 3 approval; in default mode it is before the single plan approval.
 
-This is an adversarial review of the complete specification (`requirements.md`, `design.md`, `tasks.md`), performed in a fresh reviewer session whenever the host supports sub-agent spawning or a separate session.
+This is an adversarial review of the complete specification (`requirements.md`, `design.md`, `tasks.md`), performed in a fresh reviewer session whenever the host supports sub-agent spawning or a separate session. The gate is capped at **two review rounds**; never launch a third round automatically.
 
 **Platform detection:** When any sub-agent spawning or separate-session capability exists, the review MUST run in a fresh session and must not receive the author's conversation. Otherwise fall back to structured inline adversarial review and disclose that it is not independent.
 
-**Sub-agent delegation protocol:**
+**Round 1 — full adversarial audit:**
 
 Launch a Red Team reviewer through the host's spawning interface. Adapt role and parameter names to that interface:
 
 - `subagent_type`: `general`
-- `description`: `Red Team Review for <slug>`
+- `description`: `Red Team Review for <slug> (Round 1)`
 - Prompt: provide a standalone brief containing:
   - The three spec artifact paths: `.specs/changes/<slug>/requirements.md`, `.specs/changes/<slug>/design.md`, `.specs/changes/<slug>/tasks.md`.
-  - The Red Team Reviewer role instructions below.
+  - The Round 1 Red Team Reviewer role instructions below.
   - Instruction to return a structured verdict (`PASS`, `PASS_WITH_NOTES`, or `FAIL`) with classified findings.
 
-**Red Team Reviewer role:**
+**Red Team Reviewer role (Round 1):**
 - Read all three spec artifacts.
-- Use the Red Team questions in `sds-reviewer/artifacts/{requirements,design,tasks}.md` as guidance.
+- Use the Red Team questions in `sds-reviewer/artifacts/{requirements,design,tasks}.md` as guidance, not as a quota.
 - Focus on **cross-artifact** issues: traceability gaps, requirement↔design mismatches, task coverage holes, scope creep, ambiguous acceptance criteria.
-- Produce findings classified as `blocking` or `non-blocking`.
+- Classify findings with `sds-reviewer/references/finding-severity.md`. A `blocking` finding must identify a deterministic defect with concrete evidence (path:line, command result, or contradiction); preferences, optional hardening, and speculative concerns are `non-blocking`.
+- A clean audit with zero findings is valid; never invent weaknesses to satisfy a quota.
 - Blocking findings must be resolved before implementation starts.
 
-**Verdict:**
-- `PASS` — No blocking findings. Proceed to Phase 4.
-- `PASS_WITH_NOTES` — No blocking findings, non-blocking concerns documented. Proceed to Phase 4.
-- `FAIL` — Blocking findings exist. Fix and re-run Red Team Review.
+**Round 1 verdict:**
+- `PASS` — No blocking findings. Proceed to plan approval.
+- `PASS_WITH_NOTES` — No blocking findings, non-blocking concerns documented. Proceed to plan approval.
+- `FAIL` — Blocking findings exist. Fix only the blocking findings in the artifacts, revalidate with `sds validate spec <slug> --strict`, then run Round 2.
+
+**Round 2 — focused re-review:**
+
+When Round 1 returns `FAIL`, launch one fresh reviewer session with:
+
+- The Round 1 blocking findings, including each `ID`, evidence, and decision needed.
+- The three artifact paths and the sections or tasks changed since Round 1.
+- The Round 2 Red Team Reviewer role instructions below.
+
+Do not pass the author's transcript, rationale, or draft fixes.
+
+**Red Team Reviewer role (Round 2):**
+- Verify each Round 1 blocking finding is resolved; report its `ID` with `resolved` or `unresolved` and evidence.
+- Check only for regressions introduced by the fixes in the changed sections or tasks.
+- Do not run a new full audit, open unrelated issues, or raise design preferences.
+- Return the same structured verdict. A new `blocking` finding is allowed only when it is a deterministic regression caused by the fixes or a Round 1 blocker that remains unresolved.
+
+**Round 2 verdict:**
+- `PASS` — No blocking findings. Proceed to plan approval.
+- `PASS_WITH_NOTES` — No blocking findings, non-blocking concerns documented. Proceed to plan approval.
+- `FAIL` — Set the Red Team gate outcome to `ESCALATE` and stop. Do not launch another reviewer.
+
+**ESCALATE:**
+
+When Round 2 still has blocking findings, stop and present the remaining findings with exactly three options:
+
+1. **Fix specific findings** — the user selects which findings to fix; fix only those. Do not start another review automatically. Run a focused verification of the selected findings only if the user explicitly requests one.
+2. **Approve with documented risk** — record the unresolved blocking findings verbatim in the plan's risk or assumptions section (`### Risk Assessment` in `design.md` or `## Risks And Rollback` in `tasks.md`), cite them in the approval question, and wait for explicit user approval before `sds approve --phase plan`.
+3. **Slice scope** — narrow or split the scope and return to grooming or lane selection for the chosen slice.
+
+While in `ESCALATE`, do not record plan approval or write implementation code. A reviewer invocation failure (quota, rate limit, tool error) is not a finding: retry once, then `ESCALATE` with the infrastructure limitation instead of switching silently to inline review.
 
 **Inline fallback:**
-- If spawning is unavailable, perform the Red Team Review yourself. Adopt the rejector persona, read the same artifacts, apply the same cross-artifact focus, cite findings and evidence, and produce the same structured verdict. Label the review inline, not independent.
+- If spawning is unavailable from the start, perform the same two-round protocol yourself: Round 1 full adversarial review, then Round 2 focused verification limited to the Round 1 blocking findings and regressions. Label the review inline, not independent.
 
-After Red Team Review passes, ask the user once: `Red Team Review: PASS. Approve the plan for implementation?`
+After Red Team Review passes (`PASS` or `PASS_WITH_NOTES`), ask the user once: `Red Team Review: PASS. Approve the plan for implementation?`
 
 ### Phase 4: Implementation
 
-**Only enter Phase 4 after explicit human plan approval and a passing Red Team Review.** In strict mode, that approval is Phase 4 approval after Phase 3.
+**Only enter Phase 4 after explicit human plan approval and either a passing Red Team Review or the user's explicit decision to approve with documented risk after `ESCALATE`.** In strict mode, that approval is Phase 4 approval after Phase 3.
 
 Invoke the `sds-task-implementer` skill.
 

@@ -11,6 +11,7 @@ One review engine for the whole workflow. The reviewer switches to critic mode, 
 
 - **Read-only by default.** Do not edit `brief.md`, `requirements.md`, `design.md`, `tasks.md`, code, tests, or configuration while reviewing.
 - **Evidence over opinion.** Every finding cites a path/line, a diff hunk, or an observed command result.
+- **No forced findings.** A clean review returns its passing verdict with zero findings. Never invent weaknesses to appear rigorous; a preference, optional hardening, or speculative edge case is not `blocking`.
 - **One finding schema and one verdict vocabulary.** Do not invent a second severity or verdict system.
 - **No scores.** A 1–5 score is not a gate. Use findings.
 - **No self-repair loop.** If a fix is needed, the implementer applies it; the reviewer re-reviews.
@@ -75,6 +76,8 @@ A missing or failed required verification cannot become `APPROVE_WITH_NOTES`. It
 - Destructive work has an executable rollback or recovery strategy.
 - No `Open Questions` section and no unresolved placeholder remains.
 - Approval is current; material changes after approval require renewed review.
+- Use `references/finding-severity.md`: `blocking` requires a deterministic defect and concrete evidence, not a design preference.
+- When the caller marks a review as a **focused re-review**, verify only the cited prior blocking findings and regressions in the changed sections or tasks. Do not run a new full audit, open unrelated issues, or raise preferences.
 
 ### Code Review
 

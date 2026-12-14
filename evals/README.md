@@ -53,4 +53,6 @@ Create a JSON file with:
 - Do not add a scenario that requires a specific model.
 - `expect.questions: none` means no grooming question; an approval gate is recorded in `questions.md` and is expected.
 - A blocking review finding may legitimately produce `questions.md`; use `expect.questions: allowed-on-blocking-finding`.
+- A scenario that exercises the Red Team gate can supply a deterministic reviewer stub:
+  `"reviewer": { "mode": "scripted", "rounds": [ {...}, {...} ] }`. The prompt makes each workflow invocation consume the next scripted round instead of spawning a reviewer model. The agent records each response in `review-round-<n>.md` at the workspace root; the harness captures those files, their count, and `questions.md` as evidence for the judge. Scripted responses test the orchestrator contract (focused re-review and ESCALATE), not reviewer finding quality.
 - Do not run evals as part of `go test ./...` or normal CI.

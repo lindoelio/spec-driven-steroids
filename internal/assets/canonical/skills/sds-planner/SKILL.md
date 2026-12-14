@@ -40,6 +40,7 @@ Use one vocabulary across the workflow:
 - Finding severity: `blocking | non-blocking | info`; `Nit:` and `Mentoring:` are labels, not severities.
 - Planning verdict: `PASS | PASS_WITH_NOTES | FAIL`.
 - Review verdict: `APPROVE | APPROVE_WITH_NOTES | REQUEST_CHANGES`.
+- Red Team gate outcome: `PASS | ESCALATE`; `ESCALATE` is the orchestrator outcome after a second-round `FAIL` and requires a user decision.
 
 `PASS_WITH_NOTES` and `APPROVE_WITH_NOTES` mean no blocking finding and no action required for approval. They never mean "verification failed but proceed."
 
@@ -81,6 +82,7 @@ Use `sds status`, `sds next`, and `sds context` as the durable source of lane, p
 - Before approval, do not edit implementation files. Write only the active lane's planning artifacts; archive prior artifacts only during an explicitly approved lane transition.
 - Resume the approved artifact and current working-tree state, not recollection. If approval cannot be established from the conversation or a trustworthy persisted record, ask instead of inferring it from the file's existence or task markers.
 - Material changes to behavior, scope, contracts, architecture, or risk require renewed review and approval. Implementation details within an approved scope may be amended under the active skill's protocol.
+- A Red Team Review runs at most two rounds. On a second `FAIL`, the gate outcome is `ESCALATE`: stop and let the user choose between fixing specific findings, approving with documented risk, or slicing the scope. Never launch a third round automatically, and do not record plan approval while in `ESCALATE`.
 - The full lane stops for one explicit plan approval by default. Strict mode keeps per-phase approvals. The Stop Rule is defined in `references/full-lane-phases.md`.
 
 ## Harness Capabilities

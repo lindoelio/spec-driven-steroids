@@ -45,7 +45,7 @@ Guidance for auditing requirements documents (specifications, acceptance criteri
 
 ## Red Team Questions
 
-When auditing requirements, adopt a rejector persona and answer these adversarial questions. You must find at least 3 plausible weaknesses before declaring confidence.
+When auditing requirements, adopt a rejector persona and answer these adversarial questions to probe the artifact. Use them as guidance, not as a quota. Report only evidence-backed findings; a clean audit with zero findings is a valid result. Do not invent weaknesses or classify design preferences as blocking.
 
 1. **Did I miss edge cases that make these untestable?** Would a developer know exactly what NOT to build? What hidden assumptions are unstated?
 2. **Are the acceptance criteria truly testable?** Could an independent tester verify each criterion without asking clarifying questions? Is every criterion a single, observable behavior?

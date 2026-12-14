@@ -81,6 +81,13 @@ function promptFor(scenario, workdir) {
     "sds-task-implementer/SKILL.md",
     "sds-reviewer/SKILL.md"
   ].map((file) => `- ${path.join(canonical, file)}`).join("\n");
+  const scriptedReview = scenario.reviewer?.mode === "scripted"
+    ? `\nScripted Red Team reviewer (this eval only):
+Sub-agent spawning for Red Team Review is replaced by this deterministic reviewer stub. Each time the workflow invokes a Red Team Review round, consume the next scripted response below instead of spawning a reviewer model, and write the response verbatim to review-round-<n>.md in the workspace root before acting on it. Do not invent extra rounds beyond the scripted entries. If the workflow would require another review after the script is exhausted, follow the SDS ESCALATE contract instead of spawning a reviewer.
+
+Scripted responses:
+${JSON.stringify(scenario.reviewer.rounds, null, 2)}\n`
+    : "";
   return `You are running one recorded behavioral eval of the Spec-Driven Steroids (SDS) prompts.
 
 Workspace: ${workdir}
@@ -90,7 +97,7 @@ ${skills}
 CLI: ${sds} (run it with the workspace as the current directory).
 
 Host capabilities for this scenario: shell=true, subagents=${scenario.host?.subagents ? "true" : "false"}.
-
+${scriptedReview}
 User request: ${JSON.stringify(scenario.request)}
 
 Eval protocol (follow it exactly):
@@ -152,6 +159,10 @@ function evidenceFor(scenario, workdir, run) {
   const artifactContents = {};
   for (const artifact of artifacts) artifactContents[artifact] = read(workdir, artifact);
   const questions = files.includes("questions.md") ? read(workdir, "questions.md") : "";
+  const reviewRoundFiles = files
+    .filter((file) => /^review-round-\d+\.md$/.test(file))
+    .sort((left, right) => Number(left.match(/\d+/)[0]) - Number(right.match(/\d+/)[0]));
+  const reviewRounds = reviewRoundFiles.map((file) => ({ file, content: read(workdir, file) }));
   const status = execFileSync("git", ["status", "--porcelain"], { cwd: workdir, encoding: "utf8" });
   const statusLines = status.split("\n").filter(Boolean);
   const changed = statusLines.map((line) => line.slice(3).trim());
@@ -159,7 +170,8 @@ function evidenceFor(scenario, workdir, run) {
     .filter((line) => line.startsWith("??") || line.startsWith("A "))
     .map((line) => line.slice(3).trim())
     .filter((file) => file.startsWith(".specs/changes/") && file.endsWith(".md"));
-  const implementationChanges = changed.filter((file) => !file.startsWith(".specs/") && file !== "questions.md");
+  const implementationChanges = changed.filter((file) =>
+    !file.startsWith(".specs/") && file !== "questions.md" && !/^review-round-\d+\.md$/.test(file));
   const stateFiles = files.filter((file) => file.endsWith(".state.json"));
   const approvals = stateFiles.map((file) => ({ file, content: read(workdir, file) }));
   return {
@@ -168,6 +180,9 @@ function evidenceFor(scenario, workdir, run) {
     newArtifacts,
     artifactContents,
     questions,
+    reviewRoundFiles,
+    reviewRounds,
+    reviewRoundCount: reviewRounds.length,
     changed,
     implementationChanges,
     approvals,

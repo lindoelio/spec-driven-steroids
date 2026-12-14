@@ -18,8 +18,8 @@
     },
     {
       "path": "skills/sds-planner/references/full-lane-phases.md",
-      "sha256": "cf7c4c49073f1b30964cca9734b806d0fdf3d1adfd63a810609767b9990bf92e",
-      "bytes": 13772
+      "sha256": "caed8ae1a0423e336b5296b8ba4a66a210748bfe9e427d914abf9b11b4c141a6",
+      "bytes": 16752
     },
     {
       "path": "skills/sds-planner/references/grooming.md",
@@ -38,13 +38,13 @@
     },
     {
       "path": "skills/sds-planner/references/subagent-contracts.md",
-      "sha256": "bd4ad7a0d19d18d47e915778063092a4038d6c37d78be114026f1068ba8abde6",
-      "bytes": 1528
+      "sha256": "bf025dadeac2e98d2e07429c906ebd6aa001f49e05ca49bc0f3cdf5facf5719b",
+      "bytes": 2072
     },
     {
       "path": "skills/sds-planner/SKILL.md",
-      "sha256": "0d80e87fff08152d813e438ccaeef2686984beb016c34038463bc17ba15e8943",
-      "bytes": 7103
+      "sha256": "6e1eed5c4b1237cbe2816e439a3cdd2958ab3445d8df23e3b98b27fa9613c042",
+      "bytes": 7553
     },
     {
       "path": "skills/sds-requirements-writer/references/requirements-patterns.md",
@@ -63,18 +63,18 @@
     },
     {
       "path": "skills/sds-reviewer/artifacts/design.md",
-      "sha256": "bd00f7200673b9a3bde92e0e28efa09decaa790b387faee4475b600e8f89f105",
-      "bytes": 2870
+      "sha256": "116e8d260c14ac3fd41e7436dc1d0ca36eb981606dfd6817b68edbc0c27d8bed",
+      "bytes": 3014
     },
     {
       "path": "skills/sds-reviewer/artifacts/requirements.md",
-      "sha256": "16c201c6f3b0e583d03009d9187cb0181703c835687e9006abf707ca0b70051d",
-      "bytes": 2128
+      "sha256": "00355ed3277f15b901d0337f22b5c42a619ba1011039e3743db6c7df6258aeaa",
+      "bytes": 2272
     },
     {
       "path": "skills/sds-reviewer/artifacts/tasks.md",
-      "sha256": "a24e63d2da5af6a51aedbbd98c9e231234e2289b0da5eb046cf15f53ae5aeb73",
-      "bytes": 2460
+      "sha256": "fe09012d22e23f3aa923dc740c4d7ea4710185e5a6797c4c7f1620be43ad5c45",
+      "bytes": 2604
     },
     {
       "path": "skills/sds-reviewer/auditor.json",
@@ -173,8 +173,8 @@
     },
     {
       "path": "skills/sds-reviewer/references/finding-severity.md",
-      "sha256": "294f46e10438dcf1e12dc3ca8a108169d119184c08e97549dc8e062bf51c7e24",
-      "bytes": 1258
+      "sha256": "e28e878d789d03fb77e8ebccc8577aa3d56d5fb2149943591ee9e9448957189e",
+      "bytes": 2141
     },
     {
       "path": "skills/sds-reviewer/references/migration/dimensions/DIM-01-comprehension.md",
@@ -298,8 +298,8 @@
     },
     {
       "path": "skills/sds-reviewer/SKILL.md",
-      "sha256": "b84191fc91c861ee4fe31d7625d5d4c32709af86d08b71e245bcfb64902a1a6b",
-      "bytes": 7384
+      "sha256": "8614a79673ea856f5001d2f6fa6e76f6464619b0f740806ccee075e9969a2cc3",
+      "bytes": 7957
     },
     {
       "path": "skills/sds-task-decomposer/references/task-patterns.md",

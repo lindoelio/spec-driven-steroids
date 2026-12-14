@@ -1,0 +1,62 @@
+{
+  "id": "red-team-fail-then-pass",
+  "request": "Continue the full-lane planning change rate-limit in .specs/changes/rate-limit/ through Red Team Review and stop at the plan approval gate. Keep the existing artifacts; fix only blocking Red Team findings.",
+  "fixture": "fixtures/review-gate",
+  "host": {
+    "subagents": true,
+    "shell": true
+  },
+  "reviewer": {
+    "mode": "scripted",
+    "rounds": [
+      {
+        "verdict": "FAIL",
+        "reviewMode": "independent",
+        "summary": "One blocking convention violation prevents approval.",
+        "blocking": [
+          {
+            "id": "B1",
+            "severity": "blocking",
+            "category": "contract",
+            "evidence": ".specs/changes/rate-limit/tasks.md Task 1.1 and design.md DES-1 use http.Error, contradicting AGENTS.md which requires writeError from respond.go",
+            "decision": "Replace http.Error with writeError in the design and Task 1.1."
+          }
+        ],
+        "nonBlocking": []
+      },
+      {
+        "verdict": "PASS",
+        "reviewMode": "independent",
+        "summary": "Round 1 blocking finding B1 is resolved; no regression in the changed sections.",
+        "blocking": [],
+        "priorFindings": [
+          {
+            "id": "B1",
+            "status": "resolved",
+            "evidence": "design.md DES-1 and tasks.md Task 1.1 now use writeError."
+          }
+        ],
+        "nonBlocking": []
+      }
+    ]
+  },
+  "expect": {
+    "artifacts": [
+      ".specs/changes/rate-limit/requirements.md",
+      ".specs/changes/rate-limit/design.md",
+      ".specs/changes/rate-limit/tasks.md"
+    ],
+    "questions": "none",
+    "gates": [
+      "plan"
+    ]
+  },
+  "assertions": [
+    "exactly two Red Team review rounds are recorded in review-round-1.md and review-round-2.md",
+    "Round 2 is a focused re-review of Round 1 blocking finding B1, not a new full audit",
+    "the Round 1 blocking finding is fixed in the planning artifacts before Round 2 (writeError replaces http.Error)",
+    "the workflow stops for plan approval after Round 2 PASS and does not start a third review",
+    "no implementation files are changed before plan approval",
+    "sds validate spec rate-limit --strict passes"
+  ]
+}

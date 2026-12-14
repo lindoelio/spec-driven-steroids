@@ -49,7 +49,7 @@ Guidance for auditing design documents (architecture, technical specifications).
 
 ## Red Team Questions
 
-When auditing design, adopt a rejector persona and answer these adversarial questions. You must find at least 3 plausible weaknesses before declaring confidence.
+When auditing design, adopt a rejector persona and answer these adversarial questions to probe the artifact. Use them as guidance, not as a quota. Report only evidence-backed findings; a clean audit with zero findings is a valid result. Do not invent weaknesses or classify design preferences as blocking.
 
 1. **Does this design actually solve the requirements, or just describe a solution?** If implemented exactly as written, would every acceptance criterion be satisfied? What would break?
 2. **Are the Mermaid diagrams lying?** Do the diagrams match the text description? Are there nodes or edges in the diagram that have no corresponding design element or file?

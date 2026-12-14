@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "promptVersion": "2.1.0",
+  "slug": "rate-limit",
+  "lane": "full",
+  "phase": "planning",
+  "strict": false,
+  "approvals": {}
+}

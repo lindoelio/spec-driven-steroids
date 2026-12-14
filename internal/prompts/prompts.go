@@ -13,7 +13,7 @@ import (
 
 // Version is the prompt generation version. Bump it when the canonical
 // prompt tree changes in a way a host should notice.
-const Version = "2.0.0"
+const Version = "2.1.0"
 
 // Checksum returns the deterministic SHA-256 of the canonical prompt tree.
 // Paths and contents are both hashed, in sorted order, so a rename or a
