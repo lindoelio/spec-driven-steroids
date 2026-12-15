@@ -430,21 +430,28 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           set -euo pipefail
-          for PLATFORM in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 win32-arm64; do
-            PUBLISHED=""
-            for ATTEMPT in $(seq 1 10); do
-              PUBLISHED="$(npm view "@lindoelio/sds-${PLATFORM}@${VERSION}" version 2>/dev/null || true)"
-              if [ "${PUBLISHED}" = "${VERSION}" ]; then
-                break
+          PLATFORMS="linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 win32-arm64"
+          MAX_ATTEMPTS=30
+          SLEEP_SECONDS=15
+          for ATTEMPT in $(seq 1 "${MAX_ATTEMPTS}"); do
+            MISSING=""
+            for PLATFORM in ${PLATFORMS}; do
+              PUBLISHED="$(npm view "@lindoelio/sds-${PLATFORM}@${VERSION}" version --prefer-online 2>/dev/null || true)"
+              if [ "${PUBLISHED}" != "${VERSION}" ]; then
+                MISSING="${MISSING} ${PLATFORM}"
               fi
-              sleep 6
             done
-            if [ "${PUBLISHED}" != "${VERSION}" ]; then
-              echo "::error::@lindoelio/sds-${PLATFORM}@${VERSION} is not published. The main package is published after the platform packages it declares, so the release stops here."
-              exit 1
+            if [ -z "${MISSING}" ]; then
+              echo "All platform packages for ${VERSION} are visible on npm."
+              exit 0
             fi
-            echo "@lindoelio/sds-${PLATFORM}@${PUBLISHED} is published."
+            echo "Waiting for npm propagation (attempt ${ATTEMPT}/${MAX_ATTEMPTS}):${MISSING}"
+            if [ "${ATTEMPT}" -lt "${MAX_ATTEMPTS}" ]; then
+              sleep "${SLEEP_SECONDS}"
+            fi
           done
+          echo "::error::Platform packages for ${VERSION} are still not visible on npm after $((MAX_ATTEMPTS * SLEEP_SECONDS)) seconds:${MISSING}. The main package is published after the platform packages it declares, so the release stops here."
+          exit 1
 
       - name: Prepare the main package
         run: node scripts/prepare-publish.mjs
