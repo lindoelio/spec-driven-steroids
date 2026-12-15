@@ -431,7 +431,7 @@ jobs:
         run: |
           set -euo pipefail
           PLATFORMS="linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 win32-arm64"
-          MAX_ATTEMPTS=30
+          MAX_ATTEMPTS=60
           SLEEP_SECONDS=15
           for ATTEMPT in $(seq 1 "${MAX_ATTEMPTS}"); do
             MISSING=""
