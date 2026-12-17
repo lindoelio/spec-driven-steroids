@@ -31,7 +31,7 @@
         "eval:report": "node -e \"console.log('Eval reports are written to evals/runs/')\""
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.6.2"
+        "@biomejs/biome": "^2.6.11"
     },
     "packageManager": "pnpm@10.29.2",
     "engines": {
